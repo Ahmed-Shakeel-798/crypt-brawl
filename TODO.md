@@ -24,34 +24,38 @@ tournaments, chat, spectators.
 
 ## Decisions
 
-| # | Decision | Choice | Why |
-|---|----------|--------|-----|
-| D1 | Language | TypeScript everywhere | Shared types between engine, server and web |
-| D2 | Repo layout | pnpm workspaces monorepo | One repo, shared packages, independent apps |
-| D3 | Rules engine | Pure TypeScript package, no I/O | Testable in isolation; server and web can both import it |
-| D4 | Engine style | `(state, action) → { state, events }`, deterministic with seeded RNG | Replayable, easy to test, no hidden mutation |
-| D5 | Card definitions | Data in `packages/game-data`, interpreted by effect handlers | Tune cards without touching engine code |
-| D6 | Authority | Server holds the only real game state; clients send intents | Prevents cheating |
-| D7 | Server framework | Plain Node + Socket.IO (Fastify for HTTP health/config) | Server is small; NestJS would add boilerplate without benefit. Revisit if it grows |
-| D8 | Realtime | Socket.IO with acknowledgements on every command | Built-in reconnect, rooms, ack/error per command |
-| D9 | Validation | Zod schemas for every client → server message | Reject malformed input at the edge |
-| D10 | Concurrency | One action queue per room; actions processed one at a time | No races on the same state |
-| D11 | Hidden info | Per-player state projection (`viewFor(state, playerId)`) | Hands and deck order never leave the server |
-| D12 | Identity | Guest UUID + high-entropy reconnect token (hashed server-side), stored in localStorage | Survives socket reconnects and page reloads |
-| D13 | Live state | In memory, single server instance | Enough for 4-player rooms; no Redis for MVP |
-| D14 | Persistence | PostgreSQL + Prisma, added in Phase 5 for match history and event logs | Game does not depend on it to run |
-| D15 | Web app | React + Vite + Tailwind + Zustand | Simple, fast; no game engine needed |
-| D16 | Testing | Vitest (unit), random-play simulation, Playwright (multi-browser E2E) | Rules bugs found by simulation, not by players |
-| D17 | Delivery | Docker + GitHub Actions | Reproducible builds and CI |
-| D18 | Forfeit | Disconnected > 60 s (configurable) or leaving = knocked out | A missing player cannot stall the match |
-| D19 | Choices | All card choices (targets, discards, recovered card) sent with the play action | Each card resolves in one step; no pending-prompt state in MVP |
-| D20 | Git | Work on `main` for now; repo is `Ahmed-Shakeel-798/crypt-brawl` | Requested by the project owner |
-| D21 | Title | **Crypt Brawl** | Confirmed by the project owner |
-| D22 | Damage through guards | Carries over: oldest guard first, then next guard, then HP | Confirmed by the project owner |
+| #   | Decision              | Choice                                                                                       | Why                                                                                |
+| --- | --------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| D1  | Language              | TypeScript everywhere                                                                        | Shared types between engine, server and web                                        |
+| D2  | Repo layout           | pnpm workspaces monorepo                                                                     | One repo, shared packages, independent apps                                        |
+| D3  | Rules engine          | Pure TypeScript package, no I/O                                                              | Testable in isolation; server and web can both import it                           |
+| D4  | Engine style          | `(state, action) → { state, events }`, deterministic with seeded RNG                         | Replayable, easy to test, no hidden mutation                                       |
+| D5  | Card definitions      | Data in `packages/game-data`, interpreted by effect handlers                                 | Tune cards without touching engine code                                            |
+| D6  | Authority             | Server holds the only real game state; clients send intents                                  | Prevents cheating                                                                  |
+| D7  | Server framework      | Plain Node + Socket.IO (Fastify for HTTP health/config)                                      | Server is small; NestJS would add boilerplate without benefit. Revisit if it grows |
+| D8  | Realtime              | Socket.IO with acknowledgements on every command                                             | Built-in reconnect, rooms, ack/error per command                                   |
+| D9  | Validation            | Zod schemas for every client → server message                                                | Reject malformed input at the edge                                                 |
+| D10 | Concurrency           | One action queue per room; actions processed one at a time                                   | No races on the same state                                                         |
+| D11 | Hidden info           | Per-player state projection (`viewFor(state, playerId)`)                                     | Hands and deck order never leave the server                                        |
+| D12 | Identity              | Guest UUID + high-entropy reconnect token (hashed server-side), stored in localStorage       | Survives socket reconnects and page reloads                                        |
+| D13 | Live state            | In memory, single server instance                                                            | Enough for 4-player rooms; no Redis for MVP                                        |
+| D14 | Persistence           | PostgreSQL + Prisma, added in Phase 5 for match history and event logs                       | Game does not depend on it to run                                                  |
+| D15 | Web app               | React + Vite + Tailwind + Zustand                                                            | Simple, fast; no game engine needed                                                |
+| D16 | Testing               | Vitest (unit), random-play simulation, Playwright (multi-browser E2E)                        | Rules bugs found by simulation, not by players                                     |
+| D17 | Delivery              | Docker + GitHub Actions                                                                      | Reproducible builds and CI                                                         |
+| D18 | Forfeit               | Disconnected > 60 s (configurable) or leaving = knocked out                                  | A missing player cannot stall the match                                            |
+| D19 | Choices               | All card choices (targets, discards, recovered card) sent with the play action               | Each card resolves in one step; no pending-prompt state in MVP                     |
+| D20 | Git                   | Work on `main` for now; repo is `Ahmed-Shakeel-798/crypt-brawl`                              | Requested by the project owner                                                     |
+| D21 | Title                 | **Crypt Brawl**                                                                              | Confirmed by the project owner                                                     |
+| D22 | Damage through guards | Carries over: oldest guard first, then next guard, then HP                                   | Confirmed by the project owner                                                     |
+| D23 | TypeScript version    | TypeScript 6.x (not 7)                                                                       | typescript-eslint does not support TS 7 yet; revisit when it does                  |
+| D24 | Internal packages     | `engine`, `game-data`, `shared` export TypeScript source; no separate build                  | Vite and tsx read TS directly; the server build (tsup) bundles them                |
+| D25 | Dev connection        | Web dev server proxies `/socket.io` and `/health` to the game server                         | Browser talks to one origin in dev and prod; no CORS surprises                     |
+| D26 | Package boundaries    | `engine` has no deps; `game-data` → `engine`; `shared` → `zod`; server and web use all three | Keeps the rules engine free of I/O and UI                                          |
 
 ---
 
-## Phase 0 — Game specification  `[x]`
+## Phase 0 — Game specification `[x]`
 
 Deliverables: [`docs/GAME_RULES.md`](docs/GAME_RULES.md), [`docs/CARD_CATALOG.md`](docs/CARD_CATALOG.md).
 
@@ -71,23 +75,23 @@ Deliverables: [`docs/GAME_RULES.md`](docs/GAME_RULES.md), [`docs/CARD_CATALOG.md
 - [x] Final game title → **Crypt Brawl** (D21)
 - [x] Damage carries over through guards (D22)
 - [x] Forfeit timeout → **60 s** (D18)
-- [ ] Hero names / themes OK?
+- [x] Hero names / themes → confirmed
 - [ ] Add a card that bypasses guards? (none in the current set)
 
-## Phase 1 — Project foundation  `[ ]`
+## Phase 1 — Project foundation `[x]`
 
-- [ ] pnpm workspace, root `package.json`, `pnpm-workspace.yaml`, `.nvmrc` (Node 22 LTS)
-- [ ] `tsconfig` base + per-package configs, ESLint, Prettier
-- [ ] `packages/engine`, `packages/game-data`, `packages/shared` (types, Zod schemas, event names)
-- [ ] `apps/server` (Node + Socket.IO + Fastify) with health endpoint
-- [ ] `apps/web` (Vite + React + Tailwind) showing a placeholder screen
-- [ ] Vitest wired in every package; `pnpm test`, `pnpm lint`, `pnpm build` at root
-- [ ] GitHub Actions: install, lint, typecheck, test on push
-- [ ] `docker-compose.yml` for local dev (server + web; Postgres added in Phase 5)
+- [x] pnpm workspace, root `package.json`, `pnpm-workspace.yaml`, `.nvmrc` (Node 22 LTS)
+- [x] `tsconfig` base + per-package configs, ESLint, Prettier, `.editorconfig`
+- [x] `packages/engine` (rule constants, hero IDs), `packages/game-data` (hero roster), `packages/shared` (protocol version, event names, Zod schemas)
+- [x] `apps/server` (Fastify + Socket.IO): `/health`, `server:hello` on connect, env config with Zod, graceful shutdown
+- [x] `apps/web` (Vite + React + Tailwind): title, live server status over Socket.IO, hero roster
+- [x] Vitest in every package (16 tests); root `pnpm lint | typecheck | test | build | check`
+- [x] GitHub Actions: install, lint, format check, typecheck, test, build on push to `main` and on PRs
+- [~] `docker-compose.yml` for local dev (server + web; Postgres added in Phase 5) — config validated, not yet run (no Docker daemon in the build environment)
 
 Deliverable: `pnpm dev` runs web and server; CI is green.
 
-## Phase 2 — Rules engine  `[ ]`
+## Phase 2 — Rules engine `[ ]`
 
 - [ ] Card data in `game-data` matching `CARD_CATALOG.md` (test: 30 cards per hero, IDs unique)
 - [ ] `GameState`, `PlayerState`, `CardInstance`, `GameAction`, `GameEvent` types
@@ -107,7 +111,7 @@ Deliverable: `pnpm dev` runs web and server; CI is green.
 
 Deliverable: complete matches play out in tests with no UI or network.
 
-## Phase 3 — Multiplayer server  `[ ]`
+## Phase 3 — Multiplayer server `[ ]`
 
 - [ ] Guest session: create/resume with reconnect token
 - [ ] Rooms: create (short random code), join, leave, host transfer when host leaves
@@ -120,7 +124,7 @@ Deliverable: complete matches play out in tests with no UI or network.
 
 Deliverable: four scripted clients complete a match over the network.
 
-## Phase 4 — Web app  `[ ]`
+## Phase 4 — Web app `[ ]`
 
 - [ ] Landing: display name, create room, join by code
 - [ ] Lobby: player list, hero picker, ready, start (host)
@@ -134,7 +138,7 @@ Deliverable: four scripted clients complete a match over the network.
 
 Deliverable: a full match is playable in browsers.
 
-## Phase 5 — Hardening and persistence  `[ ]`
+## Phase 5 — Hardening and persistence `[ ]`
 
 - [ ] Playwright E2E: 2, 3 and 4 browsers play a full match
 - [ ] Tests: simultaneous actions, invalid actions, reconnect mid-turn, forfeit
@@ -144,7 +148,7 @@ Deliverable: a full match is playable in browsers.
 
 Deliverable: stable multiplayer MVP with match history.
 
-## Phase 6 — Deployment  `[ ]`
+## Phase 6 — Deployment `[ ]`
 
 - [ ] Production Dockerfiles (server, web static build)
 - [ ] Hosting for server (WebSockets over HTTPS) and web

@@ -17,13 +17,13 @@ Heroes reduced to 0 hit points are knocked out. **The last hero standing wins.**
 
 ## 2. Components (per hero)
 
-| Component   | Detail                                             |
-|-------------|----------------------------------------------------|
-| Hero        | Name, title, starting/maximum HP of **10**         |
-| Deck        | **30 cards** (see [`CARD_CATALOG.md`](CARD_CATALOG.md)) |
-| Draw pile   | Hidden, owned by the hero                          |
-| Discard pile| Public, owned by the hero                          |
-| Guards zone | Public; guard cards currently in play              |
+| Component    | Detail                                                  |
+| ------------ | ------------------------------------------------------- |
+| Hero         | Name, title, starting/maximum HP of **10**              |
+| Deck         | **30 cards** (see [`CARD_CATALOG.md`](CARD_CATALOG.md)) |
+| Draw pile    | Hidden, owned by the hero                               |
+| Discard pile | Public, owned by the hero                               |
+| Guards zone  | Public; guard cards currently in play                   |
 
 ## 3. Setup
 
@@ -38,14 +38,14 @@ Heroes reduced to 0 hit points are knocked out. **The last hero standing wins.**
 Every card has a **name**, belongs to one **hero**, and carries one or more **symbols**,
 resolved **top to bottom (in the order listed)**.
 
-| Symbol | Name         | Effect |
-|--------|--------------|--------|
-| ⚔ n    | **Strike n** | Deal *n* damage to **one opponent** of your choice (see §7). |
-| 🛡 n   | **Guard n**  | After this card resolves, it stays in front of you as a guard with *n* durability (see §8). |
-| ✚ n    | **Mend n**   | Heal *n* HP, up to the maximum of 10. |
-| 📜 n   | **Draw n**   | Draw *n* cards. |
-| ⚡     | **Surge**    | **+1 play** this turn: you play one more card (see §5 and the walkthrough in §14). |
-| ★      | **Power**    | A hero-specific effect, written on the card. |
+| Symbol | Name         | Effect                                                                                      |
+| ------ | ------------ | ------------------------------------------------------------------------------------------- |
+| ⚔ n    | **Strike n** | Deal _n_ damage to **one opponent** of your choice (see §7).                                |
+| 🛡 n    | **Guard n**  | After this card resolves, it stays in front of you as a guard with _n_ durability (see §8). |
+| ✚ n    | **Mend n**   | Heal _n_ HP, up to the maximum of 10.                                                       |
+| 📜 n   | **Draw n**   | Draw _n_ cards.                                                                             |
+| ⚡     | **Surge**    | **+1 play** this turn: you play one more card (see §5 and the walkthrough in §14).          |
+| ★      | **Power**    | A hero-specific effect, written on the card.                                                |
 
 ## 5. Turn structure
 
@@ -57,8 +57,8 @@ resolved **top to bottom (in the order listed)**.
   The R-6.1 refill guarantees the active player always has a card while a play remains.
 - **R-5.4 End of turn:** when plays remaining reaches 0 (after the card resolves), the turn
   passes to the next non-knocked-out player in seat order.
-- **R-5.5** A card whose choices cannot be made (e.g. *Melt Armor* with no guards in play,
-  *Raise the Fallen* with an empty discard pile) may still be played; the impossible parts
+- **R-5.5** A card whose choices cannot be made (e.g. _Melt Armor_ with no guards in play,
+  _Raise the Fallen_ with an empty discard pile) may still be played; the impossible parts
   simply do nothing.
 - **R-5.6 How Surge counts:** plays remaining is a counter. Playing a card spends 1; each ⚡
   on that card (or granted by its Power) adds 1 back. A card with ⚡ ⚡ therefore leaves you
@@ -83,7 +83,7 @@ resolved **top to bottom (in the order listed)**.
 - **R-7.2** A guard reduced to 0 durability is **destroyed** and goes to its owner's discard pile.
   Remaining damage **carries over** to the next guard, then to the hero's HP.
 - **R-7.3** "HP damage" means damage that actually reduced HP (after guards). Some powers
-  care about this (e.g. *Life Leech*).
+  care about this (e.g. _Life Leech_).
 - **R-7.4** Effects that "destroy a guard" remove it regardless of durability.
 - **R-7.5** Heroes never damage themselves; Strike always targets an opponent.
 
@@ -92,7 +92,7 @@ resolved **top to bottom (in the order listed)**.
 - **R-8.1** A card with a 🛡 symbol stays in its owner's guards zone after resolving, with
   durability equal to its Guard value. Its other symbols still resolve normally.
 - **R-8.2** Damage to a guard persists between turns. Guards do not heal unless a card says so
-  (e.g. *Reforge*).
+  (e.g. _Reforge_).
 - **R-8.3** A player may have any number of guards.
 
 ## 9. Knockouts and winning
@@ -112,13 +112,13 @@ resolved **top to bottom (in the order listed)**.
 All choices are made by the player who played the card and are sent with the play
 action, so a card resolves in one step:
 
-| Choice                       | Used by |
-|------------------------------|---------|
+| Choice                       | Used by                                 |
+| ---------------------------- | --------------------------------------- |
 | Target opponent (per Strike) | Strike, Life Leech, Shield Slam, Disarm |
-| Target per hit               | Flurry (3 separate hits, may differ) |
-| Target guard (any player's)  | Melt Armor |
-| Cards in own hand            | Kindling |
-| Card in own discard pile     | Raise the Fallen |
+| Target per hit               | Flurry (3 separate hits, may differ)    |
+| Target guard (any player's)  | Melt Armor                              |
+| Cards in own hand            | Kindling                                |
+| Card in own discard pile     | Raise the Fallen                        |
 
 - **R-10.1** If a card has several Strike symbols, they all hit the same chosen opponent.
 - **R-10.2** If a choice is invalid (knocked-out target, card not in hand, etc.) the server
@@ -136,19 +136,19 @@ action, so a card resolves in one step:
 
 Full card text lives in [`CARD_CATALOG.md`](CARD_CATALOG.md).
 
-| Hero | Style | Powers |
-|------|-------|--------|
-| **Brakka Ironhide**, the Iron Warden | Guards and endurance | Shield Slam, Reforge |
-| **Sella Cinderveil**, the Ember Witch | Area damage, guard breaking | Firestorm, Melt Armor, Kindling |
-| **Mortis Vane**, the Gravecaller | Drain, recursion, discard pressure | Life Leech, Raise the Fallen, Grave Pact |
-| **Ryn Quickwind**, the Gale Duelist | Tempo and chained plays | Flurry, Disarm, Tailwind |
+| Hero                                  | Style                              | Powers                                   |
+| ------------------------------------- | ---------------------------------- | ---------------------------------------- |
+| **Brakka Ironhide**, the Iron Warden  | Guards and endurance               | Shield Slam, Reforge                     |
+| **Sella Cinderveil**, the Ember Witch | Area damage, guard breaking        | Firestorm, Melt Armor, Kindling          |
+| **Mortis Vane**, the Gravecaller      | Drain, recursion, discard pressure | Life Leech, Raise the Fallen, Grave Pact |
+| **Ryn Quickwind**, the Gale Duelist   | Tempo and chained plays            | Flurry, Disarm, Tailwind                 |
 
 ## 13. Edge cases (decided)
 
 - **E1** Strike on an opponent whose guards absorb all damage: no HP is lost; Life Leech heals 0.
 - **E2** Firestorm hits each opponent separately, each through their own guards.
 - **E3** Melt Armor may target your own guard (rarely useful, but legal).
-- **E4** Raise the Fallen cannot take another *Raise the Fallen*.
+- **E4** Raise the Fallen cannot take another _Raise the Fallen_.
 - **E5** Kindling with 0 cards chosen still draws 1.
 - **E6** Grave Pact / Disarm on a player with an empty hand does nothing to them; the R-6.1
   refill then applies to anyone left with an empty hand.
@@ -172,29 +172,29 @@ and draws 3 cards (R-3.3). The server picks **Sella** to go first (R-3.4).
 
 Sella's hand: Spark, Firebolt, Ember Study.
 
-| Step | What happens | Rule | Plays | Result |
-|------|--------------|------|:-----:|--------|
-| 1 | Start of turn: Sella draws 1 (Warm Hearth). | R-5.1 | 1 | Hand: 4 cards |
-| 2 | Plays **Spark** (⚔ 1, ⚡) targeting Ryn. Playing spends 1 play. | R-5.2 | 0 | |
-| 3 | ⚔ 1 → Ryn has no guards. | R-7.1 | 0 | Ryn 10 → **9** HP |
-| 4 | ⚡ → +1 play. | R-5.6 | 1 | |
-| 5 | Plays **Firebolt** (⚔ 2) targeting Brakka. | R-5.2 | 0 | Brakka 10 → **8** HP |
-| 6 | Plays remaining is 0 → turn passes to the next seat, Ryn (seat 3). | R-5.4 | — | Sella holds Ember Study, Warm Hearth |
+| Step | What happens                                                       | Rule  | Plays | Result                               |
+| ---- | ------------------------------------------------------------------ | ----- | :---: | ------------------------------------ |
+| 1    | Start of turn: Sella draws 1 (Warm Hearth).                        | R-5.1 |   1   | Hand: 4 cards                        |
+| 2    | Plays **Spark** (⚔ 1, ⚡) targeting Ryn. Playing spends 1 play.    | R-5.2 |   0   |                                      |
+| 3    | ⚔ 1 → Ryn has no guards.                                           | R-7.1 |   0   | Ryn 10 → **9** HP                    |
+| 4    | ⚡ → +1 play.                                                      | R-5.6 |   1   |                                      |
+| 5    | Plays **Firebolt** (⚔ 2) targeting Brakka.                         | R-5.2 |   0   | Brakka 10 → **8** HP                 |
+| 6    | Plays remaining is 0 → turn passes to the next seat, Ryn (seat 3). | R-5.4 |   —   | Sella holds Ember Study, Warm Hearth |
 
 ### Scenario 2 — Chaining Surges until the hand runs out
 
 Ryn's turn. Ryn's hand after the start-of-turn draw: **Quick Cut, Parry, Second Wind**.
 Ryn is at 9 HP; Sella has no guards.
 
-| Step | What happens | Rule | Plays | Ryn's hand |
-|------|--------------|------|:-----:|:----------:|
-| 1 | Start of turn. | R-5.1 | 1 | 3 |
-| 2 | **Quick Cut** (⚔ 1, ⚡) on Sella → Sella 10 → 9. ⚡ +1. | R-5.6 | 1 | 2 |
-| 3 | **Parry** (🛡 1, ⚡) → stays in play as a guard, Parry (1). ⚡ +1. | R-8.1 | 1 | 1 |
-| 4 | **Second Wind** (✚ 1, ⚡) → Ryn 9 → 10. ⚡ +1. | R-5.6 | 1 | 0 |
-| 5 | Hand is empty after a card resolved → Ryn draws 2 (Lunge, Bandage). | R-6.1 | 1 | 2 |
-| 6 | **Lunge** (⚔ 2) on Brakka → 8 → 6. No ⚡. | | 0 | 1 |
-| 7 | Turn ends with Bandage still in hand. | R-5.4 | — | 1 |
+| Step | What happens                                                        | Rule  | Plays | Ryn's hand |
+| ---- | ------------------------------------------------------------------- | ----- | :---: | :--------: |
+| 1    | Start of turn.                                                      | R-5.1 |   1   |     3      |
+| 2    | **Quick Cut** (⚔ 1, ⚡) on Sella → Sella 10 → 9. ⚡ +1.             | R-5.6 |   1   |     2      |
+| 3    | **Parry** (🛡 1, ⚡) → stays in play as a guard, Parry (1). ⚡ +1.   | R-8.1 |   1   |     1      |
+| 4    | **Second Wind** (✚ 1, ⚡) → Ryn 9 → 10. ⚡ +1.                      | R-5.6 |   1   |     0      |
+| 5    | Hand is empty after a card resolved → Ryn draws 2 (Lunge, Bandage). | R-6.1 |   1   |     2      |
+| 6    | **Lunge** (⚔ 2) on Brakka → 8 → 6. No ⚡.                           |       |   0   |     1      |
+| 7    | Turn ends with Bandage still in hand.                               | R-5.4 |   —   |     1      |
 
 Takeaway: Surge cards cost nothing to play (spend 1, get 1 back), so a hand full of ⚡ can be
 played out entirely, and the empty-hand refill keeps the chain going.
@@ -204,10 +204,10 @@ played out entirely, and the empty-hand refill keeps the chain going.
 Brakka is at 6 HP with guards **Hold the Line (1), Iron Wall (3)** — Hold the Line was played first.
 Sella plays **Scorch** (⚔ 3) on Brakka.
 
-| Step | What happens | Rule | Brakka's guards | Brakka HP |
-|------|--------------|------|-----------------|:---------:|
-| 1 | 1st damage → oldest guard, Hold the Line 1 → 0 → **destroyed**, goes to Brakka's discard. | R-7.1, R-7.2 | Iron Wall (3) | 6 |
-| 2 | 2nd and 3rd damage carry over → Iron Wall 3 → 1. | R-7.2 | Iron Wall (1) | 6 |
+| Step | What happens                                                                              | Rule         | Brakka's guards | Brakka HP |
+| ---- | ----------------------------------------------------------------------------------------- | ------------ | --------------- | :-------: |
+| 1    | 1st damage → oldest guard, Hold the Line 1 → 0 → **destroyed**, goes to Brakka's discard. | R-7.1, R-7.2 | Iron Wall (3)   |     6     |
+| 2    | 2nd and 3rd damage carry over → Iron Wall 3 → 1.                                          | R-7.2        | Iron Wall (1)   |     6     |
 
 No HP lost. Next turn, Ryn plays **Lunge** (⚔ 2) on Brakka: Iron Wall 1 → 0 → destroyed, the
 remaining 1 damage carries through → Brakka 6 → **5** HP.
@@ -216,11 +216,11 @@ remaining 1 damage carries through → Brakka 6 → **5** HP.
 
 Mortis is at 5 HP and plays **Life Leech** (⚔ 2, then Mend equal to HP damage dealt).
 
-| Target | Target's guards | Damage to guards | HP damage | Mortis heals | Mortis HP |
-|--------|-----------------|:---:|:---:|:---:|:---:|
-| Sella, 7 HP | none | 0 | 2 → Sella 5 | 2 | 7 |
-| Brakka, 5 HP | Iron Wall (1) | 1 (destroyed) | 1 → Brakka 4 | 1 | 6 |
-| Ryn, 9 HP | Cloak of Winds (2) | 2 (destroyed) | 0 | 0 | 5 |
+| Target       | Target's guards    | Damage to guards |  HP damage   | Mortis heals | Mortis HP |
+| ------------ | ------------------ | :--------------: | :----------: | :----------: | :-------: |
+| Sella, 7 HP  | none               |        0         | 2 → Sella 5  |      2       |     7     |
+| Brakka, 5 HP | Iron Wall (1)      |  1 (destroyed)   | 1 → Brakka 4 |      1       |     6     |
+| Ryn, 9 HP    | Cloak of Winds (2) |  2 (destroyed)   |      0       |      0       |     5     |
 
 Guards always soak Life Leech first (no card in the current set bypasses guards), so the best
 Leech target is usually an unguarded opponent (R-7.3, E1).
@@ -260,13 +260,13 @@ Guards in play are **not** shuffled back — only the discard pile is.
 Three players left: Sella (active, 4 HP), Brakka (1 HP, no guards), Ryn (1 HP, guard Parry (1)).
 Sella's hand: **Spark, Firestorm**.
 
-| Step | What happens | Rule | Plays |
-|------|--------------|------|:-----:|
-| 1 | **Spark** (⚔ 1, ⚡) on Ryn → Parry absorbs it and is destroyed. Ryn stays at 1. ⚡ +1. | R-7.1 | 1 |
-| 2 | **Firestorm** → 1 damage to each opponent separately (E2). | | 0 |
-| 3 | Brakka 1 → 0 → **knocked out**. Brakka's hand, piles and guards leave the game. | R-9.1 | |
-| 4 | Ryn 1 → 0 → **knocked out**. | R-9.1 | |
-| 5 | Sella is the last hero standing → **Sella wins** immediately. | R-9.2, R-9.4 | |
+| Step | What happens                                                                           | Rule         | Plays |
+| ---- | -------------------------------------------------------------------------------------- | ------------ | :---: |
+| 1    | **Spark** (⚔ 1, ⚡) on Ryn → Parry absorbs it and is destroyed. Ryn stays at 1. ⚡ +1. | R-7.1        |   1   |
+| 2    | **Firestorm** → 1 damage to each opponent separately (E2).                             |              |   0   |
+| 3    | Brakka 1 → 0 → **knocked out**. Brakka's hand, piles and guards leave the game.        | R-9.1        |       |
+| 4    | Ryn 1 → 0 → **knocked out**.                                                           | R-9.1        |       |
+| 5    | Sella is the last hero standing → **Sella wins** immediately.                          | R-9.2, R-9.4 |       |
 
 Had Sella played Firestorm first, Parry would have saved Ryn, and with no ⚡ on Firestorm her
 turn would have ended there, leaving Ryn alive — order matters.

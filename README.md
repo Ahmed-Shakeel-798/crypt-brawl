@@ -8,3 +8,23 @@ Guests create a room, share the code, pick a hero and brawl until one hero is le
 - Plan, decisions and progress: [`TODO.md`](TODO.md)
 
 All heroes, cards, names and artwork are original to this project.
+
+## Development
+
+Requires Node 22 and pnpm 10 (`corepack enable` installs the right pnpm).
+
+```bash
+pnpm install
+pnpm dev        # game server on :3001, web app on http://localhost:5173
+pnpm check      # lint, format check, typecheck, tests, build
+```
+
+Or with Docker: `docker compose up`, then open http://localhost:5173.
+
+| Path                 | What it is                                              |
+| -------------------- | ------------------------------------------------------- |
+| `apps/server`        | Game server: Fastify (HTTP) + Socket.IO (real-time)     |
+| `apps/web`           | Web client: React + Vite + Tailwind                     |
+| `packages/engine`    | Rules engine: pure TypeScript, no I/O                   |
+| `packages/game-data` | Heroes and cards as data                                |
+| `packages/shared`    | Client/server protocol: event names, Zod schemas, types |

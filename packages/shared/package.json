@@ -1,0 +1,21 @@
+{
+  "name": "@crypt-brawl/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Client/server protocol: event names, Zod schemas and shared types.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crypt-brawl/engine": "workspace:*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

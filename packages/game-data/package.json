@@ -1,0 +1,20 @@
+{
+  "name": "@crypt-brawl/game-data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hero and card definitions for Crypt Brawl (see docs/CARD_CATALOG.md).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@crypt-brawl/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
