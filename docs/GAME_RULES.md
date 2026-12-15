@@ -64,6 +64,10 @@ resolved **top to bottom (in the order listed)**.
   on that card (or granted by its Power) adds 1 back. A card with ⚡ ⚡ therefore leaves you
   with **one more** play than before you played it. Unused plays never carry over to a
   later turn, and Surge on another player's card has no effect on you.
+- **R-5.7 Nothing to play:** if the active player has plays remaining but no cards in hand
+  even after the R-6.1 refill (their draw and discard piles are both empty), their turn ends.
+  A player who starts a turn with no card to play is skipped. (Every deck has enough
+  non-guard cards that this cannot normally happen; the rule exists so a match can never stall.)
 
 ## 6. Drawing and decks
 
@@ -82,8 +86,8 @@ resolved **top to bottom (in the order listed)**.
   first**. Each point of damage removes 1 durability.
 - **R-7.2** A guard reduced to 0 durability is **destroyed** and goes to its owner's discard pile.
   Remaining damage **carries over** to the next guard, then to the hero's HP.
-- **R-7.3** "HP damage" means damage that actually reduced HP (after guards). Some powers
-  care about this (e.g. _Life Leech_).
+- **R-7.3** "HP damage" means damage that actually reduced HP (after guards). It can never
+  exceed the HP the target had left. Some powers care about this (e.g. _Life Leech_).
 - **R-7.4** Effects that "destroy a guard" remove it regardless of durability.
 - **R-7.5** Heroes never damage themselves; Strike always targets an opponent.
 
@@ -122,7 +126,10 @@ action, so a card resolves in one step:
 
 - **R-10.1** If a card has several Strike symbols, they all hit the same chosen opponent.
 - **R-10.2** If a choice is invalid (knocked-out target, card not in hand, etc.) the server
-  rejects the action and nothing changes.
+  rejects the action and nothing changes. Choices a card does not use are also rejected.
+- **R-10.3** Choosing a guard for _Melt Armor_ and a card for _Raise the Fallen_ is optional;
+  without a choice, that part of the card does nothing. Targets for Strikes and Flurry hits
+  are always required.
 
 ## 11. Hidden information
 
@@ -183,18 +190,18 @@ Sella's hand: Spark, Firebolt, Ember Study.
 
 ### Scenario 2 — Chaining Surges until the hand runs out
 
-Ryn's turn. Ryn's hand after the start-of-turn draw: **Quick Cut, Parry, Second Wind**.
-Ryn is at 9 HP; Sella has no guards.
+Ryn's turn. Ryn's hand after the start-of-turn draw: **Quick Cut, Quick Cut, Disarm**.
+Brakka is at 8 HP; Sella is at 10 HP holding 2 cards; nobody has guards.
 
-| Step | What happens                                                        | Rule  | Plays | Ryn's hand |
-| ---- | ------------------------------------------------------------------- | ----- | :---: | :--------: |
-| 1    | Start of turn.                                                      | R-5.1 |   1   |     3      |
-| 2    | **Quick Cut** (⚔ 1, ⚡) on Sella → Sella 10 → 9. ⚡ +1.             | R-5.6 |   1   |     2      |
-| 3    | **Parry** (🛡 1, ⚡) → stays in play as a guard, Parry (1). ⚡ +1.   | R-8.1 |   1   |     1      |
-| 4    | **Second Wind** (✚ 1, ⚡) → Ryn 9 → 10. ⚡ +1.                      | R-5.6 |   1   |     0      |
-| 5    | Hand is empty after a card resolved → Ryn draws 2 (Lunge, Bandage). | R-6.1 |   1   |     2      |
-| 6    | **Lunge** (⚔ 2) on Brakka → 8 → 6. No ⚡.                           |       |   0   |     1      |
-| 7    | Turn ends with Bandage still in hand.                               | R-5.4 |   —   |     1      |
+| Step | What happens                                                                     | Rule  | Plays | Ryn's hand |
+| ---- | -------------------------------------------------------------------------------- | ----- | :---: | :--------: |
+| 1    | Start of turn.                                                                   | R-5.1 |   1   |     3      |
+| 2    | **Quick Cut** (⚔ 1, ⚡) on Sella → Sella 10 → 9. ⚡ +1.                          | R-5.6 |   1   |     2      |
+| 3    | **Quick Cut** (⚔ 1, ⚡) on Brakka → Brakka 8 → 7. ⚡ +1.                         | R-5.6 |   1   |     1      |
+| 4    | **Disarm** on Sella → she discards 1 of her 2 cards at random (revealed). ⚡ +1. | R-5.6 |   1   |     0      |
+| 5    | Ryn's hand is empty after a card resolved → Ryn draws 2 (Lunge, Bandage).        | R-6.1 |   1   |     2      |
+| 6    | **Lunge** (⚔ 2) on Brakka → 7 → 5. No ⚡.                                        |       |   0   |     1      |
+| 7    | Turn ends with Bandage still in hand.                                            | R-5.4 |   —   |     1      |
 
 Takeaway: Surge cards cost nothing to play (spend 1, get 1 back), so a hand full of ⚡ can be
 played out entirely, and the empty-hand refill keeps the chain going.
@@ -238,20 +245,24 @@ If Brakka had guards totalling 6, Shield Slam would still deal 4.
 
 ### Scenario 6 — Grave Pact, random discards and refills
 
-Mortis plays **Grave Pact** with two opponents: Sella holds **1** card, Ryn holds **3**.
+Mortis plays **Grave Pact** with two opponents: Sella (10 HP) holds **1** card, Ryn (10 HP,
+guard Parry (2)) holds **3**.
 
-1. Sella discards a random card — her only card, Ember Study. It is revealed to everyone (R-11.3).
-2. Ryn discards one of his 3 cards at random (revealed). Ryn keeps 2.
-3. Grave Pact has finished resolving → empty-hand check for every player (R-6.1):
+1. 1 damage to each opponent, in seat order (E2): Sella 10 → **9**; Ryn's Parry absorbs it → Parry (1).
+2. Sella discards a random card — her only card, Ember Study. It is revealed to everyone (R-11.3).
+3. Ryn discards one of his 3 cards at random (revealed). Ryn keeps 2.
+4. Grave Pact has finished resolving → empty-hand check for every player (R-6.1):
    Sella's hand is empty → she draws **2** right away, even though it's not her turn.
 
 ### Scenario 7 — Running out of cards (reshuffle)
 
-Ryn must draw 2 (refill). His draw pile has **1** card; his discard pile has 12.
+Ryn plays **Quick Cut**, his last card. His draw pile has **1** card; his discard pile has 12;
+he has a guard, Parry, in play.
 
-1. Draw the 1 card from the draw pile.
-2. Draw pile is empty → shuffle the 12 discarded cards into a new draw pile (R-6.2).
-3. Draw the 2nd card from the new pile.
+1. Quick Cut resolves (⚔ 1, ⚡) and goes to the discard pile, which now holds 13 cards.
+2. Ryn's hand is empty → he must draw 2 (R-6.1). He draws the 1 card from the draw pile.
+3. Draw pile is empty → shuffle the 13 discarded cards into a new draw pile (R-6.2).
+4. Draw the 2nd card from the new pile. Ryn still has a play left (from ⚡) and 2 cards.
 
 Guards in play are **not** shuffled back — only the discard pile is.
 

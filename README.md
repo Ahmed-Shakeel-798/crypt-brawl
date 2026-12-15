@@ -17,14 +17,16 @@ Requires Node 22 and pnpm 10 (`corepack enable` installs the right pnpm).
 pnpm install
 pnpm dev        # game server on :3001, web app on http://localhost:5173
 pnpm check      # lint, format check, typecheck, tests, build
+pnpm --filter @crypt-brawl/simulator report   # balance report (60,000 simulated matches)
 ```
 
 Or with Docker: `docker compose up`, then open http://localhost:5173.
 
-| Path                 | What it is                                              |
-| -------------------- | ------------------------------------------------------- |
-| `apps/server`        | Game server: Fastify (HTTP) + Socket.IO (real-time)     |
-| `apps/web`           | Web client: React + Vite + Tailwind                     |
-| `packages/engine`    | Rules engine: pure TypeScript, no I/O                   |
-| `packages/game-data` | Heroes and cards as data                                |
-| `packages/shared`    | Client/server protocol: event names, Zod schemas, types |
+| Path                 | What it is                                                  |
+| -------------------- | ----------------------------------------------------------- |
+| `apps/server`        | Game server: Fastify (HTTP) + Socket.IO (real-time)         |
+| `apps/web`           | Web client: React + Vite + Tailwind                         |
+| `packages/engine`    | Rules engine: pure TypeScript, no I/O                       |
+| `packages/game-data` | Heroes and cards as data                                    |
+| `packages/shared`    | Client/server protocol: event names, Zod schemas, types     |
+| `packages/simulator` | Random-play simulation, balance report, rule scenario tests |

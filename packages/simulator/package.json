@@ -1,0 +1,23 @@
+{
+  "name": "@crypt-brawl/simulator",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Random-play simulation, invariant checks, balance report and rule scenarios. Test-only.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "report": "tsx src/report.ts"
+  },
+  "dependencies": {
+    "@crypt-brawl/engine": "workspace:*",
+    "@crypt-brawl/game-data": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}
