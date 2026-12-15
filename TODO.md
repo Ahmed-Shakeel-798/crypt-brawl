@@ -43,9 +43,11 @@ tournaments, chat, spectators.
 | D15 | Web app | React + Vite + Tailwind + Zustand | Simple, fast; no game engine needed |
 | D16 | Testing | Vitest (unit), random-play simulation, Playwright (multi-browser E2E) | Rules bugs found by simulation, not by players |
 | D17 | Delivery | Docker + GitHub Actions | Reproducible builds and CI |
-| D18 | Forfeit | Disconnected > 90 s (configurable) or leaving = knocked out | A missing player cannot stall the match |
+| D18 | Forfeit | Disconnected > 60 s (configurable) or leaving = knocked out | A missing player cannot stall the match |
 | D19 | Choices | All card choices (targets, discards, recovered card) sent with the play action | Each card resolves in one step; no pending-prompt state in MVP |
-| D20 | Git | Work on `main` for now | Requested by the project owner |
+| D20 | Git | Work on `main` for now; repo is `Ahmed-Shakeel-798/crypt-brawl` | Requested by the project owner |
+| D21 | Title | **Crypt Brawl** | Confirmed by the project owner |
+| D22 | Damage through guards | Carries over: oldest guard first, then next guard, then HP | Confirmed by the project owner |
 
 ---
 
@@ -61,14 +63,16 @@ Deliverables: [`docs/GAME_RULES.md`](docs/GAME_RULES.md), [`docs/CARD_CATALOG.md
 - [x] Four original heroes, 30 cards each, with card IDs
 - [x] Effect primitives derived from the card list
 - [x] Edge cases E1–E9 decided
-- [ ] Owner review of rules and cards (open questions below)
+- [x] Worked examples (`GAME_RULES.md` §14, 10 scenarios) to seed engine tests
+- [~] Owner review of rules and cards (title, guards and forfeit confirmed)
 
 ### Open questions for review
 
-- [ ] Final game title (Crypt Brawl is a placeholder).
-- [ ] Damage carry-over through guards (current rule) vs. "a strike stops at the first guard".
-- [ ] Forfeit timeout length (90 s).
+- [x] Final game title → **Crypt Brawl** (D21)
+- [x] Damage carries over through guards (D22)
+- [x] Forfeit timeout → **60 s** (D18)
 - [ ] Hero names / themes OK?
+- [ ] Add a card that bypasses guards? (none in the current set)
 
 ## Phase 1 — Project foundation  `[ ]`
 
@@ -96,7 +100,7 @@ Deliverable: `pnpm dev` runs web and server; CI is green.
 - [ ] Action validation (R-10.x) with clear error codes
 - [ ] Knockouts, forfeit action, winner (R-9.x)
 - [ ] `viewFor(state, playerId)` projection (R-11.x)
-- [ ] Unit tests per rule ID and per edge case E1–E9
+- [ ] Unit tests per rule ID, per edge case E1–E9 and per §14 scenario
 - [ ] Random-play simulation: thousands of seeded matches, 2/3/4 players; asserts invariants
       (HP 0–10, card counts conserved, exactly one winner, no stuck turns)
 - [ ] Balance report from simulation (win rate per hero and per seat) → tune catalog

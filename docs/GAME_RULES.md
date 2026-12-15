@@ -1,6 +1,6 @@
 # Crypt Brawl — Game Rules
 
-> **Crypt Brawl** is a working title. It is an original fast-paced free-for-all card
+> **Crypt Brawl** is an original fast-paced free-for-all card
 > game for 2–4 players: every hero, card, name and number here is our own.
 > This document is the source of truth for the game engine. If the engine and this
 > document disagree, one of them is a bug.
@@ -44,7 +44,7 @@ resolved **top to bottom (in the order listed)**.
 | 🛡 n   | **Guard n**  | After this card resolves, it stays in front of you as a guard with *n* durability (see §8). |
 | ✚ n    | **Mend n**   | Heal *n* HP, up to the maximum of 10. |
 | 📜 n   | **Draw n**   | Draw *n* cards. |
-| ⚡     | **Surge**    | You may play **one additional card** this turn. |
+| ⚡     | **Surge**    | **+1 play** this turn: you play one more card (see §5 and the walkthrough in §14). |
 | ★      | **Power**    | A hero-specific effect, written on the card. |
 
 ## 5. Turn structure
@@ -60,6 +60,10 @@ resolved **top to bottom (in the order listed)**.
 - **R-5.5** A card whose choices cannot be made (e.g. *Melt Armor* with no guards in play,
   *Raise the Fallen* with an empty discard pile) may still be played; the impossible parts
   simply do nothing.
+- **R-5.6 How Surge counts:** plays remaining is a counter. Playing a card spends 1; each ⚡
+  on that card (or granted by its Power) adds 1 back. A card with ⚡ ⚡ therefore leaves you
+  with **one more** play than before you played it. Unused plays never carry over to a
+  later turn, and Surge on another player's card has no effect on you.
 
 ## 6. Drawing and decks
 
@@ -98,7 +102,7 @@ resolved **top to bottom (in the order listed)**.
 - **R-9.2** If the active player knocks out every remaining opponent, they win immediately,
   even with plays remaining.
 - **R-9.3** If a player **leaves** the match, or stays **disconnected** past the forfeit
-  timeout (MVP: 90 seconds, configurable), they are knocked out (forfeit).
+  timeout (**60 seconds**, configurable), they are knocked out (forfeit).
 - **R-9.4** When one hero remains, the match ends and that player wins. Because heroes never
   damage themselves, the active player always survives their own turn, so there is
   always exactly one winner.
@@ -152,7 +156,147 @@ Full card text lives in [`CARD_CATALOG.md`](CARD_CATALOG.md).
 - **E8** Shield Slam's damage uses guard durability **at the moment it resolves**; it is capped at 4.
 - **E9** A player knocked out mid-resolution is skipped by any remaining effects of that card.
 
-## 14. Glossary
+## 14. Example play
+
+Worked examples of the rules above. Each scenario lists the state before, every step in
+order with the rule that applies, and the state after. These are written so they can be
+turned directly into engine tests.
+
+Notation: **HP** = hit points. Guards are listed oldest first as `Card (durability)`.
+**Plays** = plays remaining.
+
+### Scenario 1 — Setup and a first turn with Surge
+
+Three players: **Brakka** (seat 1), **Sella** (seat 2), **Ryn** (seat 3). Everyone is at 10 HP
+and draws 3 cards (R-3.3). The server picks **Sella** to go first (R-3.4).
+
+Sella's hand: Spark, Firebolt, Ember Study.
+
+| Step | What happens | Rule | Plays | Result |
+|------|--------------|------|:-----:|--------|
+| 1 | Start of turn: Sella draws 1 (Warm Hearth). | R-5.1 | 1 | Hand: 4 cards |
+| 2 | Plays **Spark** (⚔ 1, ⚡) targeting Ryn. Playing spends 1 play. | R-5.2 | 0 | |
+| 3 | ⚔ 1 → Ryn has no guards. | R-7.1 | 0 | Ryn 10 → **9** HP |
+| 4 | ⚡ → +1 play. | R-5.6 | 1 | |
+| 5 | Plays **Firebolt** (⚔ 2) targeting Brakka. | R-5.2 | 0 | Brakka 10 → **8** HP |
+| 6 | Plays remaining is 0 → turn passes to the next seat, Ryn (seat 3). | R-5.4 | — | Sella holds Ember Study, Warm Hearth |
+
+### Scenario 2 — Chaining Surges until the hand runs out
+
+Ryn's turn. Ryn's hand after the start-of-turn draw: **Quick Cut, Parry, Second Wind**.
+Ryn is at 9 HP; Sella has no guards.
+
+| Step | What happens | Rule | Plays | Ryn's hand |
+|------|--------------|------|:-----:|:----------:|
+| 1 | Start of turn. | R-5.1 | 1 | 3 |
+| 2 | **Quick Cut** (⚔ 1, ⚡) on Sella → Sella 10 → 9. ⚡ +1. | R-5.6 | 1 | 2 |
+| 3 | **Parry** (🛡 1, ⚡) → stays in play as a guard, Parry (1). ⚡ +1. | R-8.1 | 1 | 1 |
+| 4 | **Second Wind** (✚ 1, ⚡) → Ryn 9 → 10. ⚡ +1. | R-5.6 | 1 | 0 |
+| 5 | Hand is empty after a card resolved → Ryn draws 2 (Lunge, Bandage). | R-6.1 | 1 | 2 |
+| 6 | **Lunge** (⚔ 2) on Brakka → 8 → 6. No ⚡. | | 0 | 1 |
+| 7 | Turn ends with Bandage still in hand. | R-5.4 | — | 1 |
+
+Takeaway: Surge cards cost nothing to play (spend 1, get 1 back), so a hand full of ⚡ can be
+played out entirely, and the empty-hand refill keeps the chain going.
+
+### Scenario 3 — Guards absorb damage and it carries over
+
+Brakka is at 6 HP with guards **Hold the Line (1), Iron Wall (3)** — Hold the Line was played first.
+Sella plays **Scorch** (⚔ 3) on Brakka.
+
+| Step | What happens | Rule | Brakka's guards | Brakka HP |
+|------|--------------|------|-----------------|:---------:|
+| 1 | 1st damage → oldest guard, Hold the Line 1 → 0 → **destroyed**, goes to Brakka's discard. | R-7.1, R-7.2 | Iron Wall (3) | 6 |
+| 2 | 2nd and 3rd damage carry over → Iron Wall 3 → 1. | R-7.2 | Iron Wall (1) | 6 |
+
+No HP lost. Next turn, Ryn plays **Lunge** (⚔ 2) on Brakka: Iron Wall 1 → 0 → destroyed, the
+remaining 1 damage carries through → Brakka 6 → **5** HP.
+
+### Scenario 4 — Life Leech against guards
+
+Mortis is at 5 HP and plays **Life Leech** (⚔ 2, then Mend equal to HP damage dealt).
+
+| Target | Target's guards | Damage to guards | HP damage | Mortis heals | Mortis HP |
+|--------|-----------------|:---:|:---:|:---:|:---:|
+| Sella, 7 HP | none | 0 | 2 → Sella 5 | 2 | 7 |
+| Brakka, 5 HP | Iron Wall (1) | 1 (destroyed) | 1 → Brakka 4 | 1 | 6 |
+| Ryn, 9 HP | Cloak of Winds (2) | 2 (destroyed) | 0 | 0 | 5 |
+
+Guards always soak Life Leech first (no card in the current set bypasses guards), so the best
+Leech target is usually an unguarded opponent (R-7.3, E1).
+
+### Scenario 5 — Shield Slam uses your own guards
+
+Brakka has guards **Iron Wall (2), Tower Shield (2)** — total durability 4. Brakka plays
+**Shield Slam** on Ryn, who has **Parry (1)**.
+
+1. Damage = total durability of Brakka's guards = 4, capped at 4 → **4** (E8).
+2. Brakka's guards are **not** damaged; they stay Iron Wall (2), Tower Shield (2).
+3. Ryn's Parry absorbs 1 → destroyed; 3 carries over → Ryn 10 → **7** HP.
+
+If Brakka had guards totalling 6, Shield Slam would still deal 4.
+
+### Scenario 6 — Grave Pact, random discards and refills
+
+Mortis plays **Grave Pact** with two opponents: Sella holds **1** card, Ryn holds **3**.
+
+1. Sella discards a random card — her only card, Ember Study. It is revealed to everyone (R-11.3).
+2. Ryn discards one of his 3 cards at random (revealed). Ryn keeps 2.
+3. Grave Pact has finished resolving → empty-hand check for every player (R-6.1):
+   Sella's hand is empty → she draws **2** right away, even though it's not her turn.
+
+### Scenario 7 — Running out of cards (reshuffle)
+
+Ryn must draw 2 (refill). His draw pile has **1** card; his discard pile has 12.
+
+1. Draw the 1 card from the draw pile.
+2. Draw pile is empty → shuffle the 12 discarded cards into a new draw pile (R-6.2).
+3. Draw the 2nd card from the new pile.
+
+Guards in play are **not** shuffled back — only the discard pile is.
+
+### Scenario 8 — Knockouts and an immediate win
+
+Three players left: Sella (active, 4 HP), Brakka (1 HP, no guards), Ryn (1 HP, guard Parry (1)).
+Sella's hand: **Spark, Firestorm**.
+
+| Step | What happens | Rule | Plays |
+|------|--------------|------|:-----:|
+| 1 | **Spark** (⚔ 1, ⚡) on Ryn → Parry absorbs it and is destroyed. Ryn stays at 1. ⚡ +1. | R-7.1 | 1 |
+| 2 | **Firestorm** → 1 damage to each opponent separately (E2). | | 0 |
+| 3 | Brakka 1 → 0 → **knocked out**. Brakka's hand, piles and guards leave the game. | R-9.1 | |
+| 4 | Ryn 1 → 0 → **knocked out**. | R-9.1 | |
+| 5 | Sella is the last hero standing → **Sella wins** immediately. | R-9.2, R-9.4 | |
+
+Had Sella played Firestorm first, Parry would have saved Ryn, and with no ⚡ on Firestorm her
+turn would have ended there, leaving Ryn alive — order matters.
+
+### Scenario 9 — Melt Armor and Kindling
+
+Sella's turn, plays 1. Brakka has guards **Iron Wall (3), Buckler Bash (1)**.
+
+1. **Melt Armor** → Sella chooses Brakka's Iron Wall → destroyed regardless of durability (R-7.4).
+   Then 📜 1. Plays 0 → turn ends.
+
+Next turn, Sella's hand is Scorch, Ash Ward, Warm Hearth, Spark and she plays **Kindling**:
+
+1. She chooses to discard Ash Ward and Warm Hearth (2 cards, up to 3 allowed).
+2. Draws 2 + 1 = **3** cards. With 0 chosen she would still draw 1 (E5).
+
+### Scenario 10 — Disconnect and forfeit
+
+It's Ryn's turn in a 3-player match and Ryn's connection drops.
+
+1. The server marks Ryn as disconnected and starts a **60-second** forfeit timer (R-9.3).
+   Other players see Ryn as "reconnecting…". The match waits.
+2. **If Ryn reconnects within 60 s:** the timer stops, Ryn receives the current state and
+   continues the same turn with the same plays remaining.
+3. **If not:** Ryn is knocked out (forfeit). His cards and guards leave the game, and the turn
+   passes to the next player in seat order. If only one hero remains, that player wins.
+
+Leaving the room on purpose is an immediate forfeit, with no timer.
+
+## 15. Glossary
 
 - **Active player** — the player whose turn it is.
 - **Opponent** — any other hero not knocked out.

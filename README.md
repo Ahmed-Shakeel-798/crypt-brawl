@@ -1,4 +1,4 @@
-# Crypt Brawl (working title)
+# Crypt Brawl
 
 An original, real-time, 2–4 player free-for-all card game for the web.
 Guests create a room, share the code, pick a hero and brawl until one hero is left standing.
