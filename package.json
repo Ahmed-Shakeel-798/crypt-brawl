@@ -9,12 +9,13 @@
   "scripts": {
     "dev": "pnpm --parallel --filter @crypt-brawl/server --filter @crypt-brawl/web dev",
     "build": "pnpm -r build",
-    "test": "pnpm -r test",
+    "test": "pnpm -r --filter '!@crypt-brawl/e2e' test",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
+    "e2e": "pnpm build && pnpm --filter @crypt-brawl/e2e test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

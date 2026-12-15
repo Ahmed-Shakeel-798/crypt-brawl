@@ -172,6 +172,8 @@ export const HealthResponseSchema = z.object({
   status: z.literal('ok'),
   protocolVersion: z.number().int().positive(),
   uptimeSeconds: z.number().nonnegative(),
+  /** Whether finished matches are being stored. */
+  database: z.enum(['ok', 'disabled', 'error']),
 });
 export type HealthResponse = z.infer<typeof HealthResponseSchema>;
 

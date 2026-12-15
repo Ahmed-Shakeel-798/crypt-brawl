@@ -10,6 +10,10 @@ services:
       COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
       DEV_HOST: 0.0.0.0
       CORS_ORIGINS: http://localhost:5173
+      DATABASE_URL: postgres://crypt:crypt@db:5432/crypt
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - '5173:5173'
       - '3001:3001'
@@ -22,11 +26,32 @@ services:
       - engine_node_modules:/app/packages/engine/node_modules
       - game_data_node_modules:/app/packages/game-data/node_modules
       - shared_node_modules:/app/packages/shared/node_modules
+      - simulator_node_modules:/app/packages/simulator/node_modules
+      - e2e_node_modules:/app/e2e/node_modules
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: crypt
+      POSTGRES_PASSWORD: crypt
+      POSTGRES_DB: crypt
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U crypt']
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
+  pgdata:
   node_modules:
   server_node_modules:
   web_node_modules:
   engine_node_modules:
   game_data_node_modules:
   shared_node_modules:
+  simulator_node_modules:
+  e2e_node_modules:

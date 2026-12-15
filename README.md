@@ -19,10 +19,14 @@ pnpm install
 pnpm dev        # game server on :3001, web app on http://localhost:5173
                 # open it in two browser windows (or a private window) to play
 pnpm check      # lint, format check, typecheck, tests, build
+pnpm e2e        # browser tests: builds, starts the servers, plays matches in Chromium
 pnpm --filter @crypt-brawl/simulator report   # balance report (60,000 simulated matches)
 ```
 
-Or with Docker: `docker compose up`, then open http://localhost:5173.
+Or with Docker: `docker compose up` (game, web app and PostgreSQL), then open http://localhost:5173.
+
+Match history is stored in PostgreSQL when `DATABASE_URL` is set (see
+`apps/server/.env.example`); without it the game runs the same, it just doesn't keep history.
 
 | Path                 | What it is                                                  |
 | -------------------- | ----------------------------------------------------------- |
@@ -32,3 +36,4 @@ Or with Docker: `docker compose up`, then open http://localhost:5173.
 | `packages/game-data` | Heroes and cards as data                                    |
 | `packages/shared`    | Client/server protocol: event names, Zod schemas, types     |
 | `packages/simulator` | Random-play simulation, balance report, rule scenario tests |
+| `e2e`                | Browser tests (Playwright) against the production builds    |

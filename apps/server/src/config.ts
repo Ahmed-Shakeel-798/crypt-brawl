@@ -17,6 +17,11 @@ const ConfigSchema = z.object({
         .filter(Boolean),
     ),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
+  /** PostgreSQL connection string. Optional: without it, finished matches are not stored. */
+  DATABASE_URL: z
+    .string()
+    .regex(/^postgres(ql)?:\/\//, 'DATABASE_URL must start with postgres:// or postgresql://')
+    .optional(),
   /** R-9.3: how long a disconnected player has to come back during a match. */
   FORFEIT_TIMEOUT_MS: ms(RULES.forfeitTimeoutMs),
   /** How long a disconnected player keeps their seat in a lobby. */

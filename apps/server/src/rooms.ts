@@ -1,4 +1,4 @@
-import { randomBytes, randomInt } from 'node:crypto';
+import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import {
   applyAction,
   createGame,
@@ -20,8 +20,17 @@ import {
   type RoomView,
   type SeatView,
 } from '@crypt-brawl/shared';
+import type { MatchRecord, PlayerResult } from './db/recorder.js';
 
 export type Seat = SeatView;
+
+/** The match in progress, kept so it can be saved (and replayed) when it ends. */
+export interface ActiveMatch {
+  id: string;
+  seed: string;
+  startedAt: Date;
+  actions: MatchRecord['actions'];
+}
 
 export interface Room {
   code: string;
@@ -29,6 +38,7 @@ export interface Room {
   status: RoomStatus;
   seats: Seat[];
   game: GameState | null;
+  match: ActiveMatch | null;
   /** Disconnect timers by player id (lobby removal or match forfeit). */
   timers: Map<string, ReturnType<typeof setTimeout>>;
   lastActivity: number;
@@ -40,6 +50,8 @@ export interface RoomManagerOptions {
   lobbyTimeoutMs: number;
   /** Called after every change to a room, with any game events it produced. */
   onChange: (room: Room, events: GameEvent[]) => void;
+  /** Called once when a match ends, with everything needed to store and replay it. */
+  onMatchFinished?: (match: MatchRecord) => void;
   /** Called when a player is removed from a room without asking (lobby timeout). */
   onRemoved?: (playerId: string, room: Room) => void;
   now?: () => number;
@@ -117,6 +129,7 @@ export class RoomManager {
       status: 'lobby',
       seats: [],
       game: null,
+      match: null,
       timers: new Map(),
       lastActivity: this.now(),
     };
@@ -202,15 +215,18 @@ export class RoomManager {
       return fail('NOT_READY', 'Every player must pick a hero and be ready');
     }
 
-    const { state, events } = createGame(
-      {
-        seed: this.newSeed(),
-        players: room.seats.map((s) => ({ id: s.id, heroId: s.heroId! })),
-      },
-      this.options.catalog,
-    );
+    const seed = this.newSeed();
+    const players = room.seats.map((s) => ({ id: s.id, heroId: s.heroId! }));
+    const { state, events } = createGame({ seed, players }, this.options.catalog);
+    const startedAt = new Date(this.now());
     room.game = state;
     room.status = 'playing';
+    room.match = {
+      id: randomUUID(),
+      seed,
+      startedAt,
+      actions: [{ seq: 0, at: startedAt, action: { type: 'START', players }, events }],
+    };
     this.changed(room, events);
     return ok();
   }
@@ -229,7 +245,7 @@ export class RoomManager {
     };
     const result = applyAction(room.game, action, this.options.catalog);
     if (!result.ok) return { ok: false, error: result.error };
-    this.changed(room, this.commit(room, result));
+    this.changed(room, this.commit(room, action, result));
     return ok();
   }
 
@@ -241,6 +257,7 @@ export class RoomManager {
 
     room.status = 'lobby';
     room.game = null;
+    room.match = null;
     room.seats = room.seats.filter((s) => !s.left);
     for (const seat of room.seats) {
       seat.ready = false;
@@ -325,16 +342,57 @@ export class RoomManager {
     if (!room.game) return [];
     const result = applyAction(room.game, action, this.options.catalog);
     // A forfeit can only fail if the player is already out; that is fine to ignore.
-    return result.ok ? this.commit(room, result) : [];
+    return result.ok ? this.commit(room, action, result) : [];
   }
 
-  private commit(room: Room, result: Extract<ActionResult, { ok: true }>): GameEvent[] {
+  private commit(
+    room: Room,
+    action: GameAction,
+    result: Extract<ActionResult, { ok: true }>,
+  ): GameEvent[] {
     room.game = result.state;
+    room.match?.actions.push({
+      seq: room.match.actions.length,
+      at: new Date(this.now()),
+      action,
+      events: result.events,
+    });
     if (result.state.status === 'finished') {
       room.status = 'finished';
       for (const playerId of room.timers.keys()) this.clearTimer(room, playerId);
+      const record = this.matchRecord(room);
+      if (record) this.options.onMatchFinished?.(record);
     }
     return result.events;
+  }
+
+  private matchRecord(room: Room): MatchRecord | null {
+    const { game, match } = room;
+    if (!game || !match || game.winnerId === null) return null;
+    const outcome = new Map<string, PlayerResult>();
+    for (const { events } of match.actions) {
+      for (const event of events) {
+        if (event.type !== 'PLAYER_KNOCKED_OUT') continue;
+        outcome.set(event.playerId, event.reason === 'damage' ? 'knocked_out' : event.reason);
+      }
+    }
+    return {
+      id: match.id,
+      roomCode: room.code,
+      seed: match.seed,
+      startedAt: match.startedAt,
+      finishedAt: new Date(this.now()),
+      winnerId: game.winnerId,
+      turns: game.turnNumber,
+      players: game.players.map((p, seat) => ({
+        seat,
+        playerId: p.id,
+        displayName: this.seat(room, p.id)?.displayName ?? 'Player',
+        heroId: p.heroId,
+        result: p.id === game.winnerId ? 'won' : (outcome.get(p.id) ?? 'knocked_out'),
+      })),
+      actions: match.actions,
+    };
   }
 
   private startTimer(room: Room, playerId: string): void {

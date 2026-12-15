@@ -9,7 +9,12 @@ import {
 
 describe('protocol schemas', () => {
   it('accepts a valid health response', () => {
-    const value = { status: 'ok', protocolVersion: PROTOCOL_VERSION, uptimeSeconds: 1.5 };
+    const value = {
+      status: 'ok',
+      protocolVersion: PROTOCOL_VERSION,
+      uptimeSeconds: 1.5,
+      database: 'ok',
+    };
     expect(HealthResponseSchema.parse(value)).toEqual(value);
   });
 

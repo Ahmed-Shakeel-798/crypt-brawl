@@ -68,6 +68,11 @@ The random seed and draw-pile order never leave the server.
 | `NOT_YOUR_TURN`, `CARD_NOT_IN_HAND`, `INVALID_CHOICE`, `PLAYER_KNOCKED_OUT`, `GAME_OVER`, `UNKNOWN_PLAYER` | From the rules engine                          |
 | `SERVER_ERROR`                                                                                             | Unexpected failure (logged on the server)      |
 
+## Health check
+
+`GET /health` returns `{ status, protocolVersion, uptimeSeconds, database }`, where `database` is
+`ok`, `disabled` (no `DATABASE_URL`) or `error`.
+
 ## Disconnects
 
 - **In a lobby:** a player whose last tab closes keeps their seat for 60 s, then is removed.

@@ -1,82 +1,33 @@
-import { seedRng, type GameView } from '@crypt-brawl/engine';
+import {
+  applyAction,
+  cardNeeds,
+  createGame,
+  viewFor,
+  type GameAction,
+  type HeroId,
+} from '@crypt-brawl/engine';
+import { CATALOG } from '@crypt-brawl/game-data';
 import { ClientEvents, type ErrorCode, type Result } from '@crypt-brawl/shared';
-import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { buildApp, type App } from './app.js';
-import { loadConfig } from './config.js';
-import { chooseRandomPlay, TestClient } from './test-client.js';
+import { playOut, startMatch, TestServer } from './test-server.js';
 
-let app: App | undefined;
-let clients: TestClient[] = [];
+let server: TestServer | undefined;
 
-/** Bots play far faster than people, so tests lift the rate limit unless they are testing it. */
 async function start(env: Record<string, string> = {}): Promise<string> {
-  app = await buildApp(
-    loadConfig({
-      HOST: '127.0.0.1',
-      PORT: '0',
-      LOG_LEVEL: 'silent',
-      RATE_LIMIT_PER_SECOND: '10000',
-      RATE_LIMIT_BURST: '10000',
-      ...env,
-    }),
-  );
-  await app.http.listen({ host: '127.0.0.1', port: 0 });
-  const { port } = app.http.server.address() as AddressInfo;
-  return `http://127.0.0.1:${port}`;
+  server = await TestServer.start(env);
+  return server.url;
 }
 
-async function player(url: string, name: string): Promise<TestClient> {
-  const client = await TestClient.join(url, name);
-  clients.push(client);
-  return client;
-}
+const player = (_url: string, name: string) => server!.player(name);
+const connect = () => server!.connect();
 
 const errorCode = (result: Result<unknown>): ErrorCode | undefined =>
   result.ok ? undefined : result.error.code;
 
 afterEach(async () => {
-  for (const client of clients) client.close();
-  clients = [];
-  await app?.http.close();
-  app = undefined;
+  await server?.close();
+  server = undefined;
 });
-
-/** Creates a room with the given players, picks heroes in order, readies up and starts. */
-async function startMatch(players: TestClient[]): Promise<string> {
-  const heroes = ['brakka', 'sella', 'mortis', 'ryn'] as const;
-  const [host, ...others] = players;
-  const { roomCode } = await host!.ok(ClientEvents.createRoom, {});
-  for (const p of others) await p.ok(ClientEvents.joinRoom, { roomCode: roomCode.toLowerCase() });
-  for (const [i, p] of players.entries()) {
-    await p.ok(ClientEvents.pickHero, { heroId: heroes[i]! });
-    await p.ok(ClientEvents.setReady, { ready: true });
-  }
-  await host!.ok(ClientEvents.startGame, {});
-  for (const p of players) await p.waitFor(() => p.game !== null, `${p.playerId} game state`);
-  return roomCode;
-}
-
-const publicPart = (v: GameView) =>
-  JSON.stringify([v.turnNumber, v.activePlayerId, v.playsRemaining, v.status, v.players]);
-
-/** Plays random legal cards until the match ends. Returns the number of plays. */
-async function playOut(players: TestClient[], maxPlays = 2_000): Promise<number> {
-  const rng = seedRng('integration');
-  const byId = new Map(players.map((p) => [p.playerId, p]));
-  let plays = 0;
-  let reference = players[0]!;
-  while (reference.game!.status === 'playing') {
-    if (++plays > maxPlays) throw new Error('match did not finish');
-    const active = byId.get(reference.game!.activePlayerId)!;
-    // Wait until the active player has seen the same public state as the last actor.
-    const expected = publicPart(reference.game!);
-    await active.waitFor(() => publicPart(active.game!) === expected, 'active player to sync');
-    await active.ok(ClientEvents.playCard, chooseRandomPlay(active.game!, rng));
-    reference = active;
-  }
-  return plays;
-}
 
 describe('a full match over real sockets', () => {
   it('4 players create, join, ready up and play to a winner', async () => {
@@ -105,8 +56,28 @@ describe('a full match over real sockets', () => {
   it('never sends a player anything they should not see', async () => {
     const url = await start();
     const players = await Promise.all(['Ana', 'Ben', 'Cy'].map((n) => player(url, n)));
-    await startMatch(players);
-    await playOut(players);
+    const roomCode = await startMatch(players);
+
+    // After every play, compare what each client holds with the server's hidden cards.
+    let checks = 0;
+    const checkAgainstServer = () => {
+      const game = server!.app.gateway.rooms.get(roomCode)!.game!;
+      for (const viewer of players) {
+        const seen = JSON.stringify(viewer.game);
+        for (const other of game.players) {
+          const hidden = [...other.drawPile, ...(other.id === viewer.playerId ? [] : other.hand)];
+          for (const card of hidden) {
+            if (seen.includes(`"${card.uid}"`)) {
+              throw new Error(`${viewer.playerId} was sent hidden card ${card.uid} of ${other.id}`);
+            }
+          }
+        }
+        checks++;
+      }
+    };
+    checkAgainstServer();
+    await playOut(players, { afterEach: checkAgainstServer });
+    expect(checks).toBeGreaterThan(30);
 
     for (const p of players) {
       expect(p.gameStates.length).toBeGreaterThan(5);
@@ -174,8 +145,7 @@ describe('reconnecting', () => {
       'Ben shown as disconnected',
     );
 
-    const again = await TestClient.connect(url);
-    clients.push(again);
+    const again = await connect();
     const resumed = await again.ok(ClientEvents.resumeSession, { token: ben!.token });
     expect(resumed).toMatchObject({
       session: { playerId: ben!.playerId, displayName: 'Ben' },
@@ -189,6 +159,29 @@ describe('reconnecting', () => {
     );
     again.playerId = ben!.playerId;
     await playOut([ana!, again]);
+  });
+
+  it('the active player can drop mid-turn and finish the same turn after resuming', async () => {
+    const url = await start();
+    const players = await Promise.all(['Ana', 'Ben'].map((n) => player(url, n)));
+    await startMatch(players);
+    const active = players.find((p) => p.playerId === p.game!.activePlayerId)!;
+    const before = active.game!;
+    active.close();
+
+    const again = await connect();
+    await again.ok(ClientEvents.resumeSession, { token: active.token });
+    await again.waitFor(() => again.game !== null, 'game after resume');
+    expect(again.game).toEqual(before); // same turn, same plays left, same hand
+    const opponent = before.players.find((p) => p.id !== active.playerId)!.id;
+    const card = before.you!.hand.find(
+      (c) => !['ryn.tailwind', 'sella.flicker'].includes(c.cardId),
+    )!;
+    const result = await again.call(ClientEvents.playCard, {
+      cardUid: card.uid,
+      choices: { target: opponent },
+    });
+    expect([undefined, 'INVALID_CHOICE']).toContain(errorCode(result));
   });
 
   it('forfeits a player who does not come back in time', async () => {
@@ -209,13 +202,12 @@ describe('reconnecting', () => {
     const url = await start({ LOBBY_TIMEOUT_MS: '100' });
     const ana = await player(url, 'Ana');
     const { roomCode } = await ana.ok(ClientEvents.createRoom, {});
-    const tab2 = await TestClient.connect(url);
-    clients.push(tab2);
+    const tab2 = await connect();
     await tab2.ok(ClientEvents.resumeSession, { token: ana.token });
     await tab2.waitFor(() => tab2.room?.code === roomCode, 'second tab sees the room');
     ana.close();
     await new Promise((r) => setTimeout(r, 250));
-    expect(app!.gateway.rooms.get(roomCode)!.seats[0]!.connected).toBe(true);
+    expect(server!.app.gateway.rooms.get(roomCode)!.seats[0]!.connected).toBe(true);
   });
 
   it('removes a player from the lobby after the lobby timeout', async () => {
@@ -226,19 +218,124 @@ describe('reconnecting', () => {
     ben!.close();
     await ana!.waitFor(() => ana!.room?.seats.length === 1, 'Ben removed');
 
-    const again = await TestClient.connect(url);
-    clients.push(again);
+    const again = await connect();
     expect(await again.ok(ClientEvents.resumeSession, { token: ben!.token })).toMatchObject({
       roomCode: null,
     });
   });
 });
 
+describe('commands arriving at the same time', () => {
+  it('plays a double-submitted card only once', async () => {
+    const url = await start();
+    const players = await Promise.all(['Ana', 'Ben'].map((n) => player(url, n)));
+    await startMatch(players);
+    const active = players.find((p) => p.playerId === p.game!.activePlayerId)!;
+    // A card that needs no choices, so both submissions are identical and valid on their own.
+    const view = active.game!;
+    const card = view.you!.hand[0]!;
+    const opponent = view.players.find((p) => p.id !== active.playerId)!.id;
+    const payload = { cardUid: card.uid, choices: { target: opponent } };
+    const results = await Promise.all([
+      active.call(ClientEvents.playCard, payload),
+      active.call(ClientEvents.playCard, payload),
+    ]);
+    const codes = results.map(errorCode);
+    // The first wins; the second finds the card gone or the turn over (or, for a card that
+    // takes no target, is rejected for its choices). Never both succeed.
+    expect(codes.filter((c) => c === undefined).length).toBeLessThanOrEqual(1);
+    expect(codes.filter((c) => c !== undefined).length).toBeGreaterThanOrEqual(1);
+    const room = server!.app.gateway.rooms.roomOf(active.playerId)!;
+    const played = room.match!.actions.filter(
+      (a) => a.action.type === 'PLAY_CARD' && a.action.cardUid === card.uid,
+    );
+    expect(played.length).toBe(codes.filter((c) => c === undefined).length);
+  });
+
+  it('applies plays from both players in one consistent order when they all arrive at once', async () => {
+    const url = await start();
+    const players = await Promise.all(['Ana', 'Ben'].map((n) => player(url, n)));
+    await startMatch(players);
+    // Everyone fires every card in hand at the same time, each with valid choices for that card,
+    // so the only possible rejections are about timing.
+    const shots = players.flatMap((p) => {
+      const opponent = players.find((o) => o !== p)!.playerId;
+      return p.game!.you!.hand.map((card) => {
+        const needs = cardNeeds(CATALOG.cards[card.cardId]!);
+        const choices = {
+          ...(needs.target ? { target: opponent } : {}),
+          ...(needs.hits ? { hitTargets: Array<string>(needs.hits).fill(opponent) } : {}),
+        };
+        return p.call(ClientEvents.playCard, { cardUid: card.uid, choices });
+      });
+    });
+    const codes = (await Promise.all(shots)).map(errorCode);
+    expect(codes).toContain(undefined); // the active player's first card always lands
+    for (const code of codes.filter((c) => c !== undefined)) {
+      expect(['NOT_YOUR_TURN', 'CARD_NOT_IN_HAND', 'GAME_OVER']).toContain(code);
+    }
+
+    // The server's record must replay exactly, and every client must end up seeing it.
+    const room = server!.app.gateway.rooms.roomOf(players[0]!.playerId)!;
+    const setup = room.match!.actions[0]!.action as {
+      players: Array<{ id: string; heroId: HeroId }>;
+    };
+    let state = createGame({ seed: room.match!.seed, players: setup.players }, CATALOG).state;
+    for (const { action } of room.match!.actions.slice(1)) {
+      const result = applyAction(state, action as GameAction, CATALOG);
+      if (!result.ok) throw new Error(result.error.message);
+      state = result.state;
+    }
+    expect(state).toEqual(room.game);
+    for (const p of players) {
+      await p.waitFor(
+        () => JSON.stringify(p.game) === JSON.stringify(viewFor(room.game!, p.playerId)),
+        'sync',
+      );
+    }
+  });
+
+  it('gives the last seat to exactly one of two racing joiners', async () => {
+    const url = await start();
+    const [host, b, c, d, e] = await Promise.all(
+      ['A', 'B', 'C', 'D', 'E'].map((n) => player(url, n)),
+    );
+    const { roomCode } = await host!.ok(ClientEvents.createRoom, {});
+    await b!.ok(ClientEvents.joinRoom, { roomCode });
+    await c!.ok(ClientEvents.joinRoom, { roomCode });
+    const results = await Promise.all(
+      [d, e].map((p) => p!.call(ClientEvents.joinRoom, { roomCode })),
+    );
+    expect(results.map(errorCode).sort()).toEqual(['ROOM_FULL', undefined]);
+    expect(server!.app.gateway.rooms.get(roomCode)!.seats).toHaveLength(4);
+  });
+
+  it('starts a match once when Start is pressed twice', async () => {
+    const url = await start();
+    const [ana, ben] = await Promise.all(['Ana', 'Ben'].map((n) => player(url, n)));
+    const { roomCode } = await ana!.ok(ClientEvents.createRoom, {});
+    await ben!.ok(ClientEvents.joinRoom, { roomCode });
+    for (const [p, hero] of [
+      [ana!, 'ryn'],
+      [ben!, 'sella'],
+    ] as const) {
+      await p.ok(ClientEvents.pickHero, { heroId: hero });
+      await p.ok(ClientEvents.setReady, { ready: true });
+    }
+    const results = await Promise.all([
+      ana!.call(ClientEvents.startGame, {}),
+      ana!.call(ClientEvents.startGame, {}),
+    ]);
+    expect(results.map(errorCode).sort()).toEqual(['WRONG_PHASE', undefined]);
+    await ana!.waitFor(() => ana!.game !== null, 'game');
+    expect(ana!.events.filter((e) => e.type === 'GAME_STARTED')).toHaveLength(1);
+  });
+});
+
 describe('command handling', () => {
   it('requires a session for room commands', async () => {
-    const url = await start();
-    const anon = await TestClient.connect(url);
-    clients.push(anon);
+    await start();
+    const anon = await connect();
     expect(errorCode(await anon.call(ClientEvents.createRoom, {}))).toBe('NO_SESSION');
     expect(errorCode(await anon.call(ClientEvents.resumeSession, { token: 'nope' }))).toBe(
       'SESSION_NOT_FOUND',

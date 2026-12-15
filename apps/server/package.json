@@ -16,10 +16,13 @@
     "@crypt-brawl/shared": "workspace:*",
     "@fastify/cors": "^11.4.3",
     "fastify": "^5.12.10",
+    "pg": "^8.23.1",
     "socket.io": "^4.8.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/pg": "^8.23.1",
     "socket.io-client": "^4.8.4",
     "tsup": "^9.0.0",
     "tsx": "^4.23.16",

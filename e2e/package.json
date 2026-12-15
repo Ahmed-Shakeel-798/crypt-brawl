@@ -1,0 +1,14 @@
+{
+  "name": "@crypt-brawl/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests: real players in real browsers against the production builds.",
+  "scripts": {
+    "test": "playwright test --trace off",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
