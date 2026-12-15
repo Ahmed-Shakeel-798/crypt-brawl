@@ -140,6 +140,27 @@ describe('a full match over real sockets', () => {
   });
 });
 
+describe('room state delivery', () => {
+  it('sends the room to its creator and to each joiner straight away', async () => {
+    const url = await start();
+    const [ana, ben] = await Promise.all(['Ana', 'Ben'].map((n) => player(url, n)));
+    const { roomCode } = await ana!.ok(ClientEvents.createRoom, {});
+    await ana!.waitFor(() => ana!.room?.code === roomCode, 'creator gets the room');
+    await ben!.ok(ClientEvents.joinRoom, { roomCode });
+    await ben!.waitFor(() => ben!.room?.seats.length === 2, 'joiner gets the room');
+    await ana!.waitFor(() => ana!.room?.seats.length === 2, 'host sees the joiner');
+  });
+
+  it('tells a player who leaves that they have no room', async () => {
+    const url = await start();
+    const ana = await player(url, 'Ana');
+    await ana.ok(ClientEvents.createRoom, {});
+    await ana.waitFor(() => ana.room !== null, 'room');
+    await ana.ok(ClientEvents.leaveRoom, {});
+    await ana.waitFor(() => ana.room === null, 'no room');
+  });
+});
+
 describe('reconnecting', () => {
   it('a player who drops mid-match can resume with their token and keep playing', async () => {
     const url = await start();

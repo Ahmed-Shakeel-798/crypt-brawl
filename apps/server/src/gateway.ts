@@ -84,13 +84,24 @@ export function attachGateway(
     if (room.game) socket.emit(ServerEvents.gameState, viewFor(room.game, playerId));
   };
 
-  /** Moves all of a player's sockets into (or out of) a room's broadcast channel. */
+  /**
+   * Moves all of a player's sockets into (or out of) a room's broadcast channel. The room's
+   * own broadcast went out before they joined the channel, so send them the state directly.
+   */
   const followRoom = (playerId: string, before: string | undefined) => {
-    const after = rooms.roomOf(playerId)?.code;
+    const room = rooms.roomOf(playerId);
+    const after = room?.code;
     if (before === after) return;
     if (before) io.in(playerChannel(playerId)).socketsLeave(roomChannel(before));
-    if (after) io.in(playerChannel(playerId)).socketsJoin(roomChannel(after));
-    else io.to(playerChannel(playerId)).emit(ServerEvents.roomState, null);
+    if (!room) {
+      io.to(playerChannel(playerId)).emit(ServerEvents.roomState, null);
+      return;
+    }
+    io.in(playerChannel(playerId)).socketsJoin(roomChannel(room.code));
+    io.to(playerChannel(playerId)).emit(ServerEvents.roomState, RoomManager.view(room));
+    if (room.game) {
+      io.to(playerChannel(playerId)).emit(ServerEvents.gameState, viewFor(room.game, playerId));
+    }
   };
 
   const bind = (socket: GameSocket, playerId: string) => {

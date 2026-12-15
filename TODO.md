@@ -63,6 +63,10 @@ tournaments, chat, spectators.
 | D35 | Lobby disconnects     | A disconnected player keeps their lobby seat for 60 s (configurable), then is removed                                                                           | Same grace period as in a match                                                                              |
 | D36 | Leaving a match       | Leaving is an immediate forfeit; the seat stays (marked `left`) to show the result; the host can return a finished room to the lobby for a rematch              | Results stay visible; rematches keep the group together                                                      |
 | D37 | Event order           | `GAME_FINISHED` is always the single last event of the final action                                                                                             | Found by the socket tests: Life Leech healed after the win was announced                                     |
+| D38 | Web state             | One Zustand store owns the connection, session, room, game view, log and the card being played; screens follow the store                                        | One source of truth; easy to test against a fake socket                                                      |
+| D39 | Playing a card        | Tap a card, make its choices on the table (tap opponents, guards, hand cards, discard pile), then press Play                                                    | No accidental plays; works the same with mouse and touch                                                     |
+| D40 | Invite links          | The address bar always shows `?room=CODE`; opening such a link asks for a name and joins                                                                        | Sharing a link is the easiest way to get friends in                                                          |
+| D41 | Room state on join    | The server sends the room straight to a player who joins or creates it (the room broadcast goes out before they join its channel)                               | Found in the first browser run: the creator never saw their lobby                                            |
 
 ---
 
@@ -148,17 +152,23 @@ Result: server 38 tests (rooms 18, sockets 12, sessions 4, app 4), the socket te
 
 Deliverable: four scripted clients complete a match over the network.
 
-## Phase 4 — Web app `[ ]`
+## Phase 4 — Web app `[x]`
 
-- [ ] Landing: display name, create room, join by code
-- [ ] Lobby: player list, hero picker, ready, start (host)
-- [ ] Game table: opponents around the top, own hero and hand at the bottom
-- [ ] HP, guards with durability, discard pile, deck/hand counts, turn and plays remaining
-- [ ] Play flow: select card → pick required targets/choices → confirm
-- [ ] Event-driven animations and a short action log
-- [ ] Results screen; return to lobby / rematch
-- [ ] Responsive layout for phone-sized browsers
-- [ ] Original card and hero artwork (placeholder art until final)
+- [x] Landing: display name, create room, join by code; invite links (`?room=CODE`) join automatically (D40)
+- [x] Lobby: player list, hero picker, ready, start (host), copy invite link
+- [x] Game table: opponents around the top, own hero and hand at the bottom
+- [x] HP, guards with durability, discard pile, deck/hand counts, turn and plays remaining
+- [x] Play flow: select card → pick required targets/choices → confirm (D39)
+- [x] Event-driven animations (floating numbers, shake on hit, last card played) and an action log
+- [x] Results screen; return to lobby / rematch
+- [x] Responsive layout for phone-sized browsers (one screen high; compact log on phones)
+- [x] Session restore: refresh or reopen the tab and you are back in your room or match
+- [~] Original card and hero artwork: placeholder hero colours and card symbols for now
+
+Result: web 44 tests (store and screens against a fake server, play choices, log text).
+Checked in real browsers with Playwright: 3 players (one on an emulated iPhone 13) played
+full matches through the UI, then a rematch; refresh and reopen-tab reconnects; no console
+errors. Turning these browser runs into CI tests is Phase 5.
 
 Deliverable: a full match is playable in browsers.
 

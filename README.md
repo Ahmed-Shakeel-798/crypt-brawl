@@ -17,6 +17,7 @@ Requires Node 22 and pnpm 10 (`corepack enable` installs the right pnpm).
 ```bash
 pnpm install
 pnpm dev        # game server on :3001, web app on http://localhost:5173
+                # open it in two browser windows (or a private window) to play
 pnpm check      # lint, format check, typecheck, tests, build
 pnpm --filter @crypt-brawl/simulator report   # balance report (60,000 simulated matches)
 ```
