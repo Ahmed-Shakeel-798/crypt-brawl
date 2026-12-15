@@ -100,13 +100,21 @@ export function knockOut(
   player.guards = [];
   ctx.events.push({ type: 'PLAYER_KNOCKED_OUT', playerId: player.id, reason });
 
+  // R-9.4: the match ends now; GAME_FINISHED is announced once the whole action has
+  // resolved (see finishAction), so it is always the last event.
   const alive = alivePlayers(ctx.state);
   if (alive.length === 1 && ctx.state.status === 'playing') {
     const winner = alive[0] as PlayerState;
     ctx.state.status = 'finished';
     ctx.state.winnerId = winner.id;
     ctx.state.playsRemaining = 0;
-    ctx.events.push({ type: 'GAME_FINISHED', winnerId: winner.id });
+  }
+}
+
+/** Appends GAME_FINISHED if this action ended the match. */
+export function finishAction(ctx: Ctx): void {
+  if (ctx.state.status === 'finished' && ctx.state.winnerId !== null) {
+    ctx.events.push({ type: 'GAME_FINISHED', winnerId: ctx.state.winnerId });
   }
 }
 

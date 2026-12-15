@@ -6,6 +6,7 @@ import {
   drawCards,
   endTurn,
   findPlayer,
+  finishAction,
   knockOut,
   refillEmptyHands,
   startTurn,
@@ -103,6 +104,7 @@ export function applyAction(state: GameState, action: GameAction, catalog: Catal
 
   const error = action.type === 'PLAY_CARD' ? playCard(ctx, action) : forfeit(ctx, action);
   if (error) return { ok: false, error };
+  finishAction(ctx);
   return { ok: true, state: ctx.state, events: ctx.events };
 }
 

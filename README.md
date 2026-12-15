@@ -5,6 +5,7 @@ Guests create a room, share the code, pick a hero and brawl until one hero is le
 
 - Rules: [`docs/GAME_RULES.md`](docs/GAME_RULES.md)
 - Heroes and cards: [`docs/CARD_CATALOG.md`](docs/CARD_CATALOG.md)
+- Client/server messages: [`docs/PROTOCOL.md`](docs/PROTOCOL.md)
 - Plan, decisions and progress: [`TODO.md`](TODO.md)
 
 All heroes, cards, names and artwork are original to this project.

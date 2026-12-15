@@ -358,6 +358,20 @@ describe('R-9 knockouts and winning', () => {
     ).toBe('GAME_OVER');
   });
 
+  it('R-9.4: GAME_FINISHED is the last event even when the winning card keeps resolving', () => {
+    // Life Leech knocks out the last opponent, then still heals its player.
+    const s0 = state({ players: [A({ hp: 5, hand: ['t.leech'] }), B({ hp: 2, hand: filler(1) })] });
+    const { state: s1, events } = play(s0, C, 'a', 't.leech', { target: 'b' });
+    expect(player(s1, 'a').hp).toBe(7);
+    expect(events.map((e) => e.type)).toEqual([
+      'CARD_PLAYED',
+      'DAMAGE_DEALT',
+      'PLAYER_KNOCKED_OUT',
+      'HEALED',
+      'GAME_FINISHED',
+    ]);
+  });
+
   it('R-9.3: forfeiting on your own turn passes the turn', () => {
     const s0 = state({
       players: [

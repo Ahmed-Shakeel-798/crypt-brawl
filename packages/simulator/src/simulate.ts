@@ -51,6 +51,18 @@ export function simulateMatch(options: MatchOptions): MatchResult {
     }
     state = result.state;
     check();
+    if (options.checkInvariants) {
+      const finished = result.events.filter((e) => e.type === 'GAME_FINISHED');
+      const shouldFinish = state.status === 'finished';
+      if (
+        finished.length !== (shouldFinish ? 1 : 0) ||
+        (shouldFinish && result.events.at(-1)?.type !== 'GAME_FINISHED')
+      ) {
+        throw new Error(
+          `seed "${seed}": GAME_FINISHED must be the single last event of the final action`,
+        );
+      }
+    }
   }
 
   const winnerSeat = state.players.findIndex((p) => p.id === state.winnerId);

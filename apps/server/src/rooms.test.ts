@@ -1,0 +1,264 @@
+import { RULES, type GameEvent } from '@crypt-brawl/engine';
+import { CATALOG } from '@crypt-brawl/game-data';
+import type { Result } from '@crypt-brawl/shared';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RoomManager, type Room } from './rooms.js';
+
+const alice = { id: 'alice', displayName: 'Alice' };
+const bob = { id: 'bob', displayName: 'Bob' };
+const cara = { id: 'cara', displayName: 'Cara' };
+const dan = { id: 'dan', displayName: 'Dan' };
+const eve = { id: 'eve', displayName: 'Eve' };
+
+function expectOk<T>(result: Result<T>): T {
+  if (!result.ok) throw new Error(`${result.error.code}: ${result.error.message}`);
+  return result;
+}
+const codeOf = (result: Result<unknown>) => (result.ok ? undefined : result.error.code);
+
+let changes: Array<{ room: Room; events: GameEvent[] }>;
+let removed: string[];
+let rooms: RoomManager;
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  changes = [];
+  removed = [];
+  rooms = new RoomManager({
+    catalog: CATALOG,
+    forfeitTimeoutMs: RULES.forfeitTimeoutMs,
+    lobbyTimeoutMs: 30_000,
+    onChange: (room, events) => changes.push({ room, events }),
+    onRemoved: (playerId) => removed.push(playerId),
+    newSeed: () => 'fixed-seed',
+  });
+});
+afterEach(() => {
+  rooms.dispose();
+  vi.useRealTimers();
+});
+
+/** Alice hosts; Bob joins; both pick heroes and ready up. */
+function readyRoom(): string {
+  const { roomCode } = expectOk(rooms.create(alice));
+  expectOk(rooms.join(bob, roomCode));
+  expectOk(rooms.pickHero('alice', 'brakka'));
+  expectOk(rooms.pickHero('bob', 'ryn'));
+  expectOk(rooms.setReady('alice', true));
+  expectOk(rooms.setReady('bob', true));
+  return roomCode;
+}
+
+describe('creating and joining', () => {
+  it('creates a room with a 5-character code and the creator as host', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expect(roomCode).toMatch(/^[A-Z2-9]{5}$/);
+    const room = rooms.get(roomCode)!;
+    expect(room).toMatchObject({ hostId: 'alice', status: 'lobby' });
+    expect(room.seats.map((s) => s.id)).toEqual(['alice']);
+  });
+
+  it('seats players in join order, up to 4', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    for (const p of [bob, cara, dan]) expectOk(rooms.join(p, roomCode));
+    expect(rooms.get(roomCode)!.seats.map((s) => s.id)).toEqual(['alice', 'bob', 'cara', 'dan']);
+    expect(codeOf(rooms.join(eve, roomCode))).toBe('ROOM_FULL');
+  });
+
+  it('rejects unknown codes and rooms already playing', () => {
+    expect(codeOf(rooms.join(bob, 'ZZZZZ'))).toBe('ROOM_NOT_FOUND');
+    const roomCode = readyRoom();
+    expectOk(rooms.start('alice'));
+    expect(codeOf(rooms.join(cara, roomCode))).toBe('ROOM_IN_PROGRESS');
+  });
+
+  it('treats joining your own room again as a no-op', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expectOk(rooms.join(alice, roomCode));
+    expect(rooms.get(roomCode)!.seats).toHaveLength(1);
+  });
+
+  it('moves a player who joins another room out of the first one', () => {
+    const first = expectOk(rooms.create(alice)).roomCode;
+    expectOk(rooms.join(bob, first));
+    const second = expectOk(rooms.create(cara)).roomCode;
+    expectOk(rooms.join(bob, second));
+    expect(rooms.get(first)!.seats.map((s) => s.id)).toEqual(['alice']);
+    expect(rooms.roomOf('bob')?.code).toBe(second);
+  });
+});
+
+describe('lobby', () => {
+  it('keeps heroes unique', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expectOk(rooms.join(bob, roomCode));
+    expectOk(rooms.pickHero('alice', 'sella'));
+    expect(codeOf(rooms.pickHero('bob', 'sella'))).toBe('HERO_TAKEN');
+    expectOk(rooms.pickHero('alice', null));
+    expectOk(rooms.pickHero('bob', 'sella'));
+  });
+
+  it('requires a hero to be ready, and changing hero clears ready', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expect(codeOf(rooms.setReady('alice', true))).toBe('NO_HERO');
+    expectOk(rooms.pickHero('alice', 'mortis'));
+    expectOk(rooms.setReady('alice', true));
+    expectOk(rooms.pickHero('alice', 'ryn'));
+    expect(rooms.get(roomCode)!.seats[0]!.ready).toBe(false);
+  });
+
+  it('only lets the host start, with 2+ ready and connected players', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expectOk(rooms.pickHero('alice', 'brakka'));
+    expectOk(rooms.setReady('alice', true));
+    expect(codeOf(rooms.start('alice'))).toBe('NOT_READY'); // alone
+    expectOk(rooms.join(bob, roomCode));
+    expect(codeOf(rooms.start('alice'))).toBe('NOT_READY'); // Bob not ready
+    expectOk(rooms.pickHero('bob', 'sella'));
+    expectOk(rooms.setReady('bob', true));
+    expect(codeOf(rooms.start('bob'))).toBe('NOT_HOST');
+    rooms.setConnected('bob', false);
+    expect(codeOf(rooms.start('alice'))).toBe('NOT_READY'); // Bob disconnected
+    rooms.setConnected('bob', true);
+    expectOk(rooms.start('alice'));
+  });
+
+  it('passes host to the next player when the host leaves, and deletes empty rooms', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expectOk(rooms.join(bob, roomCode));
+    expectOk(rooms.leave('alice'));
+    expect(rooms.get(roomCode)!.hostId).toBe('bob');
+    expectOk(rooms.leave('bob'));
+    expect(rooms.get(roomCode)).toBeUndefined();
+    expect(rooms.roomCount).toBe(0);
+  });
+
+  it('removes a disconnected player after the lobby timeout', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expectOk(rooms.join(bob, roomCode));
+    rooms.setConnected('bob', false);
+    vi.advanceTimersByTime(29_999);
+    expect(rooms.get(roomCode)!.seats).toHaveLength(2);
+    vi.advanceTimersByTime(1);
+    expect(rooms.get(roomCode)!.seats.map((s) => s.id)).toEqual(['alice']);
+    expect(removed).toEqual(['bob']);
+  });
+
+  it('keeps the seat if the player reconnects in time', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expectOk(rooms.join(bob, roomCode));
+    rooms.setConnected('bob', false);
+    vi.advanceTimersByTime(20_000);
+    rooms.setConnected('bob', true);
+    vi.advanceTimersByTime(60_000);
+    expect(rooms.get(roomCode)!.seats).toHaveLength(2);
+  });
+});
+
+describe('matches', () => {
+  it('starts a match in seat order and reports the setup events', () => {
+    const roomCode = readyRoom();
+    changes = [];
+    expectOk(rooms.start('alice'));
+    const room = rooms.get(roomCode)!;
+    expect(room.status).toBe('playing');
+    expect(room.game!.players.map((p) => [p.id, p.heroId])).toEqual([
+      ['alice', 'brakka'],
+      ['bob', 'ryn'],
+    ]);
+    expect(changes.at(-1)!.events[0]?.type).toBe('GAME_STARTED');
+  });
+
+  it('passes plays to the engine and returns its errors', () => {
+    const roomCode = readyRoom();
+    expectOk(rooms.start('alice'));
+    const game = rooms.get(roomCode)!.game!;
+    const waiting = game.players.find((p) => p.id !== game.activePlayerId)!;
+    expect(codeOf(rooms.play(waiting.id, waiting.hand[0]!.uid))).toBe('NOT_YOUR_TURN');
+    expect(codeOf(rooms.play('cara', 'x'))).toBe('NOT_IN_ROOM');
+  });
+
+  it('turns leaving mid-match into a forfeit and ends a 2-player match', () => {
+    const roomCode = readyRoom();
+    expectOk(rooms.start('alice'));
+    expectOk(rooms.leave('alice'));
+    const room = rooms.get(roomCode)!;
+    expect(room.status).toBe('finished');
+    expect(room.game!.winnerId).toBe('bob');
+    expect(room.hostId).toBe('bob');
+    expect(room.seats.find((s) => s.id === 'alice')!.left).toBe(true);
+    expect(rooms.roomOf('alice')).toBeUndefined();
+    expect(changes.at(-1)!.events.map((e) => e.type)).toEqual([
+      'PLAYER_KNOCKED_OUT',
+      'GAME_FINISHED',
+    ]);
+  });
+
+  it(`forfeits a player who stays disconnected for ${RULES.forfeitTimeoutMs / 1000}s`, () => {
+    const roomCode = readyRoom();
+    expectOk(rooms.start('alice'));
+    rooms.setConnected('bob', false);
+    vi.advanceTimersByTime(RULES.forfeitTimeoutMs - 1);
+    expect(rooms.get(roomCode)!.status).toBe('playing');
+    vi.advanceTimersByTime(1);
+    const room = rooms.get(roomCode)!;
+    expect(room.status).toBe('finished');
+    expect(room.game!.winnerId).toBe('alice');
+    // Bob keeps his seat (he may come back to see the result).
+    expect(rooms.roomOf('bob')?.code).toBe(roomCode);
+  });
+
+  it('cancels the forfeit when the player reconnects in time', () => {
+    const roomCode = readyRoom();
+    expectOk(rooms.start('alice'));
+    rooms.setConnected('bob', false);
+    vi.advanceTimersByTime(RULES.forfeitTimeoutMs - 1_000);
+    rooms.setConnected('bob', true);
+    vi.advanceTimersByTime(RULES.forfeitTimeoutMs * 2);
+    expect(rooms.get(roomCode)!.status).toBe('playing');
+  });
+
+  it('lets the host return a finished room to the lobby, dropping players who left', () => {
+    const { roomCode } = expectOk(rooms.create(alice));
+    expectOk(rooms.join(bob, roomCode));
+    expectOk(rooms.join(cara, roomCode));
+    expectOk(rooms.pickHero('alice', 'brakka'));
+    expectOk(rooms.pickHero('bob', 'ryn'));
+    expectOk(rooms.pickHero('cara', 'sella'));
+    for (const id of ['alice', 'bob', 'cara']) expectOk(rooms.setReady(id, true));
+    expectOk(rooms.start('alice'));
+    expect(codeOf(rooms.backToLobby('alice'))).toBe('WRONG_PHASE');
+    expectOk(rooms.leave('cara'));
+    expectOk(rooms.leave('bob'));
+    const room = rooms.get(roomCode)!;
+    expect(room.status).toBe('finished');
+    expect(codeOf(rooms.backToLobby('bob'))).toBe('NOT_IN_ROOM');
+    expectOk(rooms.backToLobby('alice'));
+    expect(room).toMatchObject({ status: 'lobby', game: null });
+    expect(room.seats.map((s) => [s.id, s.ready, s.heroId])).toEqual([['alice', false, 'brakka']]);
+  });
+});
+
+describe('sweep', () => {
+  it('deletes rooms where nobody has been connected for the idle period', () => {
+    const now = { t: 0 };
+    const local = new RoomManager({
+      catalog: CATALOG,
+      forfeitTimeoutMs: 1_000,
+      lobbyTimeoutMs: 10 ** 9,
+      onChange: () => {},
+      now: () => now.t,
+    });
+    const busy = expectOk(local.create(alice)).roomCode;
+    const idle = expectOk(local.create(bob)).roomCode;
+    local.setConnected('bob', false);
+    now.t = 5_000;
+    expect(local.sweep(10_000)).toBe(0);
+    now.t = 20_000;
+    expect(local.sweep(10_000)).toBe(1);
+    expect(local.get(idle)).toBeUndefined();
+    expect(local.get(busy)).toBeDefined();
+    expect(local.roomOf('bob')).toBeUndefined();
+    local.dispose();
+  });
+});
