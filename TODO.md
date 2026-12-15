@@ -1,0 +1,176 @@
+# TODO — Crypt Brawl
+
+Living plan for the project: scope, decisions, and what is done vs. left.
+Update this file in the same commit as the work it describes.
+
+Status legend: `[x]` done · `[ ]` not started · `[~]` in progress
+
+---
+
+## Scope (MVP)
+
+- Web only (desktop and mobile-sized browsers). No native mobile app.
+- 2–4 players per match, joined by room code.
+- Guest players only (display name, no accounts).
+- Human players only (no bots in the game; a random-move bot exists only for tests).
+- Original game: own title, heroes, cards, text and artwork. Gameplay follows the
+  quick free-for-all style agreed in planning (HP, guards, strikes, heals, draws,
+  surges, hero powers, last hero standing).
+
+Out of scope for MVP: mobile app, AI opponents, accounts/profiles, matchmaking,
+tournaments, chat, spectators.
+
+---
+
+## Decisions
+
+| # | Decision | Choice | Why |
+|---|----------|--------|-----|
+| D1 | Language | TypeScript everywhere | Shared types between engine, server and web |
+| D2 | Repo layout | pnpm workspaces monorepo | One repo, shared packages, independent apps |
+| D3 | Rules engine | Pure TypeScript package, no I/O | Testable in isolation; server and web can both import it |
+| D4 | Engine style | `(state, action) → { state, events }`, deterministic with seeded RNG | Replayable, easy to test, no hidden mutation |
+| D5 | Card definitions | Data in `packages/game-data`, interpreted by effect handlers | Tune cards without touching engine code |
+| D6 | Authority | Server holds the only real game state; clients send intents | Prevents cheating |
+| D7 | Server framework | Plain Node + Socket.IO (Fastify for HTTP health/config) | Server is small; NestJS would add boilerplate without benefit. Revisit if it grows |
+| D8 | Realtime | Socket.IO with acknowledgements on every command | Built-in reconnect, rooms, ack/error per command |
+| D9 | Validation | Zod schemas for every client → server message | Reject malformed input at the edge |
+| D10 | Concurrency | One action queue per room; actions processed one at a time | No races on the same state |
+| D11 | Hidden info | Per-player state projection (`viewFor(state, playerId)`) | Hands and deck order never leave the server |
+| D12 | Identity | Guest UUID + high-entropy reconnect token (hashed server-side), stored in localStorage | Survives socket reconnects and page reloads |
+| D13 | Live state | In memory, single server instance | Enough for 4-player rooms; no Redis for MVP |
+| D14 | Persistence | PostgreSQL + Prisma, added in Phase 5 for match history and event logs | Game does not depend on it to run |
+| D15 | Web app | React + Vite + Tailwind + Zustand | Simple, fast; no game engine needed |
+| D16 | Testing | Vitest (unit), random-play simulation, Playwright (multi-browser E2E) | Rules bugs found by simulation, not by players |
+| D17 | Delivery | Docker + GitHub Actions | Reproducible builds and CI |
+| D18 | Forfeit | Disconnected > 90 s (configurable) or leaving = knocked out | A missing player cannot stall the match |
+| D19 | Choices | All card choices (targets, discards, recovered card) sent with the play action | Each card resolves in one step; no pending-prompt state in MVP |
+| D20 | Git | Work on `main` for now | Requested by the project owner |
+
+---
+
+## Phase 0 — Game specification  `[x]`
+
+Deliverables: [`docs/GAME_RULES.md`](docs/GAME_RULES.md), [`docs/CARD_CATALOG.md`](docs/CARD_CATALOG.md).
+
+- [x] Original title (working): **Crypt Brawl**
+- [x] Setup, turn structure, drawing, reshuffle, empty-hand refill
+- [x] Damage and guard rules (oldest guard first, damage carries over)
+- [x] Knockout, forfeit and win conditions
+- [x] Hidden vs public information
+- [x] Four original heroes, 30 cards each, with card IDs
+- [x] Effect primitives derived from the card list
+- [x] Edge cases E1–E9 decided
+- [ ] Owner review of rules and cards (open questions below)
+
+### Open questions for review
+
+- [ ] Final game title (Crypt Brawl is a placeholder).
+- [ ] Damage carry-over through guards (current rule) vs. "a strike stops at the first guard".
+- [ ] Forfeit timeout length (90 s).
+- [ ] Hero names / themes OK?
+
+## Phase 1 — Project foundation  `[ ]`
+
+- [ ] pnpm workspace, root `package.json`, `pnpm-workspace.yaml`, `.nvmrc` (Node 22 LTS)
+- [ ] `tsconfig` base + per-package configs, ESLint, Prettier
+- [ ] `packages/engine`, `packages/game-data`, `packages/shared` (types, Zod schemas, event names)
+- [ ] `apps/server` (Node + Socket.IO + Fastify) with health endpoint
+- [ ] `apps/web` (Vite + React + Tailwind) showing a placeholder screen
+- [ ] Vitest wired in every package; `pnpm test`, `pnpm lint`, `pnpm build` at root
+- [ ] GitHub Actions: install, lint, typecheck, test on push
+- [ ] `docker-compose.yml` for local dev (server + web; Postgres added in Phase 5)
+
+Deliverable: `pnpm dev` runs web and server; CI is green.
+
+## Phase 2 — Rules engine  `[ ]`
+
+- [ ] Card data in `game-data` matching `CARD_CATALOG.md` (test: 30 cards per hero, IDs unique)
+- [ ] `GameState`, `PlayerState`, `CardInstance`, `GameAction`, `GameEvent` types
+- [ ] Seeded RNG; shuffling and random discards go through it
+- [ ] Setup (R-3.x): decks, opening hands, random first player
+- [ ] Turn flow (R-5.x): start-of-turn draw, plays remaining, forced play, turn passing
+- [ ] Drawing (R-6.x): reshuffle, empty-hand refill, lost draws
+- [ ] Damage and guards (R-7.x, R-8.x)
+- [ ] Effect handlers for every primitive in the catalog
+- [ ] Action validation (R-10.x) with clear error codes
+- [ ] Knockouts, forfeit action, winner (R-9.x)
+- [ ] `viewFor(state, playerId)` projection (R-11.x)
+- [ ] Unit tests per rule ID and per edge case E1–E9
+- [ ] Random-play simulation: thousands of seeded matches, 2/3/4 players; asserts invariants
+      (HP 0–10, card counts conserved, exactly one winner, no stuck turns)
+- [ ] Balance report from simulation (win rate per hero and per seat) → tune catalog
+
+Deliverable: complete matches play out in tests with no UI or network.
+
+## Phase 3 — Multiplayer server  `[ ]`
+
+- [ ] Guest session: create/resume with reconnect token
+- [ ] Rooms: create (short random code), join, leave, host transfer when host leaves
+- [ ] Lobby: hero pick (unique), ready toggle, host starts when 2–4 players are ready
+- [ ] Per-room action queue; engine call; broadcast per-player views + events
+- [ ] Zod validation and ack/error on every command; basic rate limiting
+- [ ] Disconnect / reconnect; forfeit timer (D18)
+- [ ] Room cleanup when empty or finished
+- [ ] Integration tests with 4 simulated Socket.IO clients playing a full match
+
+Deliverable: four scripted clients complete a match over the network.
+
+## Phase 4 — Web app  `[ ]`
+
+- [ ] Landing: display name, create room, join by code
+- [ ] Lobby: player list, hero picker, ready, start (host)
+- [ ] Game table: opponents around the top, own hero and hand at the bottom
+- [ ] HP, guards with durability, discard pile, deck/hand counts, turn and plays remaining
+- [ ] Play flow: select card → pick required targets/choices → confirm
+- [ ] Event-driven animations and a short action log
+- [ ] Results screen; return to lobby / rematch
+- [ ] Responsive layout for phone-sized browsers
+- [ ] Original card and hero artwork (placeholder art until final)
+
+Deliverable: a full match is playable in browsers.
+
+## Phase 5 — Hardening and persistence  `[ ]`
+
+- [ ] Playwright E2E: 2, 3 and 4 browsers play a full match
+- [ ] Tests: simultaneous actions, invalid actions, reconnect mid-turn, forfeit
+- [ ] Tests: no hidden information in any payload sent to other players
+- [ ] PostgreSQL + Prisma: `matches`, `match_players`, `match_events`
+- [ ] Record completed matches and their event logs
+
+Deliverable: stable multiplayer MVP with match history.
+
+## Phase 6 — Deployment  `[ ]`
+
+- [ ] Production Dockerfiles (server, web static build)
+- [ ] Hosting for server (WebSockets over HTTPS) and web
+- [ ] Managed PostgreSQL, environment config
+- [ ] CI/CD deploy on `main`
+- [ ] Logging, basic monitoring, error reporting
+
+Deliverable: publicly reachable game.
+
+## Later (post-MVP)
+
+- Accounts, friends and invites
+- Spectator mode, chat
+- More heroes and alternate decks
+- Bots to fill empty seats
+- Native mobile app
+
+---
+
+## MVP acceptance checklist
+
+- [ ] A guest can open the site and enter a display name
+- [ ] A guest can create a room and get a room code
+- [ ] Other guests can join with the code (2–4 players)
+- [ ] Players pick heroes and ready up; the host starts the match
+- [ ] The match follows `GAME_RULES.md`
+- [ ] All legal actions work; illegal actions are rejected by the server
+- [ ] All players see consistent public state
+- [ ] Hands are visible only to their owner
+- [ ] Players can reconnect without losing their match
+- [ ] A complete match ends with a winner
+- [ ] Completed matches are stored
+- [ ] Works on desktop and mobile-sized browsers
