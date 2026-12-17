@@ -64,5 +64,6 @@ body,
   height: 100%;
 }
 body {
-  background: radial-gradient(ellipse at top, #292524 0%, #0c0a09 60%);
+  /* Fixed and non-repeating so long pages (the card gallery) keep one smooth background. */
+  background: #0c0a09 radial-gradient(ellipse at top, #292524 0%, #0c0a09 60%) no-repeat fixed;
 }

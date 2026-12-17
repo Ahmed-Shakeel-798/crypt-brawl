@@ -289,3 +289,12 @@ describe('cards with optional choices', () => {
     expect(payload.choices.discardUids).toHaveLength(2);
   });
 });
+
+describe('card gallery', () => {
+  it('opens with ?cards, whatever the session state', () => {
+    window.history.replaceState(null, '', '/?cards');
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'All cards' })).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
+  });
+});

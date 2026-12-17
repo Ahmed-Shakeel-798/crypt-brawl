@@ -1,6 +1,8 @@
 import type { PlayerView } from '@crypt-brawl/engine';
 import { RULES } from '@crypt-brawl/engine';
 import type { SeatView } from '@crypt-brawl/shared';
+import { HeroEmblem } from '../art/HeroEmblem.js';
+import { SymbolIcon } from '../art/SymbolIcon.js';
 import { cardDef, HERO_THEME, heroName } from '../lib/cards.js';
 import type { Effect } from '../store.js';
 
@@ -69,7 +71,10 @@ export function PlayerPanel(props: Props) {
           {isYou && <span className="ml-1 text-xs font-normal text-stone-400">(you)</span>}
           {isHost && <span className="ml-1 text-xs font-normal text-amber-300">host</span>}
         </p>
-        <p className={`truncate text-xs ${theme.text}`}>{heroName(player.heroId)}</p>
+        <p className={`flex items-center gap-1 truncate text-xs ${theme.text}`}>
+          <HeroEmblem heroId={player.heroId} className="size-3.5 shrink-0" />
+          {heroName(player.heroId)}
+        </p>
       </div>
       <div className="flex shrink-0 flex-col items-end text-[11px] text-stone-400">
         <span>✋ {player.handCount}</span>
@@ -121,7 +126,7 @@ export function PlayerPanel(props: Props) {
           const selected = selectedGuard === guard.card.uid;
           const chip = (
             <>
-              🛡 {guard.durability}
+              <SymbolIcon kind="guard" className="inline size-3 align-[-2px]" /> {guard.durability}
               <span className="ml-1 hidden text-stone-300 sm:inline">
                 {cardDef(guard.card.cardId).name}
               </span>

@@ -1,6 +1,7 @@
 import { DisplayNameSchema } from '@crypt-brawl/shared';
 import { useState, type FormEvent } from 'react';
 import { HERO_LIST } from '@crypt-brawl/game-data';
+import { HeroEmblem } from '../art/HeroEmblem.js';
 import { Button, Panel } from '../components/ui.js';
 import { HERO_THEME } from '../lib/cards.js';
 import { storage } from '../lib/storage.js';
@@ -62,12 +63,21 @@ export function Welcome() {
         </form>
       </Panel>
 
+      <p className="-mb-4 text-center text-sm">
+        <a href="/?cards" className="text-amber-300 hover:underline">
+          See all the cards
+        </a>
+      </p>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Heroes">
         {HERO_LIST.map((hero) => (
           <li
             key={hero.id}
             className={`rounded-xl border border-stone-800 bg-gradient-to-b p-3 text-center ${HERO_THEME[hero.id].bg}`}
           >
+            <HeroEmblem
+              heroId={hero.id}
+              className={`mx-auto mb-2 size-10 ${HERO_THEME[hero.id].text}`}
+            />
             <p className={`font-bold ${HERO_THEME[hero.id].text}`}>{hero.name}</p>
             <p className="text-xs text-stone-400">{hero.style}</p>
           </li>

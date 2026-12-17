@@ -34,6 +34,32 @@ export function describeCard(cardId: string): string {
   return card.power ? `★ ${card.text ?? ''}` : symbolsOf(card).join(', ');
 }
 
+export interface SymbolPart {
+  kind: 'strike' | 'guard' | 'mend' | 'draw' | 'surge';
+  amount?: number;
+}
+
+/** A basic card's symbols as icon + number pairs (for drawing cards). Powers return []. */
+export function symbolParts(card: CardDefinition): SymbolPart[] {
+  if (card.power) return [];
+  return card.effects.flatMap((e): SymbolPart[] => {
+    switch (e.type) {
+      case 'STRIKE':
+        return [{ kind: 'strike', amount: e.amount }];
+      case 'GUARD':
+        return [{ kind: 'guard', amount: e.durability }];
+      case 'MEND':
+        return [{ kind: 'mend', amount: e.amount }];
+      case 'DRAW':
+        return [{ kind: 'draw', amount: e.amount }];
+      case 'SURGE':
+        return [{ kind: 'surge' }];
+      default:
+        return [];
+    }
+  });
+}
+
 export const heroName = (heroId: HeroId) => HEROES[heroId].name;
 export const heroShortName = (heroId: HeroId) => HEROES[heroId].name.split(' ')[0]!;
 

@@ -79,6 +79,7 @@ tournaments, chat, spectators.
 | D51 | Hosting                  | Render (free web service) + Neon (free PostgreSQL)                                                                                                                              | No credit card; Render's own free database is deleted after 30 days, Neon's isn't                                                          |
 | D52 | One service              | The game server also serves the built web app (`WEB_DIST`); hashed assets cached for a year, `index.html` never cached                                                          | One address, no CORS, one thing to deploy                                                                                                  |
 | D53 | Docker                   | Multi-stage image with only the server's production dependencies, running as a non-root user; CI builds it and checks health, web app, Socket.IO and clean shutdown             | Same image everywhere; works on Render and any other Docker host                                                                           |
+| D54 | Card art                 | No image per card: SVG emblem per hero, SVG symbol icons, CSS frame; optional portrait per hero picked up automatically from a folder                                           | Four images cover 120 cards; consistent on every device; art can be swapped without code changes                                           |
 
 ---
 
@@ -175,7 +176,8 @@ Deliverable: four scripted clients complete a match over the network.
 - [x] Results screen; return to lobby / rematch
 - [x] Responsive layout for phone-sized browsers (one screen high; compact log on phones)
 - [x] Session restore: refresh or reopen the tab and you are back in your room or match
-- [~] Original card and hero artwork: placeholder hero colours and card symbols for now
+- [x] Card art: SVG hero emblems, symbol icons and a card frame drawn from card data; card gallery at `/?cards` (D54)
+- [ ] Optional hero portraits (owner, e.g. with an AI image tool): drop into `apps/web/src/art/portraits/`, see [`docs/ART.md`](docs/ART.md)
 
 Result: web 44 tests (store and screens against a fake server, play choices, log text).
 Checked in real browsers with Playwright: 3 players (one on an emulated iPhone 13) played

@@ -1,7 +1,7 @@
 import type { GameView, PlayerView } from '@crypt-brawl/engine';
 import type { RoomView } from '@crypt-brawl/shared';
 import { ActionLog } from '../components/ActionLog.js';
-import { CardFace } from '../components/CardFace.js';
+import { CardFace, RulesText } from '../components/CardFace.js';
 import { PlayerPanel } from '../components/PlayerPanel.js';
 import { Button } from '../components/ui.js';
 import { cardDef, describeCard, HERO_THEME, heroName } from '../lib/cards.js';
@@ -207,7 +207,9 @@ export function Game() {
               <p key={`m${lastPlay.id}`} className="animate-pop text-sm sm:hidden">
                 {nameOf(lastPlay.playerId)} played{' '}
                 <span className="font-bold text-amber-300">{cardDef(lastPlay.cardId).name}</span>{' '}
-                <span className="text-stone-300">{describeCard(lastPlay.cardId)}</span>
+                <span className="text-stone-300">
+                  <RulesText text={describeCard(lastPlay.cardId)} />
+                </span>
               </p>
             </>
           ) : (
