@@ -1,4 +1,7 @@
 import cors from '@fastify/cors';
+import fastifyStatic from '@fastify/static';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { CATALOG, RULES_VERSION } from '@crypt-brawl/game-data';
 import { PROTOCOL_VERSION, type HealthResponse } from '@crypt-brawl/shared';
 import Fastify, { type FastifyBaseLogger, type FastifyInstance } from 'fastify';
@@ -73,7 +76,13 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
   await http.register(cors, { origin: config.CORS_ORIGINS });
 
   // The match log and saved sessions (optional). Migrations run before players connect.
-  const db = overrides.db ?? (config.DATABASE_URL ? createPgDb(config.DATABASE_URL) : null);
+  const db =
+    overrides.db ??
+    (config.DATABASE_URL
+      ? createPgDb(config.DATABASE_URL, {
+          onIdleError: (err) => http.log.warn({ err }, 'idle database connection closed'),
+        })
+      : null);
   let writer: BackgroundWriter | null = null;
   const sessions = db
     ? new SessionStore(
@@ -107,6 +116,25 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
       database,
     };
   });
+
+  // The web app, when this server also serves it (production: one service, one address).
+  if (config.WEB_DIST) {
+    const root = resolve(config.WEB_DIST);
+    if (!existsSync(resolve(root, 'index.html'))) {
+      throw new Error(`WEB_DIST has no index.html: ${root}`);
+    }
+    await http.register(fastifyStatic, {
+      root,
+      // Built files have content hashes in their names, so they can be cached for good;
+      // index.html must always be fresh so new deploys are picked up.
+      setHeaders: (reply, path) => {
+        reply.header(
+          'cache-control',
+          path.endsWith('.html') ? 'no-cache' : 'public, max-age=31536000, immutable',
+        );
+      },
+    });
+  }
 
   const io: GameServer = new SocketServer(http.server, {
     cors: { origin: config.CORS_ORIGINS },

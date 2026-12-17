@@ -76,6 +76,9 @@ tournaments, chat, spectators.
 | D48 | Sessions in the database | `guest_sessions` stores the token hash, name and last seen (written at most every 10 minutes per player)                                                                        | Players can reclaim seats in restored matches                                                                                              |
 | D49 | Rules version            | `RULES_VERSION` = engine version + card set version, stored per match; other-rules matches are not restored                                                                     | Old matches only replay exactly under their own rules                                                                                      |
 | D50 | Golden replays           | Recorded matches in `packages/simulator/fixtures/matches` must replay to identical events on every test run                                                                     | Catches any engine change that alters games                                                                                                |
+| D51 | Hosting                  | Render (free web service) + Neon (free PostgreSQL)                                                                                                                              | No credit card; Render's own free database is deleted after 30 days, Neon's isn't                                                          |
+| D52 | One service              | The game server also serves the built web app (`WEB_DIST`); hashed assets cached for a year, `index.html` never cached                                                          | One address, no CORS, one thing to deploy                                                                                                  |
+| D53 | Docker                   | Multi-stage image with only the server's production dependencies, running as a non-root user; CI builds it and checks health, web app, Socket.IO and clean shutdown             | Same image everywhere; works on Render and any other Docker host                                                                           |
 
 ---
 
@@ -214,13 +217,18 @@ Checked: a match survives a server restart (test, and on the production build wi
 PostgreSQL 16); the database tests passed 15 runs in a row on PGlite and PostgreSQL; a
 deliberate card change made the recorded-match tests fail as intended.
 
-## Phase 6 — Deployment `[ ]`
+## Phase 6 — Deployment `[~]`
 
-- [ ] Production Dockerfiles (server, web static build)
-- [ ] Hosting for server (WebSockets over HTTPS) and web
-- [ ] Managed PostgreSQL, environment config
-- [ ] CI/CD deploy on `main`
-- [ ] Logging, basic monitoring, error reporting
+- [x] Hosting chosen: Render free web service + Neon free PostgreSQL, no credit card (D51)
+- [x] Game server serves the built web app: one service, one address (D52)
+- [x] Production Dockerfile (multi-stage, non-root, health check); built and checked in CI (D53)
+- [x] `render.yaml` Blueprint: Docker, free plan, `/health`, deploys only after CI passes
+- [x] Neon-ready database connection (TLS, channel binding, paused-database handling)
+- [x] Browser tests run against the single-service production setup
+- [x] Step-by-step guide: [`docs/DEPLOY.md`](docs/DEPLOY.md)
+- [ ] Create the Neon and Render accounts and deploy (owner)
+- [ ] Check `/health` and play a match on the live address
+- [~] Logging: JSON logs to Render's log viewer; no external monitoring yet
 
 Deliverable: publicly reachable game.
 

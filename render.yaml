@@ -1,0 +1,21 @@
+# Render Blueprint: one free web service running the Docker image (game server + web app).
+# Deploy steps: docs/DEPLOY.md
+services:
+  - type: web
+    name: crypt-brawl
+    runtime: docker
+    plan: free
+    # Pick the region closest to your players and to your Neon database. It can't be
+    # changed after the service is created. Options include oregon, ohio, virginia,
+    # frankfurt and singapore.
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    # Deploy each push to main, but only after CI has passed.
+    autoDeployTrigger: checksPass
+    envVars:
+      # Neon connection string. Set in the Render dashboard; never committed.
+      - key: DATABASE_URL
+        sync: false
+      - key: LOG_LEVEL
+        value: info

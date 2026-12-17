@@ -17,6 +17,8 @@ const ConfigSchema = z.object({
         .filter(Boolean),
     ),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
+  /** Folder with the built web app (apps/web/dist) to serve from this server. Optional. */
+  WEB_DIST: z.string().optional(),
   /** PostgreSQL connection string. Optional: without it, finished matches are not stored. */
   DATABASE_URL: z
     .string()

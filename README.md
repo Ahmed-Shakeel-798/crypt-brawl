@@ -8,6 +8,7 @@ Guests create a room, share the code, pick a hero and brawl until one hero is le
 - Heroes and cards: [`docs/CARD_CATALOG.md`](docs/CARD_CATALOG.md)
 - Client/server messages: [`docs/PROTOCOL.md`](docs/PROTOCOL.md)
 - Match log and replays: [`docs/MATCH_LOG.md`](docs/MATCH_LOG.md)
+- Deploying (Render + Neon): [`docs/DEPLOY.md`](docs/DEPLOY.md)
 - Plan, decisions and progress: [`TODO.md`](TODO.md)
 
 All heroes, cards, names and artwork are original to this project.

@@ -74,3 +74,41 @@ jobs:
           count=$(psql "$DATABASE_URL" -tAc "SELECT count(*) FROM matches")
           echo "Recorded matches: $count"
           test "$count" -ge 3
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: crypt
+          POSTGRES_PASSWORD: crypt
+          POSTGRES_DB: crypt_docker
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U crypt" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the production image (as Render will)
+        run: docker build -t crypt-brawl .
+      - name: Start it against PostgreSQL
+        run: |
+          docker run -d --name game --network host \
+            -e PORT=3001 -e DATABASE_URL=postgres://crypt:crypt@localhost:5432/crypt_docker \
+            crypt-brawl
+          for i in $(seq 1 30); do curl -sf localhost:3001/health && break; sleep 1; done
+      - name: Check health, web app and Socket.IO
+        run: |
+          set -e
+          curl -sf localhost:3001/health | tee /dev/stderr | grep -q '"database":"ok"'
+          curl -sf localhost:3001/ | grep -q '<title>Crypt Brawl</title>'
+          curl -sfI localhost:3001/ | grep -qi 'cache-control: no-cache'
+          curl -sf 'localhost:3001/socket.io/?EIO=4&transport=polling' | grep -q '"sid"'
+      - name: Stops cleanly on SIGTERM (as on deploys and sleeps)
+        run: |
+          docker stop -t 15 game
+          docker logs game 2>&1 | tail -5
+          docker logs game 2>&1 | grep -q 'shutting down'
+          test "$(docker inspect -f '{{.State.ExitCode}}' game)" = "0"

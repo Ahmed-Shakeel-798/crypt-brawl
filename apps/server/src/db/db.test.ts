@@ -3,7 +3,7 @@ import { CATALOG, RULES_VERSION } from '@crypt-brawl/game-data';
 import { ClientEvents } from '@crypt-brawl/shared';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { playOut, startMatch, TestServer } from '../test-server.js';
-import { createPgDb, type Db } from './db.js';
+import { createPgDb, pgOptions, type Db } from './db.js';
 import { latestMatchId, loadMatch } from './match-log.js';
 import { migrate, MIGRATIONS } from './migrations.js';
 import { createPgliteDb } from './pglite.js';
@@ -235,4 +235,22 @@ it('reports the database in /health', async () => {
     await without.close();
     await db.close();
   }
+});
+
+describe('connection strings', () => {
+  it('adapts a Neon-style URL for node-postgres', () => {
+    const options = pgOptions(
+      'postgresql://user:pw@ep-x-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require',
+    );
+    expect(options.enableChannelBinding).toBe(true);
+    expect(options.connectionString).toBe(
+      'postgresql://user:pw@ep-x-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=verify-full',
+    );
+  });
+
+  it('leaves a plain local URL alone', () => {
+    expect(pgOptions('postgres://crypt:crypt@localhost:5432/crypt')).toEqual({
+      connectionString: 'postgres://crypt:crypt@localhost:5432/crypt',
+    });
+  });
 });
