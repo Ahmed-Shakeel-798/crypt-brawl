@@ -1,15 +1,20 @@
 import cors from '@fastify/cors';
-import { CATALOG } from '@crypt-brawl/game-data';
+import { CATALOG, RULES_VERSION } from '@crypt-brawl/game-data';
 import { PROTOCOL_VERSION, type HealthResponse } from '@crypt-brawl/shared';
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyBaseLogger, type FastifyInstance } from 'fastify';
 import { Server as SocketServer } from 'socket.io';
 import type { Config } from './config.js';
 import { createPgDb, type Db } from './db/db.js';
+import { liveMatchIds, loadMatch, PostgresMatchLog } from './db/match-log.js';
 import { migrate } from './db/migrations.js';
-import { PostgresRecorder, type MatchRecorder } from './db/recorder.js';
+import { loadSessions, PostgresSessionLog } from './db/session-log.js';
+import { BackgroundWriter } from './db/writer.js';
 import { attachGateway, type GameServer, type Gateway } from './gateway.js';
 import { RoomManager } from './rooms.js';
 import { SessionStore } from './sessions.js';
+
+/** How long a normal shutdown waits for queued database writes. */
+const SHUTDOWN_FLUSH_MS = 10_000;
 
 export interface App {
   http: FastifyInstance;
@@ -17,7 +22,10 @@ export interface App {
   gateway: Gateway;
   sessions: SessionStore;
   db: Db | null;
-  recorder: MatchRecorder | null;
+  /** Background database writes (null without a database). */
+  writer: BackgroundWriter | null;
+  /** Matches rebuilt from the log at startup. */
+  restoredMatches: number;
 }
 
 export interface AppOverrides {
@@ -27,23 +35,60 @@ export interface AppOverrides {
   newSeed?: () => string;
 }
 
+/** Rebuilds matches that were in progress when the server last stopped. */
+async function restoreLiveMatches(
+  db: Db,
+  rooms: RoomManager,
+  log: FastifyBaseLogger,
+): Promise<number> {
+  let restored = 0;
+  for (const id of await liveMatchIds(db)) {
+    const match = await loadMatch(db, id);
+    if (!match) continue;
+    if (match.rulesVersion !== RULES_VERSION) {
+      log.warn(
+        { matchId: id, rulesVersion: match.rulesVersion },
+        'not restoring a match played under other rules',
+      );
+      await db.query(`UPDATE matches SET status = 'abandoned' WHERE id = $1`, [id]);
+      continue;
+    }
+    const problem = rooms.restore({
+      id: match.id,
+      roomCode: match.roomCode,
+      seed: match.seed,
+      startedAt: new Date(match.startedAt),
+      players: match.players,
+      actions: match.actions.map((a) => ({ ...a, at: new Date(a.at) })),
+    });
+    if (problem) log.warn({ matchId: id, problem }, 'could not restore match');
+    else restored++;
+  }
+  return restored;
+}
+
 /** Builds the HTTP + Socket.IO server without starting to listen. */
 export async function buildApp(config: Config, overrides: AppOverrides = {}): Promise<App> {
   const http = Fastify({ logger: { level: config.LOG_LEVEL } });
   await http.register(cors, { origin: config.CORS_ORIGINS });
 
-  // Match history (optional). Migrations run before the server accepts players.
+  // The match log and saved sessions (optional). Migrations run before players connect.
   const db = overrides.db ?? (config.DATABASE_URL ? createPgDb(config.DATABASE_URL) : null);
-  let recorder: MatchRecorder | null = null;
+  let writer: BackgroundWriter | null = null;
+  const sessions = db
+    ? new SessionStore(
+        Date.now,
+        new PostgresSessionLog((writer = new BackgroundWriter(db, http.log))),
+      )
+    : new SessionStore();
   if (db) {
     const applied = await migrate(db);
     if (applied.length) http.log.info({ applied }, 'database migrated');
-    recorder = new PostgresRecorder(db, (err, match) =>
-      http.log.error({ err, matchId: match.id }, 'could not save match'),
-    );
+    sessions.load(await loadSessions(db, config.SESSION_TTL_MS));
   } else {
-    http.log.warn('DATABASE_URL is not set: finished matches will not be stored');
+    http.log.warn('DATABASE_URL is not set: matches and sessions are kept in memory only');
   }
+  const matchLog = writer ? new PostgresMatchLog(writer) : undefined;
 
   http.get('/health', async (): Promise<HealthResponse> => {
     let database: HealthResponse['database'] = 'disabled';
@@ -69,7 +114,6 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
     maxHttpBufferSize: 16 * 1024,
   });
 
-  const sessions = new SessionStore();
   const gateway = attachGateway(
     io,
     sessions,
@@ -81,17 +125,27 @@ export async function buildApp(config: Config, overrides: AppOverrides = {}): Pr
         forfeitTimeoutMs: config.FORFEIT_TIMEOUT_MS,
         lobbyTimeoutMs: config.LOBBY_TIMEOUT_MS,
         onChange,
-        onMatchFinished: (match) => recorder?.record(match),
+        rulesVersion: RULES_VERSION,
+        ...(matchLog ? { log: matchLog } : {}),
         ...(overrides.newSeed ? { newSeed: overrides.newSeed } : {}),
       }),
   );
 
+  const restoredMatches = db ? await restoreLiveMatches(db, gateway.rooms, http.log) : 0;
+  if (restoredMatches) http.log.info({ restoredMatches }, 'restored matches in progress');
+
   http.addHook('onClose', async () => {
     gateway.close();
     await io.close();
-    await recorder?.flush();
+    if (writer) {
+      const saved = await writer.flush(SHUTDOWN_FLUSH_MS);
+      if (!saved) {
+        http.log.error({ unsaved: writer.pending }, 'shutting down with unsaved writes');
+        writer.stop();
+      }
+    }
     if (db && !overrides.db) await db.close();
   });
 
-  return { http, io, gateway, sessions, db, recorder };
+  return { http, io, gateway, sessions, db, writer, restoredMatches };
 }

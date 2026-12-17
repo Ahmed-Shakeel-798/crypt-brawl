@@ -1,0 +1,1990 @@
+{
+  "format": "crypt-brawl-match",
+  "version": 1,
+  "id": "88a06d7b-d667-4cd9-aa74-f544dcc5ad45",
+  "rulesVersion": "engine-1+cards-v2",
+  "status": "playing",
+  "roomCode": "M3RAH",
+  "seed": "9665834a4493550078d165d2d81ae587",
+  "startedAt": "2026-12-17T22:39:24.090Z",
+  "finishedAt": null,
+  "winnerId": null,
+  "turns": null,
+  "players": [
+    {
+      "seat": 0,
+      "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+      "displayName": "Ana",
+      "heroId": "brakka",
+      "result": null
+    },
+    {
+      "seat": 1,
+      "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+      "displayName": "Ben",
+      "heroId": "sella",
+      "result": null
+    },
+    {
+      "seat": 2,
+      "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+      "displayName": "Cy",
+      "heroId": "mortis",
+      "result": null
+    }
+  ],
+  "setupEvents": [
+    {
+      "type": "GAME_STARTED",
+      "seats": [
+        "11ffdf01-0e9c-42dc-aff2-57973087e597",
+        "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+        "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      ],
+      "firstPlayerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+    },
+    {
+      "type": "CARDS_DRAWN",
+      "count": 3,
+      "reason": "setup",
+      "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+    },
+    {
+      "type": "CARDS_DRAWN",
+      "count": 3,
+      "reason": "setup",
+      "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+    },
+    {
+      "type": "CARDS_DRAWN",
+      "count": 3,
+      "reason": "setup",
+      "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+    },
+    {
+      "type": "TURN_STARTED",
+      "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+      "turnNumber": 1
+    },
+    {
+      "type": "CARDS_DRAWN",
+      "count": 1,
+      "reason": "turn",
+      "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+    }
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "at": "2026-12-17T22:39:24.093Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c57",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c57",
+            "cardId": "sella.firestorm"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 9,
+          "type": "DAMAGE_DEALT",
+          "amount": 1,
+          "sourceId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "targetId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 9,
+          "type": "DAMAGE_DEALT",
+          "amount": 1,
+          "sourceId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 2
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-17T22:39:24.094Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c90",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c90",
+            "cardId": "mortis.grave-pact"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 8,
+          "type": "DAMAGE_DEALT",
+          "amount": 1,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 9,
+          "type": "DAMAGE_DEALT",
+          "amount": 1,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "card": {
+            "uid": "c27",
+            "cardId": "brakka.shield-slam"
+          },
+          "type": "CARD_DISCARDED",
+          "reason": "random",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "card": {
+            "uid": "c40",
+            "cardId": "sella.spark"
+          },
+          "type": "CARD_DISCARDED",
+          "reason": "random",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 3
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-17T22:39:24.094Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c2",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c2",
+            "cardId": "brakka.tower-shield"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "effect",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "card": {
+            "uid": "c2",
+            "cardId": "brakka.tower-shield"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 4
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-17T22:39:24.095Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c56",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c56",
+            "cardId": "sella.firestorm"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 8,
+          "type": "DAMAGE_DEALT",
+          "amount": 1,
+          "sourceId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "targetId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "guardUid": "c2",
+          "durability": 1
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 5
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-17T22:39:24.096Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c88",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c88",
+            "cardId": "mortis.raise-the-fallen"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 6
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-17T22:39:24.097Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c17",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c17",
+            "cardId": "brakka.steady-breath"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 10,
+          "type": "HEALED",
+          "amount": 2,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 7
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-17T22:39:24.098Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c41",
+        "choices": {
+          "target": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c41",
+            "cardId": "sella.scorch"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 5,
+          "type": "DAMAGE_DEALT",
+          "amount": 3,
+          "sourceId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "targetId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 8
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-17T22:39:24.099Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c82",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c82",
+            "cardId": "mortis.whispers"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 2,
+          "reason": "effect",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-17T22:39:24.100Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c65",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c65",
+            "cardId": "mortis.bone-spike"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 7,
+          "type": "DAMAGE_DEALT",
+          "amount": 2,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 9
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-17T22:39:24.102Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c24",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c24",
+            "cardId": "brakka.war-rations"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "effect",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 10
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-17T22:39:24.103Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c50",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c50",
+            "cardId": "sella.ember-study"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 2,
+          "reason": "effect",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-17T22:39:24.103Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c49",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c49",
+            "cardId": "sella.smoke-veil"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "effect",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "card": {
+            "uid": "c49",
+            "cardId": "sella.smoke-veil"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 11
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-17T22:39:24.104Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c66",
+        "choices": {
+          "target": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c66",
+            "cardId": "mortis.grave-chill"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "guardUid": "c2",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c2",
+            "cardId": "brakka.tower-shield"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 9,
+          "type": "DAMAGE_DEALT",
+          "amount": 1,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "effect",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 12
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-17T22:39:24.106Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c21",
+        "choices": {
+          "target": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c21",
+            "cardId": "brakka.rally-cry"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 4,
+          "type": "DAMAGE_DEALT",
+          "amount": 1,
+          "sourceId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "targetId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-17T22:39:24.107Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c29",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c29",
+            "cardId": "brakka.reforge"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 10,
+          "type": "HEALED",
+          "amount": 1,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 13
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-17T22:39:24.107Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c43",
+        "choices": {
+          "target": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c43",
+            "cardId": "sella.scorch"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 7,
+          "type": "DAMAGE_DEALT",
+          "amount": 3,
+          "sourceId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 14
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-17T22:39:24.108Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c80",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c80",
+            "cardId": "mortis.restless-dead"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "guardUid": "c49",
+          "durability": 1
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-17T22:39:24.108Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c63",
+        "choices": {
+          "target": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c63",
+            "cardId": "mortis.bone-spike"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 5,
+          "type": "DAMAGE_DEALT",
+          "amount": 2,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 15
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-17T22:39:24.109Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c28",
+        "choices": {
+          "target": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c28",
+            "cardId": "brakka.shield-slam"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 16
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-17T22:39:24.109Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c36",
+        "choices": {
+          "target": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c36",
+            "cardId": "sella.firebolt"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 2,
+          "type": "DAMAGE_DEALT",
+          "amount": 2,
+          "sourceId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "targetId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 17
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-17T22:39:24.110Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c70",
+        "choices": {
+          "target": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c70",
+            "cardId": "mortis.deaths-grip"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 2,
+          "type": "DAMAGE_DEALT",
+          "amount": 3,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 18
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-17T22:39:24.111Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c23",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c23",
+            "cardId": "brakka.war-rations"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 3,
+          "type": "HEALED",
+          "amount": 1,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "effect",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 19
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-17T22:39:24.111Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c44",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c44",
+            "cardId": "sella.ash-ward"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "card": {
+            "uid": "c44",
+            "cardId": "sella.ash-ward"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 20
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-17T22:39:24.112Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c81",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c81",
+            "cardId": "mortis.restless-dead"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "guardUid": "c49",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c49",
+            "cardId": "sella.smoke-veil"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-17T22:39:24.112Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c76",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c76",
+            "cardId": "mortis.dark-mending"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 4,
+          "type": "HEALED",
+          "amount": 2,
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 21
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-17T22:39:24.113Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c18",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c18",
+            "cardId": "brakka.steady-breath"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 5,
+          "type": "HEALED",
+          "amount": 2,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 22
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-17T22:39:24.114Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c48",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c48",
+            "cardId": "sella.smoke-veil"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "effect",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "card": {
+            "uid": "c48",
+            "cardId": "sella.smoke-veil"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 23
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "at": "2026-12-17T22:39:24.114Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c71",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c71",
+            "cardId": "mortis.bone-wall"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "card": {
+            "uid": "c71",
+            "cardId": "mortis.bone-wall"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 24
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "at": "2026-12-17T22:39:24.115Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c14",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c14",
+            "cardId": "brakka.hammer-blow"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 2,
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "guardUid": "c44",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c44",
+            "cardId": "sella.ash-ward"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 25
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "at": "2026-12-17T22:39:24.115Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c51",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c51",
+            "cardId": "sella.warm-hearth"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 9,
+          "type": "HEALED",
+          "amount": 2,
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 26
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "at": "2026-12-17T22:39:24.116Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c84",
+        "choices": {
+          "target": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c84",
+            "cardId": "mortis.life-leech"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 3,
+          "type": "DAMAGE_DEALT",
+          "amount": 2,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 6,
+          "type": "HEALED",
+          "amount": 2,
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 27
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "at": "2026-12-17T22:39:24.116Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c30",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c30",
+            "cardId": "brakka.reforge"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "hp": 4,
+          "type": "HEALED",
+          "amount": 1,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 28
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "at": "2026-12-17T22:39:24.117Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c42",
+        "choices": {
+          "target": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c42",
+            "cardId": "sella.scorch"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 1,
+          "type": "DAMAGE_DEALT",
+          "amount": 3,
+          "sourceId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "targetId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 29
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "at": "2026-12-17T22:39:24.118Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c74",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c74",
+            "cardId": "mortis.rotting-ward"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 7,
+          "type": "HEALED",
+          "amount": 1,
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "card": {
+            "uid": "c74",
+            "cardId": "mortis.rotting-ward"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "durability": 1
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 30
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "at": "2026-12-17T22:39:24.118Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c26",
+        "choices": {},
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c26",
+            "cardId": "brakka.hold-the-line"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "playsRemaining": 1
+        },
+        {
+          "card": {
+            "uid": "c26",
+            "cardId": "brakka.hold-the-line"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "durability": 1
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-17T22:39:24.119Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c4",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c4",
+            "cardId": "brakka.buckler-bash"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "guardUid": "c48",
+          "durability": 1
+        },
+        {
+          "card": {
+            "uid": "c4",
+            "cardId": "brakka.buckler-bash"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "durability": 1
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 31
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-17T22:39:24.119Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c38",
+        "choices": {
+          "target": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c38",
+            "cardId": "sella.spark"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "guardUid": "c26",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c26",
+            "cardId": "brakka.hold-the-line"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "at": "2026-12-17T22:39:24.120Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c34",
+        "choices": {
+          "target": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c34",
+            "cardId": "sella.firebolt"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 2,
+          "ownerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "guardUid": "c71",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c71",
+            "cardId": "mortis.bone-wall"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 32
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "at": "2026-12-17T22:39:24.120Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c77",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c77",
+            "cardId": "mortis.dark-mending"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 9,
+          "type": "HEALED",
+          "amount": 2,
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 33
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 40,
+      "at": "2026-12-17T22:39:24.121Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c7",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c7",
+            "cardId": "brakka.buckler-bash"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "guardUid": "c48",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c48",
+            "cardId": "sella.smoke-veil"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "card": {
+            "uid": "c7",
+            "cardId": "brakka.buckler-bash"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "durability": 1
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 34
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 41,
+      "at": "2026-12-17T22:39:24.121Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c46",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c46",
+            "cardId": "sella.ash-ward"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "card": {
+            "uid": "c46",
+            "cardId": "sella.ash-ward"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 35
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 42,
+      "at": "2026-12-17T22:39:24.122Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c72",
+        "choices": {},
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c72",
+            "cardId": "mortis.bone-wall"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "card": {
+            "uid": "c72",
+            "cardId": "mortis.bone-wall"
+          },
+          "type": "GUARD_RAISED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 36
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    },
+    {
+      "seq": 43,
+      "at": "2026-12-17T22:39:24.123Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c20",
+        "choices": {
+          "target": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c20",
+            "cardId": "brakka.rally-cry"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 1,
+          "ownerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "guardUid": "c74",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c74",
+            "cardId": "mortis.rotting-ward"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "count": 1,
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 44,
+      "at": "2026-12-17T22:39:24.124Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c11",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c11",
+            "cardId": "brakka.hammer-blow"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "amount": 2,
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "guardUid": "c46",
+          "durability": 0
+        },
+        {
+          "card": {
+            "uid": "c46",
+            "cardId": "sella.ash-ward"
+          },
+          "type": "GUARD_DESTROYED",
+          "ownerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f",
+          "turnNumber": 37
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        }
+      ]
+    },
+    {
+      "seq": 45,
+      "at": "2026-12-17T22:39:24.125Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c53",
+        "choices": {},
+        "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c53",
+            "cardId": "sella.warm-hearth"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "hp": 10,
+          "type": "HEALED",
+          "amount": 1,
+          "playerId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "turnNumber": 38
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        }
+      ]
+    },
+    {
+      "seq": 46,
+      "at": "2026-12-17T22:39:24.126Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "cardUid": "c64",
+        "choices": {
+          "target": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+      },
+      "events": [
+        {
+          "card": {
+            "uid": "c64",
+            "cardId": "mortis.bone-spike"
+          },
+          "type": "CARD_PLAYED",
+          "playerId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b"
+        },
+        {
+          "hp": 8,
+          "type": "DAMAGE_DEALT",
+          "amount": 2,
+          "sourceId": "c2e32527-7b4b-46a8-872d-a50e34d6a71b",
+          "targetId": "4c9ce3b1-0741-446c-b446-28af0f0d901f"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597",
+          "turnNumber": 39
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "count": 1,
+          "reason": "turn",
+          "playerId": "11ffdf01-0e9c-42dc-aff2-57973087e597"
+        }
+      ]
+    }
+  ]
+}

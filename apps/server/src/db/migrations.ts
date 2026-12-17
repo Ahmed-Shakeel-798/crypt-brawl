@@ -44,6 +44,30 @@ export const MIGRATIONS: ReadonlyArray<{ id: string; sql: string }> = [
       );
     `,
   },
+  {
+    // Write each match as it is played (not only at the end), and keep guest sessions, so
+    // matches in progress can be rebuilt after a restart.
+    id: '002_live_match_log',
+    sql: `
+      ALTER TABLE matches ADD COLUMN status text NOT NULL DEFAULT 'finished'
+        CHECK (status IN ('playing', 'finished', 'abandoned'));
+      ALTER TABLE matches ADD COLUMN rules_version text;
+      ALTER TABLE matches ALTER COLUMN finished_at DROP NOT NULL;
+      ALTER TABLE matches ALTER COLUMN winner_id DROP NOT NULL;
+      ALTER TABLE matches ALTER COLUMN turns DROP NOT NULL;
+      ALTER TABLE match_players ALTER COLUMN result DROP NOT NULL;
+      CREATE INDEX matches_playing_idx ON matches (started_at) WHERE status = 'playing';
+
+      -- Only a hash of each reconnect token is stored, never the token.
+      CREATE TABLE guest_sessions (
+        player_id     uuid PRIMARY KEY,
+        token_hash    text NOT NULL UNIQUE,
+        display_name  text NOT NULL,
+        last_seen     timestamptz NOT NULL
+      );
+      CREATE INDEX guest_sessions_last_seen_idx ON guest_sessions (last_seen);
+    `,
+  },
 ];
 
 /** Applies any migrations not yet applied. Safe to run on every start. Returns the ids applied. */

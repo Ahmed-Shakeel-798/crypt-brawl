@@ -1,9 +1,11 @@
 import type { GameEvent } from '@crypt-brawl/engine';
-import { cardDef } from './cards.js';
+import { CARDS } from './cards.js';
+
+const cardName = (cardId: string) => CARDS[cardId]?.name ?? cardId;
 
 export type NameOf = (playerId: string) => string;
 
-/** One line for the action log, or null for events not worth logging. */
+/** One line of plain English for an event (action log, replays), or null if not worth showing. */
 export function describeEvent(event: GameEvent, name: NameOf): string | null {
   switch (event.type) {
     case 'GAME_STARTED':
@@ -11,19 +13,19 @@ export function describeEvent(event: GameEvent, name: NameOf): string | null {
     case 'TURN_STARTED':
       return `${name(event.playerId)}'s turn.`;
     case 'CARD_PLAYED':
-      return `${name(event.playerId)} played ${cardDef(event.card.cardId).name}.`;
+      return `${name(event.playerId)} played ${cardName(event.card.cardId)}.`;
     case 'DAMAGE_DEALT':
       return `${name(event.targetId)} took ${event.amount} damage (${event.hp} HP left).`;
     case 'HEALED':
       return `${name(event.playerId)} healed ${event.amount} (${event.hp} HP).`;
     case 'GUARD_RAISED':
-      return `${name(event.playerId)} raised ${cardDef(event.card.cardId).name} (🛡 ${event.durability}).`;
+      return `${name(event.playerId)} raised ${cardName(event.card.cardId)} (🛡 ${event.durability}).`;
     case 'GUARD_DAMAGED':
       return event.durability > 0
         ? `${name(event.ownerId)}'s guard absorbed ${event.amount} (🛡 ${event.durability} left).`
         : null;
     case 'GUARD_DESTROYED':
-      return `${name(event.ownerId)}'s ${cardDef(event.card.cardId).name} was destroyed.`;
+      return `${name(event.ownerId)}'s ${cardName(event.card.cardId)} was destroyed.`;
     case 'GUARDS_REPAIRED':
       return `${name(event.playerId)} repaired their guards.`;
     case 'PLAYS_GRANTED':
@@ -35,9 +37,9 @@ export function describeEvent(event: GameEvent, name: NameOf): string | null {
     case 'DECK_RESHUFFLED':
       return `${name(event.playerId)} reshuffled their discard pile.`;
     case 'CARD_DISCARDED':
-      return `${name(event.playerId)} discarded ${cardDef(event.card.cardId).name}.`;
+      return `${name(event.playerId)} discarded ${cardName(event.card.cardId)}.`;
     case 'CARD_RECOVERED':
-      return `${name(event.playerId)} took ${cardDef(event.card.cardId).name} back from the grave.`;
+      return `${name(event.playerId)} took ${cardName(event.card.cardId)} back from the grave.`;
     case 'TURN_SKIPPED':
       return `${name(event.playerId)} had nothing to play and was skipped.`;
     case 'PLAYER_KNOCKED_OUT':

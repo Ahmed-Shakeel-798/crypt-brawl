@@ -19,8 +19,9 @@ export {
 } from './engine.js';
 export type { GameError, GameErrorCode } from './errors.js';
 export type { GameEvent, GameEventType } from './events.js';
+export { replayMatch, ReplayError, type Replay, type ReplayStep } from './replay.js';
 export { nextUint32, randomInt, seedRng, shuffle, type RngState } from './rng.js';
-export { RULES, type Rules } from './rules.js';
+export { ENGINE_VERSION, RULES, type Rules } from './rules.js';
 export type { CardInstance, GameState, Guard, PlayerId, PlayerState } from './state.js';
 export { HERO_IDS, isHeroId, type HeroId } from './types.js';
 export { viewFor, type GameView, type PlayerView } from './view.js';

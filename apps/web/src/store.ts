@@ -8,6 +8,7 @@ import {
   type RoomView,
   type SessionInfo,
 } from '@crypt-brawl/shared';
+import { describeEvent } from '@crypt-brawl/game-data';
 import { create } from 'zustand';
 import {
   chooseOpponent,
@@ -19,7 +20,6 @@ import {
   toggleRecover,
   type PlayDraft,
 } from './lib/draft.js';
-import { describeEvent } from './lib/format.js';
 import { call, getSocket } from './lib/socket.js';
 import { roomFromUrl, setRoomInUrl, storage } from './lib/storage.js';
 

@@ -1,4 +1,4 @@
-import { RULES, type GameEvent } from '@crypt-brawl/engine';
+import { cardNeeds, RULES, type GameEvent } from '@crypt-brawl/engine';
 import { CATALOG } from '@crypt-brawl/game-data';
 import type { Result } from '@crypt-brawl/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -260,5 +260,159 @@ describe('sweep', () => {
     expect(local.get(busy)).toBeDefined();
     expect(local.roomOf('bob')).toBeUndefined();
     local.dispose();
+  });
+});
+
+describe('restoring matches after a restart', () => {
+  type Call = [string, ...unknown[]];
+  const fakeLog = () => {
+    const calls: Call[] = [];
+    return {
+      calls,
+      log: {
+        started: (m: unknown) => calls.push(['started', m]),
+        action: (id: string, e: unknown) => calls.push(['action', id, e]),
+        finished: (id: string, e: unknown) => calls.push(['finished', id, e]),
+        abandoned: (id: string) => calls.push(['abandoned', id]),
+      },
+    };
+  };
+
+  /** Plays a real match for a few actions and returns what the log received. */
+  function recordMatch(plays: number) {
+    const { calls, log } = fakeLog();
+    const source = new RoomManager({
+      catalog: CATALOG,
+      forfeitTimeoutMs: 1_000,
+      lobbyTimeoutMs: 1_000,
+      onChange: () => {},
+      log,
+      newSeed: () => 'restore-seed',
+    });
+    const roomCode = readyRoomOn(source);
+    expectOk(source.start('alice'));
+    for (let i = 0; i < plays; i++) {
+      const game = source.get(roomCode)!.game!;
+      const me = game.players.find((p) => p.id === game.activePlayerId)!;
+      const target = game.players.find((p) => p.id !== me.id)!.id;
+      const card = me.hand[0]!;
+      const needs = cardNeeds(CATALOG.cards[card.cardId]!);
+      expectOk(
+        source.play(me.id, card.uid, {
+          ...(needs.target ? { target } : {}),
+          ...(needs.hits ? { hitTargets: Array<string>(needs.hits).fill(target) } : {}),
+        }),
+      );
+      if (source.get(roomCode)!.status !== 'playing') break;
+    }
+    const started = calls.find((c) => c[0] === 'started')![1] as {
+      id: string;
+      roomCode: string;
+      seed: string;
+      startedAt: Date;
+      players: Array<{
+        seat: number;
+        playerId: string;
+        displayName: string;
+        heroId: 'brakka' | 'ryn';
+      }>;
+    };
+    const actions = calls.filter((c) => c[0] === 'action').map((c) => c[2]) as Parameters<
+      RoomManager['restore']
+    >[0]['actions'];
+    const saved = { ...started, actions };
+    source.dispose();
+    return { saved, game: source.get(roomCode)!.game! };
+  }
+
+  function readyRoomOn(manager: RoomManager): string {
+    const { roomCode } = expectOk(manager.create(alice));
+    expectOk(manager.join(bob, roomCode));
+    expectOk(manager.pickHero('alice', 'brakka'));
+    expectOk(manager.pickHero('bob', 'ryn'));
+    expectOk(manager.setReady('alice', true));
+    expectOk(manager.setReady('bob', true));
+    return roomCode;
+  }
+
+  const fresh = () => {
+    const f = fakeLog();
+    return {
+      ...f,
+      manager: new RoomManager({
+        catalog: CATALOG,
+        forfeitTimeoutMs: 1_000,
+        lobbyTimeoutMs: 1_000,
+        onChange: () => {},
+        log: f.log,
+      }),
+    };
+  };
+
+  it('rebuilds the exact game state with everyone disconnected', () => {
+    const { saved, game } = recordMatch(3);
+    const { manager } = fresh();
+    expect(manager.restore(saved)).toBeNull();
+    const room = manager.get(saved.roomCode)!;
+    expect(room.game).toEqual(game);
+    expect(room).toMatchObject({ status: 'playing', restored: true, hostId: 'alice' });
+    expect(room.seats.map((s) => [s.id, s.connected])).toEqual([
+      ['alice', false],
+      ['bob', false],
+    ]);
+    expect(manager.roomOf('bob')?.code).toBe(saved.roomCode);
+    manager.dispose();
+  });
+
+  it('starts forfeit clocks only once the first player comes back', () => {
+    const { saved } = recordMatch(2);
+    const { manager } = fresh();
+    manager.restore(saved);
+    vi.advanceTimersByTime(10_000);
+    expect(manager.get(saved.roomCode)!.status).toBe('playing'); // nobody forfeited yet
+    manager.setConnected('alice', true);
+    vi.advanceTimersByTime(1_000);
+    const room = manager.get(saved.roomCode)!;
+    expect(room.status).toBe('finished');
+    expect(room.game!.winnerId).toBe('alice'); // Bob never came back
+    manager.dispose();
+  });
+
+  it('marks a match that no longer replays as abandoned', () => {
+    const { saved } = recordMatch(3);
+    const { manager, calls } = fresh();
+    const broken = { ...saved, actions: saved.actions.slice(1) };
+    expect(manager.restore(broken)).toMatch(/does not replay/);
+    expect(calls).toEqual([['abandoned', saved.id]]);
+    expect(manager.get(saved.roomCode)).toBeUndefined();
+  });
+
+  it('records the end of a match whose final write was lost', () => {
+    const { saved, game } = recordMatch(200);
+    expect(game.status).toBe('finished');
+    const { manager, calls } = fresh();
+    expect(manager.restore(saved)).toBeNull();
+    expect(manager.get(saved.roomCode)).toBeUndefined();
+    expect(calls).toEqual([
+      ['finished', saved.id, expect.objectContaining({ winnerId: game.winnerId })],
+    ]);
+  });
+
+  it('marks a restored match nobody returns to as abandoned when its room is swept', () => {
+    const { saved } = recordMatch(1);
+    const now = { t: 0 };
+    const f = fakeLog();
+    const manager = new RoomManager({
+      catalog: CATALOG,
+      forfeitTimeoutMs: 1_000,
+      lobbyTimeoutMs: 1_000,
+      onChange: () => {},
+      log: f.log,
+      now: () => now.t,
+    });
+    manager.restore(saved);
+    now.t = 20_000;
+    expect(manager.sweep(10_000)).toBe(1);
+    expect(f.calls).toEqual([['abandoned', saved.id]]);
   });
 });

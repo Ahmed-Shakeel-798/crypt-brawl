@@ -1,4 +1,10 @@
 /**
+ * Bump when a rules change can make an old match replay differently (turn flow, damage,
+ * effects). Stored with every match so replays know which rules they were played under.
+ */
+export const ENGINE_VERSION = 1;
+
+/**
  * Numeric constants from docs/GAME_RULES.md. The engine reads every rule number
  * from here so a rules change is a one-line edit.
  */

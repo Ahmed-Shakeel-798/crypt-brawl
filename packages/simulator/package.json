@@ -10,11 +10,13 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "report": "tsx src/report.ts"
+    "report": "tsx src/report.ts",
+    "fixtures": "tsx src/record-fixtures.ts"
   },
   "dependencies": {
     "@crypt-brawl/engine": "workspace:*",
-    "@crypt-brawl/game-data": "workspace:*"
+    "@crypt-brawl/game-data": "workspace:*",
+    "@crypt-brawl/shared": "workspace:*"
   },
   "devDependencies": {
     "tsx": "^4.23.16",

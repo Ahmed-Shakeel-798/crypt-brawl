@@ -8,7 +8,8 @@
     "build": "tsup",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "replay": "tsx src/replay.ts"
   },
   "dependencies": {
     "@crypt-brawl/engine": "workspace:*",

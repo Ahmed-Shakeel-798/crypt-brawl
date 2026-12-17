@@ -180,6 +180,9 @@ importers:
       '@crypt-brawl/game-data':
         specifier: workspace:*
         version: link:../game-data
+      '@crypt-brawl/shared':
+        specifier: workspace:*
+        version: link:../shared
     devDependencies:
       tsx:
         specifier: ^4.23.16

@@ -1,11 +1,4 @@
-import {
-  applyAction,
-  cardNeeds,
-  createGame,
-  viewFor,
-  type GameAction,
-  type HeroId,
-} from '@crypt-brawl/engine';
+import { applyAction, cardNeeds, createGame, viewFor, type GameAction } from '@crypt-brawl/engine';
 import { CATALOG } from '@crypt-brawl/game-data';
 import { ClientEvents, type ErrorCode, type Result } from '@crypt-brawl/shared';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -277,11 +270,8 @@ describe('commands arriving at the same time', () => {
 
     // The server's record must replay exactly, and every client must end up seeing it.
     const room = server!.app.gateway.rooms.roomOf(players[0]!.playerId)!;
-    const setup = room.match!.actions[0]!.action as {
-      players: Array<{ id: string; heroId: HeroId }>;
-    };
-    let state = createGame({ seed: room.match!.seed, players: setup.players }, CATALOG).state;
-    for (const { action } of room.match!.actions.slice(1)) {
+    let state = createGame({ seed: room.match!.seed, players: room.match!.players }, CATALOG).state;
+    for (const { action } of room.match!.actions) {
       const result = applyAction(state, action as GameAction, CATALOG);
       if (!result.ok) throw new Error(result.error.message);
       state = result.state;

@@ -1,0 +1,681 @@
+{
+  "format": "crypt-brawl-match",
+  "version": 1,
+  "id": "fixture-generated-2p",
+  "rulesVersion": "engine-1+cards-v2",
+  "status": "finished",
+  "roomCode": "FIXTR",
+  "seed": "generated-2p",
+  "startedAt": "2026-01-01T00:00:00.000Z",
+  "finishedAt": "2026-01-01T00:00:00.000Z",
+  "winnerId": "player-2",
+  "turns": 11,
+  "players": [
+    {
+      "seat": 0,
+      "playerId": "player-1",
+      "displayName": "Brakka",
+      "heroId": "brakka",
+      "result": "knocked_out"
+    },
+    {
+      "seat": 1,
+      "playerId": "player-2",
+      "displayName": "Ryn",
+      "heroId": "ryn",
+      "result": "won"
+    }
+  ],
+  "setupEvents": [
+    {
+      "type": "GAME_STARTED",
+      "seats": ["player-1", "player-2"],
+      "firstPlayerId": "player-2"
+    },
+    {
+      "type": "CARDS_DRAWN",
+      "playerId": "player-1",
+      "count": 3,
+      "reason": "setup"
+    },
+    {
+      "type": "CARDS_DRAWN",
+      "playerId": "player-2",
+      "count": 3,
+      "reason": "setup"
+    },
+    {
+      "type": "TURN_STARTED",
+      "playerId": "player-2",
+      "turnNumber": 1
+    },
+    {
+      "type": "CARDS_DRAWN",
+      "playerId": "player-2",
+      "count": 1,
+      "reason": "turn"
+    }
+  ],
+  "actions": [
+    {
+      "seq": 1,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c40",
+        "choices": {
+          "target": "player-1"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c40",
+            "cardId": "ryn.double-edge"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-2",
+          "targetId": "player-1",
+          "amount": 3,
+          "hp": 7
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-1",
+          "turnNumber": 2
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-1",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-1",
+        "cardUid": "c12",
+        "choices": {
+          "target": "player-2"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c12",
+            "cardId": "brakka.hammer-blow"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-1",
+          "targetId": "player-2",
+          "amount": 2,
+          "hp": 8
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-2",
+          "turnNumber": 3
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-2",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c53",
+        "choices": {}
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c53",
+            "cardId": "ryn.bandage"
+          }
+        },
+        {
+          "type": "HEALED",
+          "playerId": "player-2",
+          "amount": 2,
+          "hp": 10
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-1",
+          "turnNumber": 4
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-1",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-1",
+        "cardUid": "c4",
+        "choices": {
+          "target": "player-2"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c4",
+            "cardId": "brakka.buckler-bash"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-1",
+          "targetId": "player-2",
+          "amount": 1,
+          "hp": 9
+        },
+        {
+          "type": "GUARD_RAISED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c4",
+            "cardId": "brakka.buckler-bash"
+          },
+          "durability": 1
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-2",
+          "turnNumber": 5
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-2",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c58",
+        "choices": {
+          "target": "player-1"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c58",
+            "cardId": "ryn.disarm"
+          }
+        },
+        {
+          "type": "CARD_DISCARDED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c5",
+            "cardId": "brakka.buckler-bash"
+          },
+          "reason": "random"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "playerId": "player-2",
+          "count": 1,
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c57",
+        "choices": {
+          "hitTargets": ["player-1", "player-1", "player-1"]
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c57",
+            "cardId": "ryn.flurry"
+          }
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "ownerId": "player-1",
+          "guardUid": "c4",
+          "amount": 1,
+          "durability": 0
+        },
+        {
+          "type": "GUARD_DESTROYED",
+          "ownerId": "player-1",
+          "card": {
+            "uid": "c4",
+            "cardId": "brakka.buckler-bash"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-2",
+          "targetId": "player-1",
+          "amount": 1,
+          "hp": 6
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-2",
+          "targetId": "player-1",
+          "amount": 1,
+          "hp": 5
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-1",
+          "turnNumber": 6
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-1",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-1",
+        "cardUid": "c6",
+        "choices": {
+          "target": "player-2"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c6",
+            "cardId": "brakka.buckler-bash"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-1",
+          "targetId": "player-2",
+          "amount": 1,
+          "hp": 8
+        },
+        {
+          "type": "GUARD_RAISED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c6",
+            "cardId": "brakka.buckler-bash"
+          },
+          "durability": 1
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-2",
+          "turnNumber": 7
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-2",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c59",
+        "choices": {
+          "target": "player-1"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c59",
+            "cardId": "ryn.disarm"
+          }
+        },
+        {
+          "type": "CARD_DISCARDED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c1",
+            "cardId": "brakka.iron-wall"
+          },
+          "reason": "random"
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "playerId": "player-2",
+          "count": 1,
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c45",
+        "choices": {}
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c45",
+            "cardId": "ryn.cloak-of-winds"
+          }
+        },
+        {
+          "type": "GUARD_RAISED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c45",
+            "cardId": "ryn.cloak-of-winds"
+          },
+          "durability": 2
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-1",
+          "turnNumber": 8
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-1",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-1",
+        "cardUid": "c11",
+        "choices": {
+          "target": "player-2"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c11",
+            "cardId": "brakka.hammer-blow"
+          }
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "ownerId": "player-2",
+          "guardUid": "c45",
+          "amount": 2,
+          "durability": 0
+        },
+        {
+          "type": "GUARD_DESTROYED",
+          "ownerId": "player-2",
+          "card": {
+            "uid": "c45",
+            "cardId": "ryn.cloak-of-winds"
+          }
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-2",
+          "turnNumber": 9
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-2",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c56",
+        "choices": {
+          "hitTargets": ["player-1", "player-1", "player-1"]
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c56",
+            "cardId": "ryn.flurry"
+          }
+        },
+        {
+          "type": "GUARD_DAMAGED",
+          "ownerId": "player-1",
+          "guardUid": "c6",
+          "amount": 1,
+          "durability": 0
+        },
+        {
+          "type": "GUARD_DESTROYED",
+          "ownerId": "player-1",
+          "card": {
+            "uid": "c6",
+            "cardId": "brakka.buckler-bash"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-2",
+          "targetId": "player-1",
+          "amount": 1,
+          "hp": 4
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-2",
+          "targetId": "player-1",
+          "amount": 1,
+          "hp": 3
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-1",
+          "turnNumber": 10
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-1",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-1",
+        "cardUid": "c22",
+        "choices": {
+          "target": "player-2"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c22",
+            "cardId": "brakka.rally-cry"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-1",
+          "targetId": "player-2",
+          "amount": 1,
+          "hp": 7
+        },
+        {
+          "type": "PLAYS_GRANTED",
+          "playerId": "player-1",
+          "count": 1,
+          "playsRemaining": 1
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-1",
+        "cardUid": "c9",
+        "choices": {
+          "target": "player-2"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-1",
+          "card": {
+            "uid": "c9",
+            "cardId": "brakka.hammer-blow"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-1",
+          "targetId": "player-2",
+          "amount": 2,
+          "hp": 5
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-1",
+          "count": 2,
+          "reason": "refill"
+        },
+        {
+          "type": "TURN_STARTED",
+          "playerId": "player-2",
+          "turnNumber": 11
+        },
+        {
+          "type": "CARDS_DRAWN",
+          "playerId": "player-2",
+          "count": 1,
+          "reason": "turn"
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "at": "2026-01-01T00:00:00.000Z",
+      "action": {
+        "type": "PLAY_CARD",
+        "playerId": "player-2",
+        "cardUid": "c41",
+        "choices": {
+          "target": "player-1"
+        }
+      },
+      "events": [
+        {
+          "type": "CARD_PLAYED",
+          "playerId": "player-2",
+          "card": {
+            "uid": "c41",
+            "cardId": "ryn.double-edge"
+          }
+        },
+        {
+          "type": "DAMAGE_DEALT",
+          "sourceId": "player-2",
+          "targetId": "player-1",
+          "amount": 3,
+          "hp": 0
+        },
+        {
+          "type": "PLAYER_KNOCKED_OUT",
+          "playerId": "player-1",
+          "reason": "damage"
+        },
+        {
+          "type": "GAME_FINISHED",
+          "winnerId": "player-2"
+        }
+      ]
+    }
+  ]
+}

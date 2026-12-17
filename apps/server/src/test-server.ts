@@ -71,18 +71,19 @@ export const publicPart = (v: GameView) =>
   JSON.stringify([v.turnNumber, v.activePlayerId, v.playsRemaining, v.status, v.players]);
 
 /**
- * Plays random legal cards until the match ends. `afterEach` runs once every player has
- * seen the result of a play. Returns the number of plays.
+ * Plays random legal cards until the match ends (or `stopAfter` plays). `afterEach` runs
+ * once every player has seen the result of a play. Returns the number of plays.
  */
 export async function playOut(
   players: TestClient[],
-  options: { maxPlays?: number; afterEach?: () => void | Promise<void> } = {},
+  options: { maxPlays?: number; stopAfter?: number; afterEach?: () => void | Promise<void> } = {},
 ): Promise<number> {
   const rng = seedRng('integration');
   const byId = new Map(players.map((p) => [p.playerId, p]));
   let plays = 0;
   let reference = players[0]!;
   while (reference.game!.status === 'playing') {
+    if (plays === options.stopAfter) return plays;
     if (++plays > (options.maxPlays ?? 2_000)) throw new Error('match did not finish');
     const active = byId.get(reference.game!.activePlayerId)!;
     // Wait until the active player has seen the same public state as the last actor.

@@ -1,6 +1,6 @@
 import type { CardInstance, GameEvent } from '@crypt-brawl/engine';
 import { describe, expect, it } from 'vitest';
-import { describeEvent } from './format.js';
+import { describeEvent } from './describe.js';
 
 const names: Record<string, string> = { a: 'Ana', b: 'Ben' };
 const name = (id: string) => names[id] ?? '?';
