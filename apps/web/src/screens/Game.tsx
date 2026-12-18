@@ -4,6 +4,7 @@ import { ActionLog } from '../components/ActionLog.js';
 import { CardFace, RulesText } from '../components/CardFace.js';
 import { PlayerPanel } from '../components/PlayerPanel.js';
 import { Button } from '../components/ui.js';
+import { rulesText } from '@crypt-brawl/game-data';
 import { cardDef, describeCard, HERO_THEME, heroName } from '../lib/cards.js';
 import { missingChoice, type PlayDraft } from '../lib/draft.js';
 import { useState } from 'react';
@@ -49,9 +50,14 @@ function DraftBar({ draft, game }: { draft: PlayDraft; game: GameView }) {
       data-testid="draft-bar"
     >
       <div className="flex flex-wrap items-center gap-3">
-        <p className="font-semibold">
-          Playing <span className="text-amber-300">{card.name}</span>
-        </p>
+        <div className="min-w-0">
+          <p className="font-semibold">
+            Playing <span className="text-amber-300">{card.name}</span>
+          </p>
+          <p className="text-sm text-stone-200">
+            <RulesText text={rulesText(card)} />
+          </p>
+        </div>
         <div className="ml-auto flex gap-2">
           <Button variant="ghost" onClick={cancelDraft}>
             Cancel
@@ -129,7 +135,8 @@ export function Game() {
   const effects = useStore((s) => s.effects);
   const log = useStore((s) => s.log);
   const lastPlay = useStore((s) => s.lastPlay);
-  const { selectCard, tapOpponent, tapGuard, tapHandCard, leaveRoom } = useStore.getState();
+  const { selectCard, tapOpponent, tapGuard, tapHandCard, leaveRoom, zoomCard } =
+    useStore.getState();
 
   const myId = session.playerId;
   const me = game.players.find((p) => p.id === myId);
@@ -202,15 +209,29 @@ export function Game() {
                 {nameOf(lastPlay.playerId)} played
               </p>
               <div key={lastPlay.id} className="hidden animate-pop sm:block">
-                <CardFace cardId={lastPlay.cardId} size="sm" />
+                <CardFace
+                  cardId={lastPlay.cardId}
+                  size="fill"
+                  className="w-[clamp(96px,22vh,180px)]"
+                  onClick={() => zoomCard(lastPlay.cardId)}
+                  label={`Read ${cardDef(lastPlay.cardId).name}`}
+                />
               </div>
-              <p key={`m${lastPlay.id}`} className="animate-pop text-sm sm:hidden">
+              <button
+                type="button"
+                key={`m${lastPlay.id}`}
+                onClick={() => zoomCard(lastPlay.cardId)}
+                className="animate-pop text-sm sm:hidden"
+                aria-label={`Read ${cardDef(lastPlay.cardId).name}`}
+              >
                 {nameOf(lastPlay.playerId)} played{' '}
-                <span className="font-bold text-amber-300">{cardDef(lastPlay.cardId).name}</span>{' '}
+                <span className="font-bold text-amber-300 underline decoration-dotted underline-offset-2">
+                  {cardDef(lastPlay.cardId).name}
+                </span>{' '}
                 <span className="text-stone-300">
                   <RulesText text={describeCard(lastPlay.cardId)} />
                 </span>
-              </p>
+              </button>
             </>
           ) : (
             <p className="text-sm text-stone-500">Cards played will appear here.</p>
@@ -267,39 +288,44 @@ export function Game() {
               selectedGuard={draft?.guardUid ?? null}
             />
           )}
-          <div
-            className="flex gap-2 overflow-x-auto px-1 pt-5 pb-1"
-            role="list"
-            aria-label="Your hand"
-          >
-            {hand.map((card) => {
-              const discarding =
-                draft !== null && draft.needs.discardUpTo > 0 && card.uid !== draft.cardUid;
-              const onClick = discarding
-                ? () => tapHandCard(card.uid)
-                : myTurn
-                  ? () => selectCard(card.uid, card.cardId)
-                  : undefined;
-              return (
-                <div role="listitem" key={card.uid}>
-                  <CardFace
-                    cardId={card.cardId}
-                    selected={draft?.cardUid === card.uid}
-                    marked={draft?.discardUids.includes(card.uid) ?? false}
-                    disabled={!myTurn}
-                    onClick={onClick ?? (() => {})}
-                    label={
-                      discarding
-                        ? `Discard ${cardDef(card.cardId).name}`
-                        : `Select ${cardDef(card.cardId).name}`
-                    }
-                  />
-                </div>
-              );
-            })}
-            {hand.length === 0 && me?.knockedOut && (
-              <p className="text-stone-500">You were knocked out. Watch the rest!</p>
-            )}
+          <div className="min-w-0">
+            <p className="px-1 text-[11px] text-stone-500">
+              Tap a card to play it · press and hold (or right-click) to read it
+            </p>
+            <div
+              className="flex gap-2 overflow-x-auto px-1 pt-4 pb-1"
+              role="list"
+              aria-label="Your hand"
+            >
+              {hand.map((card) => {
+                const discarding =
+                  draft !== null && draft.needs.discardUpTo > 0 && card.uid !== draft.cardUid;
+                const onClick = discarding
+                  ? () => tapHandCard(card.uid)
+                  : myTurn
+                    ? () => selectCard(card.uid, card.cardId)
+                    : undefined;
+                return (
+                  <div role="listitem" key={card.uid}>
+                    <CardFace
+                      cardId={card.cardId}
+                      selected={draft?.cardUid === card.uid}
+                      marked={draft?.discardUids.includes(card.uid) ?? false}
+                      disabled={!myTurn}
+                      onClick={onClick ?? (() => {})}
+                      label={
+                        discarding
+                          ? `Discard ${cardDef(card.cardId).name}`
+                          : `Select ${cardDef(card.cardId).name}`
+                      }
+                    />
+                  </div>
+                );
+              })}
+              {hand.length === 0 && me?.knockedOut && (
+                <p className="text-stone-500">You were knocked out. Watch the rest!</p>
+              )}
+            </div>
           </div>
         </div>
       </section>

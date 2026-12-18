@@ -60,6 +60,8 @@ export interface State {
   busy: boolean;
   /** Room code from an invite link, joined automatically once there is a session. */
   inviteCode: string | null;
+  /** Card shown full size in the zoom overlay. */
+  zoomCardId: string | null;
 }
 
 export interface Actions {
@@ -79,6 +81,8 @@ export interface Actions {
   tapDiscard(cardUid: string): void;
   playDraft(): Promise<void>;
   dismissError(): void;
+  zoomCard(cardId: string): void;
+  closeZoom(): void;
 }
 
 const LOG_LIMIT = 60;
@@ -99,6 +103,7 @@ export const initialState: State = {
   error: null,
   busy: false,
   inviteCode: null,
+  zoomCardId: null,
 };
 
 export const useStore = create<State & Actions>()((set, get) => {
@@ -295,5 +300,7 @@ export const useStore = create<State & Actions>()((set, get) => {
     },
 
     dismissError: () => set({ error: null }),
+    zoomCard: (cardId) => set({ zoomCardId: cardId }),
+    closeZoom: () => set({ zoomCardId: null }),
   };
 });

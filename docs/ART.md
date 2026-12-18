@@ -1,32 +1,49 @@
 # Crypt Brawl — Card Art
 
 All 120 cards are drawn from the card data, so there is no image per card. Each hero has
-(optionally) **one full-card painting**; the app draws everything else on top of it.
+**one painting**; the app draws the classic card frame around it.
 
 ```
-┌─────────────────┐
-│ Card name     ★ │  name (hero colour) on a dark band; ★ on power cards
-│                 │
-│  hero painting  │  the hero's artwork fills the whole card
-│                 │
-│▓▓ ⚔ 2  ⚡ ▓▓▓▓▓│  darkened lower part: symbols, or the power's rules text
-│ BRAKKA  CRYPT BRAWL │  hero name, and the game's name in the corner
-└─────────────────┘
+┌──────────────────────────────┐
+│ HAMMER BLOW              (◆) │  name plate, with the hero's crest
+│ ┌──────────────────────────┐ │
+│ │      hero painting       │ │  art window: the hero's painting (about half the card)
+│ └──────────────────────────┘ │
+│ ATTACK · Brakka     (⚔2)(⚡)  │  type line; symbol badges at the top-right of the text box
+│ ┌──────────────────────────┐ │
+│ │ Deal 2 damage to one     │ │  text box: rules text, one size on every card
+│ │ opponent.                │ │
+│ └──────────────────────────┘ │
+│ CRYPT BRAWL  BRAKKA IRONHIDE │  footer
+└──────────────────────────────┘
 ```
 
-Heroes without artwork use the SVG design instead (the hero's emblem in a coloured panel),
-so artwork can be added one hero at a time.
+- **Type** comes from the card: Power for hero powers, otherwise its first symbol (Attack,
+  Guard, Mend, Draw, Surge). **Rules text** for basic cards is built from their symbols
+  ("Deal 1 damage to one opponent. Then play another card."); powers use their own text.
+  Both are in `packages/game-data/src/rules-text.ts`.
+- **Frames** are tinted per hero: bronze (Brakka), ember copper (Sella), violet pewter
+  (Mortis), steel blue (Ryn). See `apps/web/src/components/card.css`.
+- **Sizes**: the whole card scales with its width. Cards up to 150 px wide (your hand) switch
+  to a compact layout: bigger name, big badges, no type line, rules text or footer.
+- **Reading a card**: press and hold any card (or right-click it), tap the last card played,
+  or tap a card in the gallery, to open it full size. While playing a card, its rules text
+  is also shown in the play bar.
+- **Typography**: Cinzel (names, type line, badges) and EB Garamond (rules text), both open
+  licence, bundled with the app via `@fontsource`.
+- A hero without a painting shows its SVG emblem in the art window, so new heroes can be
+  added before their art exists.
 
-| Piece          | Where                                    | Notes                                                    |
-| -------------- | ---------------------------------------- | -------------------------------------------------------- |
-| Hero artwork   | `apps/web/src/art/heroes/<hero>.webp`    | Picked up automatically; also cropped into round avatars |
-| Avatar framing | `apps/web/src/art/hero-art.ts` (`FOCUS`) | Where to centre the round avatar on each painting        |
-| Hero emblems   | `apps/web/src/art/HeroEmblem.tsx`        | SVG fallback for heroes without artwork                  |
-| Symbol icons   | `apps/web/src/art/SymbolIcon.tsx`        | Strike, guard, mend, draw, surge, power                  |
-| Card layout    | `apps/web/src/components/CardFace.tsx`   | Both layouts (artwork and SVG)                           |
+| Piece          | Where                                              | Notes                                                    |
+| -------------- | -------------------------------------------------- | -------------------------------------------------------- |
+| Hero artwork   | `apps/web/src/art/heroes/<hero>.webp`              | Picked up automatically; also cropped into round avatars |
+| Avatar framing | `apps/web/src/art/hero-art.ts` (`FOCUS`)           | Where to centre the round avatar on each painting        |
+| Hero emblems   | `apps/web/src/art/HeroEmblem.tsx`                  | SVG fallback for heroes without artwork                  |
+| Symbol icons   | `apps/web/src/art/SymbolIcon.tsx`                  | Strike, guard, mend, draw, surge, power                  |
+| Card layout    | `apps/web/src/components/CardFace.tsx`, `card.css` | Frame, sizes, per-hero colours                           |
 
-See every card at **`/?cards`**. A browser test checks every card's text fits, on desktop
-and on a phone.
+See every card at **`/?cards`**. A browser test checks every card fits at 96, 128, 224 and
+360 px wide.
 
 | Hero             | Artwork         |
 | ---------------- | --------------- |

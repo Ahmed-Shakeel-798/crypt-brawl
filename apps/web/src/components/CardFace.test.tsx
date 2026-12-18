@@ -10,7 +10,7 @@ vi.mock('../art/hero-art.js', async (importOriginal) => ({
 }));
 
 const { Gallery } = await import('../screens/Gallery.js');
-const { CardFace } = await import('./CardFace.js');
+const { CardFace, RulesText } = await import('./CardFace.js');
 
 describe('CardFace', () => {
   it('shows the name and each symbol with a readable label', () => {
@@ -25,12 +25,34 @@ describe('CardFace', () => {
     expect(screen.getAllByLabelText('Surge')).toHaveLength(2);
   });
 
-  it('shows power text with its symbols drawn as icons', () => {
+  it('shows the type line and a plain-English rule built from the symbols', () => {
+    render(<CardFace cardId="brakka.rally-cry" />);
+    expect(screen.getByText('Attack')).toBeInTheDocument();
+    expect(
+      screen.getByText('Deal 1 damage to one opponent. Then play another card.'),
+    ).toBeInTheDocument();
+  });
+
+  it("shows a power card's rules with a power badge", () => {
     render(<CardFace cardId="sella.melt-armor" />);
-    expect(screen.getByText(/Destroy one guard in play/)).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Draw' })).toBeInTheDocument();
+    expect(screen.getByText('Destroy one guard in play. Then draw a card.')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Power' })).toBeInTheDocument();
-    expect(document.body.textContent).not.toContain('📜');
+  });
+
+  it('draws symbol characters in text as icons', () => {
+    render(<RulesText text="⚔ 2, ⚡" />);
+    expect(screen.getByRole('img', { name: 'Strike' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Surge' })).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/[⚔⚡]/u);
+  });
+
+  it('ignores taps on a disabled card but it can still be read', () => {
+    const onClick = vi.fn();
+    render(<CardFace cardId="ryn.lunge" onClick={onClick} disabled label="Select Lunge" />);
+    const card = screen.getByRole('button', { name: 'Select Lunge' });
+    expect(card).toHaveAttribute('aria-disabled', 'true');
+    card.click();
+    expect(onClick).not.toHaveBeenCalled();
   });
 
   it('shows the hero emblem when the hero has no artwork', () => {

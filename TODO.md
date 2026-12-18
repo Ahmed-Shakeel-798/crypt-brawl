@@ -80,6 +80,8 @@ tournaments, chat, spectators.
 | D52 | One service              | The game server also serves the built web app (`WEB_DIST`); hashed assets cached for a year, `index.html` never cached                                                                    | One address, no CORS, one thing to deploy                                                                                                  |
 | D53 | Docker                   | Multi-stage image with only the server's production dependencies, running as a non-root user; CI builds it and checks health, web app, Socket.IO and clean shutdown                       | Same image everywhere; works on Render and any other Docker host                                                                           |
 | D54 | Card art                 | No image per card: one full-card painting per hero with name, symbols, rules text and game name drawn on top; SVG emblem layout for heroes without one; avatars cropped from the painting | Four images cover 120 cards; text is always crisp and correct; art can be swapped without code changes                                     |
+| D55 | Card layout              | Classic frame: name plate, art window (about half the card), type line, text box with symbol badges top-right and plain-English rules at one fixed size; compact layout up to 150 px wide | Long power text fits without shrinking; symbols never crowd the text; readable in a hand on a phone                                        |
+| D56 | Reading cards            | Press and hold (or right-click) any card, or tap the last played card or a gallery card, to zoom; the play bar shows the selected card's rules                                            | Small cards show only symbols; full text is always one gesture away                                                                        |
 
 ---
 
@@ -185,6 +187,14 @@ full matches through the UI, then a rematch; refresh and reopen-tab reconnects; 
 errors. Turning these browser runs into CI tests is Phase 5.
 
 Deliverable: a full match is playable in browsers.
+
+## Card design v2 `[x]`
+
+- [x] Classic card frame with per-hero colours, type line, symbol badges and rules text (D55)
+- [x] Plain-English rules for every basic card; power texts rewritten without symbol shorthand
+- [x] Tap-to-zoom: press and hold / right-click / tap (D56); rules text in the play bar
+- [x] Cinzel and EB Garamond bundled (open licence)
+- [x] Browser tests: every card fits at 96, 128, 224 and 360 px; hold, right-click and tap in a live match
 
 ## Phase 5 — Hardening and persistence `[x]`
 

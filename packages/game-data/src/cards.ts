@@ -41,7 +41,7 @@ const brakka = hero('brakka', {
     copies: 2,
     power: true,
     effects: [{ type: 'REPAIR_GUARDS' }, mend(1)],
-    text: 'Restore all your guards to full durability. Then ✚ 1.',
+    text: 'Restore all your guards to full durability. Then heal 1.',
   },
 });
 
@@ -66,7 +66,7 @@ const sella = hero('sella', {
     copies: 2,
     power: true,
     effects: [{ type: 'DESTROY_GUARD' }, draw(1)],
-    text: 'Destroy one guard in play. Then 📜 1.',
+    text: 'Destroy one guard in play. Then draw a card.',
   },
   kindling: {
     name: 'Kindling',
@@ -91,7 +91,7 @@ const mortis = hero('mortis', {
     copies: 3,
     power: true,
     effects: [{ type: 'LEECH', amount: 2 }],
-    text: '⚔ 2 to one opponent. Mend equal to the HP damage dealt (not damage absorbed by guards).',
+    text: 'Deal 2 damage to one opponent. Then heal as much HP as they lost (guards absorb damage first).',
   },
   'raise-the-fallen': {
     name: 'Raise the Fallen',
@@ -133,14 +133,14 @@ const ryn = hero('ryn', {
     copies: 2,
     power: true,
     effects: [{ type: 'RANDOM_DISCARD', scope: 'chosen_opponent' }, surge],
-    text: 'Choose an opponent; they discard a random card from their hand. Then ⚡.',
+    text: 'Choose an opponent; they discard a random card from their hand. Then play another card.',
   },
   tailwind: {
     name: 'Tailwind',
     copies: 1,
     power: true,
     effects: [surge, draw(1)],
-    text: '⚡, 📜 1.',
+    text: 'Play another card. Then draw a card.',
   },
 });
 

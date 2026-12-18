@@ -4,7 +4,7 @@ import type { SeatView } from '@crypt-brawl/shared';
 import { HeroAvatar } from '../art/HeroAvatar.js';
 import { SymbolIcon } from '../art/SymbolIcon.js';
 import { cardDef, HERO_THEME, heroName, heroShortName } from '../lib/cards.js';
-import type { Effect } from '../store.js';
+import { useStore, type Effect } from '../store.js';
 
 interface Props {
   player: PlayerView;
@@ -60,6 +60,7 @@ export function PlayerPanel(props: Props) {
     selectedGuard,
   } = props;
   const theme = HERO_THEME[player.heroId];
+  const zoomCard = useStore((s) => s.zoomCard);
   const hit = effects.some((e) => e.kind === 'damage');
   const name = seat?.displayName ?? 'Player';
 
@@ -148,9 +149,15 @@ export function PlayerPanel(props: Props) {
               {chip}
             </button>
           ) : (
-            <span key={guard.card.uid} className={cls}>
+            <button
+              key={guard.card.uid}
+              type="button"
+              className={`${cls} relative z-20 hover:brightness-125`}
+              onClick={() => zoomCard(guard.card.cardId)}
+              aria-label={`Read ${cardDef(guard.card.cardId).name}`}
+            >
               {chip}
-            </span>
+            </button>
           );
         })}
       </div>

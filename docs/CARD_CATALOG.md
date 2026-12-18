@@ -27,7 +27,7 @@ _Guards and endurance. Hard to bring down; hits back with her guards._
 | `brakka.war-rations`    | War Rations    |   2    | ✚ 1, 📜 1                                                                                                        |
 | `brakka.hold-the-line`  | Hold the Line  |   2    | 🛡 1, ⚡                                                                                                          |
 | `brakka.shield-slam`    | Shield Slam    |   2    | ★ Deal damage to one opponent equal to the total durability of your guards (max 4). Your guards are not damaged. |
-| `brakka.reforge`        | Reforge        |   2    | ★ Restore all your guards to full durability. Then ✚ 1.                                                          |
+| `brakka.reforge`        | Reforge        |   2    | ★ Restore all your guards to full durability. Then heal 1.                                                       |
 |                         | **Total**      | **30** |                                                                                                                  |
 
 ## Sella Cinderveil — the Ember Witch
@@ -45,7 +45,7 @@ _Burns everyone at once and melts through defences._
 | `sella.warm-hearth` | Warm Hearth |   3    | ✚ 2                                                                 |
 | `sella.flicker`     | Flicker     |   1    | ⚡, ⚡                                                              |
 | `sella.firestorm`   | Firestorm   |   3    | ★ Deal 1 damage to each opponent.                                   |
-| `sella.melt-armor`  | Melt Armor  |   2    | ★ Destroy one guard in play. Then 📜 1.                             |
+| `sella.melt-armor`  | Melt Armor  |   2    | ★ Destroy one guard in play. Then draw a card.                      |
 | `sella.kindling`    | Kindling    |   1    | ★ Discard up to 3 cards from your hand, then draw that many plus 1. |
 |                     | **Total**   | **30** |                                                                     |
 
@@ -53,39 +53,39 @@ _Burns everyone at once and melts through defences._
 
 _Drains life, pulls cards back from the grave, and curses every opponent at once._
 
-| ID                        | Card             | Copies | Symbols                                                                                      |
-| ------------------------- | ---------------- | :----: | -------------------------------------------------------------------------------------------- |
-| `mortis.bone-spike`       | Bone Spike       |   5    | ⚔ 2                                                                                          |
-| `mortis.grave-chill`      | Grave Chill      |   3    | ⚔ 2, 📜 1                                                                                    |
-| `mortis.deaths-grip`      | Death's Grip     |   2    | ⚔ 3                                                                                          |
-| `mortis.bone-wall`        | Bone Wall        |   3    | 🛡 2                                                                                          |
-| `mortis.rotting-ward`     | Rotting Ward     |   2    | 🛡 1, ✚ 1                                                                                     |
-| `mortis.dark-mending`     | Dark Mending     |   3    | ✚ 2                                                                                          |
-| `mortis.restless-dead`    | Restless Dead    |   3    | ⚔ 1, ⚡                                                                                      |
-| `mortis.whispers`         | Whispers         |   2    | 📜 2, ⚡                                                                                     |
-| `mortis.life-leech`       | Life Leech       |   3    | ★ ⚔ 2 to one opponent. Mend equal to the HP damage dealt (not damage absorbed by guards).    |
-| `mortis.raise-the-fallen` | Raise the Fallen |   2    | ★ Put a card from your discard pile into your hand (not Raise the Fallen).                   |
-| `mortis.grave-pact`       | Grave Pact       |   2    | ★ Deal 1 damage to each opponent. Then each opponent discards a random card from their hand. |
-|                           | **Total**        | **30** |                                                                                              |
+| ID                        | Card             | Copies | Symbols                                                                                          |
+| ------------------------- | ---------------- | :----: | ------------------------------------------------------------------------------------------------ |
+| `mortis.bone-spike`       | Bone Spike       |   5    | ⚔ 2                                                                                              |
+| `mortis.grave-chill`      | Grave Chill      |   3    | ⚔ 2, 📜 1                                                                                        |
+| `mortis.deaths-grip`      | Death's Grip     |   2    | ⚔ 3                                                                                              |
+| `mortis.bone-wall`        | Bone Wall        |   3    | 🛡 2                                                                                              |
+| `mortis.rotting-ward`     | Rotting Ward     |   2    | 🛡 1, ✚ 1                                                                                         |
+| `mortis.dark-mending`     | Dark Mending     |   3    | ✚ 2                                                                                              |
+| `mortis.restless-dead`    | Restless Dead    |   3    | ⚔ 1, ⚡                                                                                          |
+| `mortis.whispers`         | Whispers         |   2    | 📜 2, ⚡                                                                                         |
+| `mortis.life-leech`       | Life Leech       |   3    | ★ Deal 2 damage to one opponent. Then heal as much HP as they lost (guards absorb damage first). |
+| `mortis.raise-the-fallen` | Raise the Fallen |   2    | ★ Put a card from your discard pile into your hand (not Raise the Fallen).                       |
+| `mortis.grave-pact`       | Grave Pact       |   2    | ★ Deal 1 damage to each opponent. Then each opponent discards a random card from their hand.     |
+|                           | **Total**        | **30** |                                                                                                  |
 
 ## Ryn Quickwind — the Gale Duelist
 
 _Chains many small plays in one turn and disrupts opponents._
 
-| ID                   | Card           | Copies | Symbols                                                                     |
-| -------------------- | -------------- | :----: | --------------------------------------------------------------------------- |
-| `ryn.quick-cut`      | Quick Cut      |   3    | ⚔ 1, ⚡                                                                     |
-| `ryn.lunge`          | Lunge          |   6    | ⚔ 2                                                                         |
-| `ryn.double-edge`    | Double Edge    |   2    | ⚔ 3                                                                         |
-| `ryn.parry`          | Parry          |   3    | 🛡 2                                                                         |
-| `ryn.cloak-of-winds` | Cloak of Winds |   2    | 🛡 2                                                                         |
-| `ryn.second-wind`    | Second Wind    |   4    | ✚ 1, 📜 1                                                                   |
-| `ryn.scout-ahead`    | Scout Ahead    |   2    | 📜 1, ⚡                                                                    |
-| `ryn.bandage`        | Bandage        |   3    | ✚ 2                                                                         |
-| `ryn.flurry`         | Flurry         |   2    | ★ Three times: deal 1 damage to an opponent (choose each time; may differ). |
-| `ryn.disarm`         | Disarm         |   2    | ★ Choose an opponent; they discard a random card from their hand. Then ⚡.  |
-| `ryn.tailwind`       | Tailwind       |   1    | ★ ⚡, 📜 1.                                                                 |
-|                      | **Total**      | **30** |                                                                             |
+| ID                   | Card           | Copies | Symbols                                                                                   |
+| -------------------- | -------------- | :----: | ----------------------------------------------------------------------------------------- |
+| `ryn.quick-cut`      | Quick Cut      |   3    | ⚔ 1, ⚡                                                                                   |
+| `ryn.lunge`          | Lunge          |   6    | ⚔ 2                                                                                       |
+| `ryn.double-edge`    | Double Edge    |   2    | ⚔ 3                                                                                       |
+| `ryn.parry`          | Parry          |   3    | 🛡 2                                                                                       |
+| `ryn.cloak-of-winds` | Cloak of Winds |   2    | 🛡 2                                                                                       |
+| `ryn.second-wind`    | Second Wind    |   4    | ✚ 1, 📜 1                                                                                 |
+| `ryn.scout-ahead`    | Scout Ahead    |   2    | 📜 1, ⚡                                                                                  |
+| `ryn.bandage`        | Bandage        |   3    | ✚ 2                                                                                       |
+| `ryn.flurry`         | Flurry         |   2    | ★ Three times: deal 1 damage to an opponent (choose each time; may differ).               |
+| `ryn.disarm`         | Disarm         |   2    | ★ Choose an opponent; they discard a random card from their hand. Then play another card. |
+| `ryn.tailwind`       | Tailwind       |   1    | ★ Play another card. Then draw a card.                                                    |
+|                      | **Total**      | **30** |                                                                                           |
 
 ---
 

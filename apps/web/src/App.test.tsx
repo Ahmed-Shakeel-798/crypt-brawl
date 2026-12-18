@@ -194,6 +194,8 @@ describe('game table', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Select Bone Spike' }));
     const play = screen.getByRole('button', { name: 'Play Bone Spike' });
     expect(play).toBeDisabled();
+    // The play bar spells out what the card does.
+    expect(screen.getByTestId('draft-bar')).toHaveTextContent('Deal 2 damage to one opponent.');
     fireEvent.click(screen.getByRole('button', { name: 'Target Ben' }));
     expect(play).toBeEnabled();
     fireEvent.click(play);

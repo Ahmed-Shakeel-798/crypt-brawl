@@ -14,6 +14,8 @@
     "@crypt-brawl/engine": "workspace:*",
     "@crypt-brawl/game-data": "workspace:*",
     "@crypt-brawl/shared": "workspace:*",
+    "@fontsource/cinzel": "5.3.1",
+    "@fontsource/eb-garamond": "5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "socket.io-client": "^4.8.4",

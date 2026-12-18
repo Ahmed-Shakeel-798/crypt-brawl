@@ -1,4 +1,5 @@
 import { ConnectionBanner, ErrorToast } from './components/Toast.js';
+import { ZoomOverlay } from './components/ZoomOverlay.js';
 import { Gallery } from './screens/Gallery.js';
 import { Game } from './screens/Game.js';
 import { Home } from './screens/Home.js';
@@ -36,6 +37,7 @@ export function App() {
         <Screen />
       </div>
       <ErrorToast />
+      <ZoomOverlay />
     </div>
   );
 }
