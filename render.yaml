@@ -5,10 +5,10 @@ services:
     name: crypt-brawl
     runtime: docker
     plan: free
-    # Pick the region closest to your players and to your Neon database. It can't be
-    # changed after the service is created. Options include oregon, ohio, virginia,
+    # Same area as the Neon database (AWS US East 1, N. Virginia). A service's region
+    # can't be changed after it is created. Options include oregon, ohio, virginia,
     # frankfurt and singapore.
-    region: frankfurt
+    region: virginia
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     # Deploy each push to main, but only after CI has passed.

@@ -17,9 +17,9 @@ Players' browsers ──HTTPS / WebSocket──▶ Render: crypt-brawl (Docker)
 1. Sign in at [neon.com](https://neon.com) with GitHub.
 2. Create a project:
    - **Name:** `crypt-brawl`
-   - **Region:** close to your players, and the same area as the Render region in step 2
-     (`render.yaml` uses **Frankfurt**, so pick a Frankfurt / EU Central region, or change
-     both).
+   - **Region:** close to your players, and the same area as the Render region in step 2.
+     This project uses **AWS US East 1 (N. Virginia)** on Neon and **`virginia`** on Render
+     (`render.yaml`). If you move one, move the other.
 3. Open **Connect** on the project dashboard and copy the **connection string**. It looks
    like `postgresql://user:password@ep-….neon.tech/neondb?sslmode=require&channel_binding=require`.
    Either the direct or the pooled string works.
