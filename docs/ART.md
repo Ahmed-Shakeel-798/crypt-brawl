@@ -73,6 +73,8 @@ See every card at **`/?cards`**. A browser test checks every card fits at 96, 12
 
 ## Prompts
 
+The current hero portraits were made with ChatGPT's image generation (OpenAI) from these prompts.
+
 Paste the **style block** into every prompt so the four look like one set.
 
 > Vertical fantasy trading-card illustration, 5:7 portrait. Painterly digital art, bold

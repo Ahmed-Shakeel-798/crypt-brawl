@@ -3,6 +3,36 @@
 A high-level tour: what runs where, and what happens from the moment a player opens the
 game to the end of a match.
 
+## At a glance
+
+- **One service, one address.** A Node.js game server (Fastify + Socket.IO) serves the
+  web app and runs every match. It's deployed as a Docker container on Render, with
+  PostgreSQL on Neon.
+- **The browser only asks.** The React app sends requests ("play this card at Ben") over
+  a WebSocket. The server checks each one, applies it, and sends every player their own
+  view of the game: your hand, but only the _number_ of cards in other hands.
+- **The rules are a pure function.** `applyAction(state, action, cards) → (new state, events)`:
+  no network, no database, no clock. Shuffles come from a seeded random number generator,
+  so the same seed and the same moves always produce the same match.
+- **Joining is guest-based.** Enter a name, get a secret reconnect token kept in the
+  browser. Create a room and share its 5-letter code; everyone picks a hero and readies
+  up; the host starts.
+- **Matches are event-sourced.** Each accepted move is queued and appended to PostgreSQL
+  in the background, so the game never waits on the database. After a restart the server
+  rebuilds live matches by replaying their moves, and finished matches can be replayed
+  move by move.
+- **Disconnects are handled.** A player who drops has 60 seconds to come back (refresh,
+  new tab or lost signal) before they forfeit.
+
+| Layer        | Technology                                                                |
+| ------------ | ------------------------------------------------------------------------- |
+| Web app      | React, Vite, Tailwind CSS, Zustand, Socket.IO client, Web Audio           |
+| Game server  | Node.js, Fastify, Socket.IO, Zod (validates every message)                |
+| Rules engine | Pure TypeScript, seeded RNG (xoshiro128\*\*)                              |
+| Storage      | PostgreSQL via `pg`, plain SQL migrations                                 |
+| Tests        | Vitest, PGlite and real PostgreSQL, Playwright, balance simulator         |
+| Delivery     | Docker (multi-stage), GitHub Actions CI, Render (auto-deploy on green CI) |
+
 ## The big picture
 
 ```mermaid
@@ -60,7 +90,7 @@ web app: one JavaScript file (about 390 KB, roughly 115 KB compressed) plus styl
 browser runs it; from then on everything happens inside that page.
 
 _(In development, Vite serves the web app on port 5173 and the game server runs on 3001.
-In production the game server will serve the built web app itself: one address, one
+In production the game server serves the built web app itself: one address, one
 service.)_
 
 ### 2. Connecting
