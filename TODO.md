@@ -229,7 +229,7 @@ Checked: a match survives a server restart (test, and on the production build wi
 PostgreSQL 16); the database tests passed 15 runs in a row on PGlite and PostgreSQL; a
 deliberate card change made the recorded-match tests fail as intended.
 
-## Phase 6 — Deployment `[~]`
+## Phase 6 — Deployment `[x]`
 
 - [x] Hosting chosen: Render free web service + Neon free PostgreSQL, no credit card (D51)
 - [x] Game server serves the built web app: one service, one address (D52)
@@ -238,8 +238,8 @@ deliberate card change made the recorded-match tests fail as intended.
 - [x] Neon-ready database connection (TLS, channel binding, paused-database handling)
 - [x] Browser tests run against the single-service production setup
 - [x] Step-by-step guide: [`docs/DEPLOY.md`](docs/DEPLOY.md)
-- [ ] Create the Neon and Render accounts and deploy (owner)
-- [ ] Check `/health` and play a match on the live address
+- [x] Neon (AWS US East 1) and Render (Virginia) set up by the owner; live at https://crypt-brawl-daln.onrender.com
+- [x] Live checks: `/health` reports the database ok; a 3-player match (one on a phone screen) and a rematch played through the real UI
 - [~] Logging: JSON logs to Render's log viewer; no external monitoring yet
 
 Deliverable: publicly reachable game.

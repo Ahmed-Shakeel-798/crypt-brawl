@@ -1,6 +1,8 @@
 # Crypt Brawl
 
 An original, real-time, 2–4 player free-for-all card game for the web.
+
+**Play:** https://crypt-brawl-daln.onrender.com (free hosting: the first visit after a quiet spell takes about a minute to wake up)
 Guests create a room, share the code, pick a hero and brawl until one hero is left standing.
 
 - How it works (architecture and flow): [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
