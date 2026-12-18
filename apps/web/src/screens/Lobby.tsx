@@ -1,7 +1,7 @@
 import { RULES } from '@crypt-brawl/engine';
 import { HERO_LIST } from '@crypt-brawl/game-data';
 import { useState } from 'react';
-import { HeroEmblem } from '../art/HeroEmblem.js';
+import { HeroAvatar } from '../art/HeroAvatar.js';
 import { Button, Panel } from '../components/ui.js';
 import { HERO_THEME, heroName } from '../lib/cards.js';
 import { useStore } from '../store.js';
@@ -113,10 +113,7 @@ export function Lobby() {
                     : 'border-stone-800 hover:border-stone-600'
                 } disabled:cursor-not-allowed disabled:opacity-40`}
               >
-                <HeroEmblem
-                  heroId={hero.id}
-                  className={`mb-2 size-10 ${HERO_THEME[hero.id].text}`}
-                />
+                <HeroAvatar heroId={hero.id} className="mb-2 size-14" />
                 <p className={`font-bold ${HERO_THEME[hero.id].text}`}>{hero.name}</p>
                 <p className="text-xs text-stone-400">{hero.title}</p>
                 <p className="mt-2 text-sm text-stone-300">{hero.style}</p>

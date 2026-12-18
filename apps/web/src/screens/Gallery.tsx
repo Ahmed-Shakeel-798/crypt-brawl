@@ -1,5 +1,5 @@
 import { CARD_LIST, HERO_LIST } from '@crypt-brawl/game-data';
-import { HeroEmblem } from '../art/HeroEmblem.js';
+import { HeroAvatar } from '../art/HeroAvatar.js';
 import { CardFace } from '../components/CardFace.js';
 import { HERO_THEME } from '../lib/cards.js';
 
@@ -21,7 +21,7 @@ export function Gallery() {
               id={`hero-${hero.id}`}
               className={`mb-1 flex items-center gap-2 text-xl font-bold ${HERO_THEME[hero.id].text}`}
             >
-              <HeroEmblem heroId={hero.id} className="size-7" />
+              <HeroAvatar heroId={hero.id} className="size-10" />
               {hero.name}, {hero.title}
             </h2>
             <p className="mb-4 text-sm text-stone-400">

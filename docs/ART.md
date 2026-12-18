@@ -1,73 +1,100 @@
 # Crypt Brawl — Card Art
 
-All 120 cards are drawn from the card data, so there is no image per card. A card is:
+All 120 cards are drawn from the card data, so there is no image per card. Each hero has
+(optionally) **one full-card painting**; the app draws everything else on top of it.
 
 ```
 ┌─────────────────┐
-│ Card name       │  name banner (hero colour)
+│ Card name     ★ │  name (hero colour) on a dark band; ★ on power cards
 │                 │
-│   [hero art]    │  art panel: the hero's portrait if there is one, else its SVG emblem
+│  hero painting  │  the hero's artwork fills the whole card
 │                 │
-│  ⚔2  ⚡         │  symbols as icons, or the power's rules text (★ in the corner)
-│     HERO        │
+│▓▓ ⚔ 2  ⚡ ▓▓▓▓▓│  darkened lower part: symbols, or the power's rules text
+│ BRAKKA  CRYPT BRAWL │  hero name, and the game's name in the corner
 └─────────────────┘
 ```
 
-| Piece                                                           | Where                                  | Notes                                                   |
-| --------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------- |
-| Hero emblems (shield and hammer, flame, skull, wind and dagger) | `apps/web/src/art/HeroEmblem.tsx`      | Hand-written SVG; drawn in the hero's colour            |
-| Symbol icons (strike, guard, mend, draw, surge, power)          | `apps/web/src/art/SymbolIcon.tsx`      | Replace the emoji, which look different on every device |
-| Card frame                                                      | `apps/web/src/components/CardFace.tsx` | Layout and colours (Tailwind)                           |
-| Hero portraits (optional)                                       | `apps/web/src/art/portraits/`          | Picked up automatically when present                    |
+Heroes without artwork use the SVG design instead (the hero's emblem in a coloured panel),
+so artwork can be added one hero at a time.
 
-See every card at **`/?cards`** (also linked from the start screen).
+| Piece          | Where                                    | Notes                                                    |
+| -------------- | ---------------------------------------- | -------------------------------------------------------- |
+| Hero artwork   | `apps/web/src/art/heroes/<hero>.webp`    | Picked up automatically; also cropped into round avatars |
+| Avatar framing | `apps/web/src/art/hero-art.ts` (`FOCUS`) | Where to centre the round avatar on each painting        |
+| Hero emblems   | `apps/web/src/art/HeroEmblem.tsx`        | SVG fallback for heroes without artwork                  |
+| Symbol icons   | `apps/web/src/art/SymbolIcon.tsx`        | Strike, guard, mend, draw, surge, power                  |
+| Card layout    | `apps/web/src/components/CardFace.tsx`   | Both layouts (artwork and SVG)                           |
 
-## Adding hero portraits
+See every card at **`/?cards`**. A browser test checks every card's text fits, on desktop
+and on a phone.
 
-1. Make one square image per hero (512×512 is plenty), ideally under ~150 KB each.
-   WebP is smallest; [squoosh.app](https://squoosh.app) converts in the browser.
-2. Name them `brakka.webp`, `sella.webp`, `mortis.webp`, `ryn.webp` (`.png`/`.jpg` also
-   work) and put them in `apps/web/src/art/portraits/`.
-3. Run `pnpm dev` and open http://localhost:5173/?cards. Heroes without a portrait keep
-   their emblem, so you can add them one at a time.
+| Hero             | Artwork         |
+| ---------------- | --------------- |
+| Brakka Ironhide  | ✓ `brakka.webp` |
+| Sella Cinderveil | ✓ `sella.webp`  |
+| Mortis Vane      | ✓ `mortis.webp` |
+| Ryn Quickwind    | ✓ `ryn.webp`    |
 
-The art panel is wider than it is tall and crops the image to fill it, so keep the face
-and the important parts near the centre.
+## Adding a hero's artwork
 
-## Making portraits with an AI image tool
+1. Make the image (prompts below). **Portrait, 5:7** (the card's shape), at least
+   768×1075. No text, logos or borders: the app adds the name, symbols and game name.
+2. Convert to WebP at 768×1075, under ~150 KB ([squoosh.app](https://squoosh.app) works in
+   the browser), name it after the hero (`sella.webp`, `mortis.webp`, `ryn.webp`) and put
+   it in `apps/web/src/art/heroes/`. `.png`/`.jpg` also work but are larger.
+3. Run `pnpm dev` and open http://localhost:5173/?cards.
+4. If the round avatar (lobby, player panels) doesn't show the face, adjust that hero's
+   entry in `FOCUS` in `apps/web/src/art/hero-art.ts`: lower `y` moves the view up the
+   image, higher moves it down; `zoom` sets how close it is.
 
-Any text-to-image tool works (for example Grok, ChatGPT's image generation, Midjourney,
-Adobe Firefly, or Stable Diffusion on your own computer). The trick is **consistency**: all
-four should look like they belong to the same game.
+### Composition
 
-**1. Use the same style block in every prompt.** Paste it at the start or end of each:
+- **Character in the top two-thirds**, face in the upper third (it becomes the avatar).
+- **Calm, darker bottom third** (shadow, floor, mist): the app darkens it further and puts
+  the symbols and rules text there, so anything important there will be hidden.
+- Keep weapons and hands at chest height rather than at the bottom edge.
 
-> Fantasy card game character portrait, chest-up, facing the viewer, centred, painterly
-> digital illustration with bold shapes and clean edges, dramatic rim lighting, dark
-> moody background in the character's colour, no text, no border, no logo, square format.
+## Prompts
 
-**2. Add each hero:**
+Paste the **style block** into every prompt so the four look like one set.
 
-| Hero                              | Colour            | Prompt                                                                                                                                                                             |
-| --------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Brakka Ironhide, the Iron Warden  | amber / steel     | A broad-shouldered dwarven woman warrior in battered iron plate armour, braided copper hair, a huge tower shield and a war hammer, calm and immovable expression, warm amber light |
-| Sella Cinderveil, the Ember Witch | orange / crimson  | A young fire witch with ember-red hair drifting like smoke, glowing orange eyes, a tattered dark red cloak, flames curling from her open hands, sparks in the air                  |
-| Mortis Vane, the Gravecaller      | violet / bone     | A gaunt necromancer in a hooded violet robe, pale face partly in shadow, a staff topped with a small skull, faint purple ghost-light and drifting mist                             |
-| Ryn Quickwind, the Gale Duelist   | sky blue / silver | A nimble duelist with short wind-swept silver hair, a light blue scarf whipping in the wind, a slim curved dagger held ready, a confident half-smile, streaks of wind around them  |
+> Vertical fantasy trading-card illustration, 5:7 portrait. Painterly digital art, bold
+> shapes, clean edges, dramatic rim lighting, rich saturated colour on a dark background.
+> The character stands in the upper two-thirds of the image, waist-up, centred, facing the
+> viewer, holding their weapons at chest height. The bottom third is darker and calm (deep
+> shadow, stone floor or drifting mist) with no important detail. Absolutely no text,
+> letters, numbers, logos, frames or borders.
 
-**3. Generate several, pick the four that match best.** If the tool can take a reference
-image, give it your first chosen portrait when making the others to keep the style.
+| Hero                                          | Colours          | Prompt                                                                                                                                                                                                                                                                        |
+| --------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Brakka Ironhide**, the Iron Warden _(done)_ | amber, steel     | A broad-shouldered dwarven woman warrior in battered iron plate armour, braided copper hair, gripping a huge tower shield and a heavy war hammer, calm unbreakable expression. Behind her, a torch-lit stone crypt gateway. Warm amber firelight, sparks and dust in the air. |
+| **Sella Cinderveil**, the Ember Witch         | orange, crimson  | A young fire witch with ember-red hair drifting like smoke, glowing orange eyes, a tattered dark red cloak, flames curling up from her open hands. Behind her, a burning crypt hall with cracked pillars. Orange and crimson light, floating embers.                          |
+| **Mortis Vane**, the Gravecaller              | violet, bone     | A gaunt necromancer in a hooded violet robe, pale face half in shadow, holding a staff topped with a small skull. Behind him, crooked tombstones in a misty crypt. Cold purple ghost-light, faint wisps rising from the ground.                                               |
+| **Ryn Quickwind**, the Gale Duelist           | sky blue, silver | A nimble duelist with short wind-swept silver hair and a light blue scarf whipping sideways, a slim curved dagger held ready, confident half-smile. Behind them, a moonlit crypt archway with dust swirling in the wind. Cool blue light, streaks of wind.                    |
 
-**4. Keep it original.** Don't name existing games, franchises or living artists in
-prompts ("in the style of…"), and check the result doesn't resemble a known character.
+In Midjourney add `--ar 5:7`; in other tools choose a portrait/tall size and the app crops
+to fit.
 
-**5. Check the tool's terms** for using generated images in a public game, and note which
-tool and prompts you used (for example in `portraits/README.md`), in case you need to show
-where the art came from.
+**Optional, for later — card back** (not used by the game yet; draw piles are shown as
+counts). Same style block without the character sentences, plus:
+
+> A symmetrical ornate card back: a stylised sealed crypt door with a glowing sigil in the
+> centre, dark stone with tarnished gold inlay, faint purple and amber glow at the edges.
+> Perfectly symmetrical, no characters.
+
+### Tips
+
+1. **Use an existing painting as the reference** (e.g. for a new hero later). If your tool
+   accepts a reference image, give it one of the current four so the set matches.
+2. **Check details** before choosing: hands, weapons and faces are where tools go wrong.
+3. **Keep it original:** no names of existing games, franchises or living artists in the
+   prompts, and check results don't resemble known characters.
+4. **Check the tool's terms** for using images in a public game, and record the tool and
+   prompt in `apps/web/src/art/heroes/README.md`.
 
 ## Changing the look without images
 
 - Hero colours: `HERO_THEME` in `apps/web/src/lib/cards.ts`.
 - Symbol colours: `SYMBOL_COLOR` in `CardFace.tsx`.
-- Emblems: edit the SVG paths in `HeroEmblem.tsx` (a 64×64 grid; `currentColor` is the
-  hero colour).
+- Emblems: the SVG paths in `HeroEmblem.tsx` (a 64×64 grid; `currentColor` is the hero
+  colour).

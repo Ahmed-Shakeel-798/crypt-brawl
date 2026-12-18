@@ -1,9 +1,9 @@
 import type { PlayerView } from '@crypt-brawl/engine';
 import { RULES } from '@crypt-brawl/engine';
 import type { SeatView } from '@crypt-brawl/shared';
-import { HeroEmblem } from '../art/HeroEmblem.js';
+import { HeroAvatar } from '../art/HeroAvatar.js';
 import { SymbolIcon } from '../art/SymbolIcon.js';
-import { cardDef, HERO_THEME, heroName } from '../lib/cards.js';
+import { cardDef, HERO_THEME, heroName, heroShortName } from '../lib/cards.js';
 import type { Effect } from '../store.js';
 
 interface Props {
@@ -64,16 +64,17 @@ export function PlayerPanel(props: Props) {
   const name = seat?.displayName ?? 'Player';
 
   const header = (
-    <div className="flex items-start justify-between gap-2">
-      <div className="min-w-0">
+    <div className="flex items-start justify-between gap-1.5 sm:gap-2">
+      <HeroAvatar heroId={player.heroId} className="size-7 sm:size-11" />
+      <div className="min-w-0 flex-1">
         <p className="truncate font-bold">
           {name}
           {isYou && <span className="ml-1 text-xs font-normal text-stone-400">(you)</span>}
           {isHost && <span className="ml-1 text-xs font-normal text-amber-300">host</span>}
         </p>
-        <p className={`flex items-center gap-1 truncate text-xs ${theme.text}`}>
-          <HeroEmblem heroId={player.heroId} className="size-3.5 shrink-0" />
-          {heroName(player.heroId)}
+        <p className={`truncate text-xs ${theme.text}`}>
+          <span className="sm:hidden">{heroShortName(player.heroId)}</span>
+          <span className="hidden sm:inline">{heroName(player.heroId)}</span>
         </p>
       </div>
       <div className="flex shrink-0 flex-col items-end text-[11px] text-stone-400">

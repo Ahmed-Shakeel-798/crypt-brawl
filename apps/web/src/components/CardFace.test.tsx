@@ -1,8 +1,16 @@
 import { CARD_LIST } from '@crypt-brawl/game-data';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Gallery } from '../screens/Gallery.js';
-import { CardFace } from './CardFace.js';
+
+// These tests cover the SVG layout, whichever hero artwork files exist; the artwork layout
+// is tested in art/hero-art.test.tsx.
+vi.mock('../art/hero-art.js', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  heroArtOf: () => undefined,
+}));
+
+const { Gallery } = await import('../screens/Gallery.js');
+const { CardFace } = await import('./CardFace.js');
 
 describe('CardFace', () => {
   it('shows the name and each symbol with a readable label', () => {
@@ -25,7 +33,7 @@ describe('CardFace', () => {
     expect(document.body.textContent).not.toContain('📜');
   });
 
-  it('shows the hero emblem when there is no portrait', () => {
+  it('shows the hero emblem when the hero has no artwork', () => {
     render(<CardFace cardId="mortis.bone-spike" />);
     expect(screen.getByRole('img', { name: 'Skull' })).toBeInTheDocument();
   });
