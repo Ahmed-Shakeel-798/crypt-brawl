@@ -62,7 +62,7 @@ Three parts, three jobs:
 | **Game server** (`apps/server`) | Holds the real game, checks every request, tells everyone what happened | Yes: it decides  |
 | **Database** (PostgreSQL)       | Remembers sessions and every match, move by move                        | Storage only     |
 
-The key idea is the **authoritative server**: the browser never decides anything that
+The key idea is the **centralized server**: the browser never decides anything that
 matters (damage, whose turn it is, what cards you hold). It sends a request such as "play
 this card at Ben"; the server checks it against the rules and either applies it or refuses.
 A modified browser can't cheat, because the browser has no say.

@@ -25,7 +25,7 @@ standing wins**. It plays just as well on a phone as on a desktop.
 
 Under the hood it's a full multiplayer system:
 
-- **Authoritative game server.** Every move is checked by a pure, deterministic rules
+- **Centralized game server.** Every move is checked by a pure, deterministic rules
   engine on the server, and each player is only sent what they're allowed to see, so a
   modified browser can't cheat.
 - **Event-sourced match log.** Every match is written to PostgreSQL as an append-only
