@@ -20,6 +20,8 @@ import {
   toggleRecover,
   type PlayDraft,
 } from './lib/draft.js';
+import { isMuted, playSound, setMuted } from './lib/sfx.js';
+import { cuesFor } from './lib/sound-cues.js';
 import { call, getSocket } from './lib/socket.js';
 import { roomFromUrl, setRoomInUrl, storage } from './lib/storage.js';
 
@@ -62,6 +64,8 @@ export interface State {
   inviteCode: string | null;
   /** Card shown full size in the zoom overlay. */
   zoomCardId: string | null;
+  /** Sound effects off (remembered on this device). */
+  muted: boolean;
 }
 
 export interface Actions {
@@ -83,6 +87,7 @@ export interface Actions {
   dismissError(): void;
   zoomCard(cardId: string): void;
   closeZoom(): void;
+  toggleMute(): void;
 }
 
 const LOG_LIMIT = 60;
@@ -104,6 +109,7 @@ export const initialState: State = {
   busy: false,
   inviteCode: null,
   zoomCardId: null,
+  muted: false,
 };
 
 export const useStore = create<State & Actions>()((set, get) => {
@@ -157,6 +163,9 @@ export const useStore = create<State & Actions>()((set, get) => {
       }
     }
     if (entries.length > 0) set((s) => ({ log: [...s.log, ...entries].slice(-LOG_LIMIT) }));
+    for (const cue of cuesFor(events, get().session?.playerId ?? null)) {
+      playSound(cue.sound, cue.delayMs);
+    }
   };
 
   const afterSession = async () => {
@@ -222,6 +231,7 @@ export const useStore = create<State & Actions>()((set, get) => {
   return {
     ...initialState,
     inviteCode: roomFromUrl(),
+    muted: isMuted(),
 
     async createSession(displayName) {
       storage.setName(displayName);
@@ -302,5 +312,10 @@ export const useStore = create<State & Actions>()((set, get) => {
     dismissError: () => set({ error: null }),
     zoomCard: (cardId) => set({ zoomCardId: cardId }),
     closeZoom: () => set({ zoomCardId: null }),
+    toggleMute() {
+      const muted = !get().muted;
+      setMuted(muted);
+      set({ muted });
+    },
   };
 });

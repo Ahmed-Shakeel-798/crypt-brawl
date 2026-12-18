@@ -2,6 +2,7 @@ import { RULES } from '@crypt-brawl/engine';
 import { HERO_LIST } from '@crypt-brawl/game-data';
 import { useState } from 'react';
 import { HeroAvatar } from '../art/HeroAvatar.js';
+import { SoundToggle } from '../components/SoundToggle.js';
 import { Button, Panel } from '../components/ui.js';
 import { HERO_THEME, heroName } from '../lib/cards.js';
 import { useStore } from '../store.js';
@@ -43,7 +44,8 @@ export function Lobby() {
             {room.code}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2">
+          <SoundToggle />
           <Button variant="secondary" onClick={() => void copyLink()}>
             {copied ? 'Link copied!' : 'Copy invite link'}
           </Button>

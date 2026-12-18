@@ -4,6 +4,7 @@ import { CATALOG } from '@crypt-brawl/game-data';
 import { PROTOCOL_VERSION, ServerEvents, type RoomView } from '@crypt-brawl/shared';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as Sfx from './lib/sfx.js';
 
 // ---- A fake Socket.IO connection standing in for the server ----
 type Handler = (payload?: unknown) => void;
@@ -24,6 +25,13 @@ vi.mock('socket.io-client', () => ({
       },
     }),
   }),
+}));
+
+// Record sounds instead of playing them (the mute switch itself stays real).
+const played = vi.hoisted(() => [] as string[]);
+vi.mock('./lib/sfx.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof Sfx>()),
+  playSound: (sound: string) => played.push(sound),
 }));
 
 const { App } = await import('./App.js');
@@ -79,6 +87,7 @@ function position(status: 'playing' | 'finished' = 'playing'): GameView {
 
 beforeEach(async () => {
   fake.sent.length = 0;
+  played.length = 0;
   fake.reply = () => ({ ok: true });
   localStorage.clear();
   useStore.setState({ ...initialState, restoring: false, connection: 'connected' });
@@ -236,6 +245,22 @@ describe('game table', () => {
     expect(within(screen.getByTestId('player-ben')).getByText('−2')).toBeInTheDocument();
   });
 
+  it('plays sounds for events, and the speaker button turns them off', async () => {
+    const events: GameEvent[] = [
+      { type: 'CARD_PLAYED', playerId: 'ben', card: { uid: 'x', cardId: 'sella.firebolt' } },
+      { type: 'DAMAGE_DEALT', sourceId: 'ben', targetId: 'ana', amount: 2, hp: 5 },
+      { type: 'TURN_STARTED', playerId: 'ana', turnNumber: 4 },
+    ];
+    await serverSends(ServerEvents.gameEvents, { events });
+    expect(played).toEqual(['play', 'hurt', 'yourTurn']);
+
+    const speaker = screen.getByRole('button', { name: 'Turn sound off' });
+    fireEvent.click(speaker);
+    expect(speaker).toHaveAttribute('aria-pressed', 'true');
+    expect(speaker).toHaveAccessibleName('Turn sound on');
+    expect(localStorage.getItem('crypt-brawl.muted')).toBe('1');
+  });
+
   it('shows the result and lets the host go back to the lobby', async () => {
     await serverSends(ServerEvents.roomState, lobby({ status: 'finished' }));
     await serverSends(ServerEvents.gameState, position('finished'));
@@ -297,6 +322,17 @@ describe('card gallery', () => {
     window.history.replaceState(null, '', '/?cards');
     render(<App />);
     expect(screen.getByRole('heading', { name: 'All cards' })).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
+  });
+});
+
+describe('sound preview', () => {
+  it('opens with ?sounds and lists every sound', () => {
+    window.history.replaceState(null, '', '/?sounds');
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Sound effects' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /yourTurn/ }));
+    expect(played).toEqual(['yourTurn']);
     window.history.replaceState(null, '', '/');
   });
 });

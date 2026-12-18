@@ -4,10 +4,12 @@ import { Gallery } from './screens/Gallery.js';
 import { Game } from './screens/Game.js';
 import { Home } from './screens/Home.js';
 import { Lobby } from './screens/Lobby.js';
+import { Sounds } from './screens/Sounds.js';
 import { Welcome } from './screens/Welcome.js';
 import { useStore } from './store.js';
 
 const showGallery = () => new URLSearchParams(window.location.search).has('cards');
+const showSounds = () => new URLSearchParams(window.location.search).has('sounds');
 
 function Screen() {
   const restoring = useStore((s) => s.restoring);
@@ -16,6 +18,7 @@ function Screen() {
   const game = useStore((s) => s.game);
 
   if (showGallery()) return <Gallery />;
+  if (showSounds()) return <Sounds />;
   if (restoring) {
     return (
       <main className="flex h-full items-center justify-center text-stone-400" role="status">

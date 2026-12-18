@@ -3,6 +3,7 @@ import type { RoomView } from '@crypt-brawl/shared';
 import { ActionLog } from '../components/ActionLog.js';
 import { CardFace, RulesText } from '../components/CardFace.js';
 import { PlayerPanel } from '../components/PlayerPanel.js';
+import { SoundToggle } from '../components/SoundToggle.js';
 import { Button } from '../components/ui.js';
 import { rulesText } from '@crypt-brawl/game-data';
 import { cardDef, describeCard, HERO_THEME, heroName } from '../lib/cards.js';
@@ -168,9 +169,12 @@ export function Game() {
               ? `Your turn — ${game.playsRemaining} play${game.playsRemaining === 1 ? '' : 's'} left`
               : `${nameOf(game.activePlayerId)}'s turn`}
         </p>
-        <Button variant="ghost" className="px-2 py-1 text-sm" onClick={leave}>
-          Leave
-        </Button>
+        <div className="flex items-center gap-1">
+          <SoundToggle />
+          <Button variant="ghost" className="px-2 py-1 text-sm" onClick={leave}>
+            Leave
+          </Button>
+        </div>
       </header>
 
       <section

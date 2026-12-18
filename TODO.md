@@ -82,6 +82,7 @@ tournaments, chat, spectators.
 | D54 | Card art                 | No image per card: one full-card painting per hero with name, symbols, rules text and game name drawn on top; SVG emblem layout for heroes without one; avatars cropped from the painting | Four images cover 120 cards; text is always crisp and correct; art can be swapped without code changes                                     |
 | D55 | Card layout              | Classic frame: name plate, art window (about half the card), type line, text box with symbol badges top-right and plain-English rules at one fixed size; compact layout up to 150 px wide | Long power text fits without shrinking; symbols never crowd the text; readable in a hand on a phone                                        |
 | D56 | Reading cards            | Press and hold (or right-click) any card, or tap the last played card or a gallery card, to zoom; the play bar shows the selected card's rules                                            | Small cards show only symbols; full text is always one gesture away                                                                        |
+| D57 | Sound effects            | Synthesised in the browser with Web Audio from game events; no audio files; mute button remembered per device                                                                             | Nothing to download or license; every sound is tunable in code; preview at `/?sounds`                                                      |
 
 ---
 
@@ -243,6 +244,15 @@ deliberate card change made the recorded-match tests fail as intended.
 - [~] Logging: JSON logs to Render's log viewer; no external monitoring yet
 
 Deliverable: publicly reachable game.
+
+## Sound effects `[x]`
+
+- [x] 15 synthesised sounds driven by game events: card play, hits (louder when it's you), guard clang and shatter, heal, surge, draws, your turn, knockout, win and lose (D57)
+- [x] Mute button in the lobby and match header, remembered on the device
+- [x] Preview page at `/?sounds`
+- [x] Tests: event-to-sound mapping, mute, and a browser match that must make sound unless muted
+
+See `docs/changes/2026-12-18-sound-effects.md`.
 
 ## Later (post-MVP)
 
