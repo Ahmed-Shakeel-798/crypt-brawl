@@ -83,6 +83,7 @@ tournaments, chat, spectators.
 | D55 | Card layout              | Classic frame: name plate, art window (about half the card), type line, text box with symbol badges top-right and plain-English rules at one fixed size; compact layout up to 150 px wide | Long power text fits without shrinking; symbols never crowd the text; readable in a hand on a phone                                        |
 | D56 | Reading cards            | Press and hold (or right-click) any card, or tap the last played card or a gallery card, to zoom; the play bar shows the selected card's rules                                            | Small cards show only symbols; full text is always one gesture away                                                                        |
 | D57 | Sound effects            | Synthesised in the browser with Web Audio from game events; no audio files; mute button remembered per device                                                                             | Nothing to download or license; every sound is tunable in code; preview at `/?sounds`                                                      |
+| D58 | Smarter bots             | A heuristic bot (search over its own turn + hand-written evaluation function), kept separate from the random bot; plays fair via determinization                                          | Random bots misjudge cards that need timing, so balance needs a bot that plays sensibly; see `docs/HEURISTIC_BOT.md`                       |
 
 ---
 
@@ -253,6 +254,14 @@ Deliverable: publicly reachable game.
 - [x] Tests: event-to-sound mapping, mute, and a browser match that must make sound unless muted
 
 See `docs/changes/2026-12-18-sound-effects.md`.
+
+## Smarter bots `[ ]`
+
+- [x] Heuristic bot in its own file, with tests; beats the random bot in ~85% of matches (D58)
+- [x] Guide to how it works: `docs/HEURISTIC_BOT.md`
+- [ ] Rerun the balance report with heuristic bots
+- [ ] Tune the weights automatically through self-play
+- [ ] Monte Carlo lookahead bot
 
 ## Later (post-MVP)
 

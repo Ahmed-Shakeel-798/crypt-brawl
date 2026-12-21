@@ -100,6 +100,7 @@ Without a database the game works the same. Set `DATABASE_URL` (see
 | `pnpm check`                                        | Lint, format check, type check, all tests, production build      |
 | `pnpm e2e`                                          | Browser tests: builds the app and plays full matches in Chromium |
 | `pnpm --filter @crypt-brawl/simulator report`       | Balance report from 60,000 simulated matches                     |
+| `pnpm --filter @crypt-brawl/simulator bots`         | Heuristic bot against random bot, head to head                   |
 | `pnpm --filter @crypt-brawl/server replay --latest` | Replay the latest recorded match (needs `DATABASE_URL`)          |
 
 ## Built with
@@ -113,5 +114,6 @@ hosted on Render
 - [How it works](docs/ARCHITECTURE.md): the architecture, and what happens from joining a room to the last hit
 - [Rule book](docs/GAME_RULES.md) and [card catalog](docs/CARD_CATALOG.md)
 - [Match log and replays](docs/MATCH_LOG.md) · [client/server protocol](docs/PROTOCOL.md)
+- [The heuristic bot](docs/HEURISTIC_BOT.md): how the computer player thinks
 - [Deploying on Render and Neon](docs/DEPLOY.md) · [card art and prompts](docs/ART.md)
 - [Plan, decisions and progress](TODO.md)
