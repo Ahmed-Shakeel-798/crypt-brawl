@@ -259,7 +259,7 @@ See `docs/changes/2026-12-18-sound-effects.md`.
 
 - [x] Heuristic bot in its own file, with tests; beats the random bot in ~85% of matches (D58)
 - [x] Guide to how it works: `docs/HEURISTIC_BOT.md`
-- [ ] Rerun the balance report with heuristic bots
+- [x] Rerun the balance report with heuristic bots: results in `docs/BALANCE.md`
 - [ ] Tune the weights automatically through self-play
 - [ ] Monte Carlo lookahead bot
 

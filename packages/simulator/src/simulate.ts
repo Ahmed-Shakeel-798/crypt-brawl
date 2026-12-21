@@ -1,4 +1,14 @@
-import { applyAction, createGame, seedRng, type Catalog, type HeroId } from '@crypt-brawl/engine';
+import {
+  applyAction,
+  createGame,
+  seedRng,
+  type Catalog,
+  type GameAction,
+  type GameState,
+  type HeroId,
+  type PlayerId,
+  type RngState,
+} from '@crypt-brawl/engine';
 import { randomAction } from './bot.js';
 import { checkInvariants } from './invariants.js';
 
@@ -11,6 +21,8 @@ export interface MatchOptions {
   checkInvariants?: boolean;
   /** Abort if a match runs longer than this many actions. */
   maxActions?: number;
+  /** Who picks every seat's moves. Defaults to the random bot. */
+  bot?: (state: GameState, catalog: Catalog, playerId: PlayerId, rng: RngState) => GameAction;
 }
 
 export interface MatchResult {
@@ -22,7 +34,7 @@ export interface MatchResult {
 }
 
 export function simulateMatch(options: MatchOptions): MatchResult {
-  const { heroes, seed, catalog, maxActions = 5_000 } = options;
+  const { heroes, seed, catalog, maxActions = 5_000, bot = randomAction } = options;
   const botRng = seedRng(`bot:${seed}`);
   let { state } = createGame(
     { seed, players: heroes.map((heroId, i) => ({ id: `p${i}`, heroId })) },
@@ -42,7 +54,7 @@ export function simulateMatch(options: MatchOptions): MatchResult {
   while (state.status === 'playing') {
     if (++actions > maxActions)
       throw new Error(`seed "${seed}" did not finish in ${maxActions} actions`);
-    const action = randomAction(state, catalog, state.activePlayerId, botRng);
+    const action = bot(state, catalog, state.activePlayerId, botRng);
     const result = applyAction(state, action, catalog);
     if (!result.ok) {
       throw new Error(
