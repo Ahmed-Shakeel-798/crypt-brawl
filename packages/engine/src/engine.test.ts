@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GameAction } from './actions.js';
+import { cardNeeds } from './cards.js';
 import { applyAction, createGame } from './engine.js';
 import type { GameState } from './state.js';
 import { TEST_CATALOG as C } from './test-fixtures.js';
@@ -88,10 +89,47 @@ describe('R-3 setup', () => {
   });
 
   it('emits GAME_STARTED, setup draws and the first TURN_STARTED', () => {
-    const { events } = setup('events', 2);
+    const { events } = setup('events', 3);
     expect(events[0]?.type).toBe('GAME_STARTED');
-    expect(events.filter((e) => e.type === 'CARDS_DRAWN' && e.reason === 'setup')).toHaveLength(2);
+    expect(events.filter((e) => e.type === 'CARDS_DRAWN' && e.reason === 'setup')).toHaveLength(3);
     expect(events.at(-2)?.type).toBe('TURN_STARTED');
+    expect(events.at(-1)).toMatchObject({ type: 'CARDS_DRAWN', reason: 'turn', count: 1 });
+  });
+
+  it('R-5.1: in a 2-player match the first player skips the first draw', () => {
+    const { state: s, events } = setup('duel', 2);
+    expect(events.at(-1)?.type).toBe('TURN_STARTED');
+    for (const p of s.players) expect(p.hand).toHaveLength(3);
+
+    // From the second turn on, everyone draws as usual.
+    const first = s.activePlayerId;
+    const card = s.players
+      .find((p) => p.id === first)!
+      .hand.find((c) => {
+        const def = C.cards[c.cardId]!;
+        // No extra play and no discard for the opponent, so only the turn draw changes their hand.
+        return !def.effects.some((e) => e.type === 'SURGE' || e.type === 'RANDOM_DISCARD');
+      })!;
+    const needs = cardNeeds(C.cards[card.cardId]!);
+    const other = s.players.find((p) => p.id !== first)!.id;
+    const result = applyAction(
+      s,
+      {
+        type: 'PLAY_CARD',
+        playerId: first,
+        cardUid: card.uid,
+        choices: needs.target
+          ? { target: other }
+          : needs.hits
+            ? { hitTargets: Array(needs.hits).fill(other) }
+            : {},
+      },
+      C,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.state.activePlayerId).toBe(other);
+    expect(result.state.players.find((p) => p.id === other)!.hand).toHaveLength(4);
   });
 
   it('rejects bad player counts and duplicate heroes', () => {

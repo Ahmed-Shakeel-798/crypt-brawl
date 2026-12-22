@@ -41,7 +41,7 @@ test('any card can be read full size: tap in the gallery, Escape closes', async 
   await page.goto('/?cards');
   await page.getByRole('button', { name: 'Read Life Leech' }).click();
   const dialog = page.getByRole('dialog', { name: 'Life Leech' });
-  await expect(dialog).toContainText('Deal 2 damage to one opponent. Then heal as much HP');
+  await expect(dialog).toContainText('Deal 1 damage to one opponent and heal as much HP');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });

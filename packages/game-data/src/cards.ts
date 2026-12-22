@@ -23,8 +23,8 @@ const brakka = hero('brakka', {
   'iron-wall': { name: 'Iron Wall', copies: 1, effects: [guard(3)] },
   'tower-shield': { name: 'Tower Shield', copies: 2, effects: [guard(2), draw(1)] },
   'buckler-bash': { name: 'Buckler Bash', copies: 5, effects: [strike(1), guard(1)] },
-  'hammer-blow': { name: 'Hammer Blow', copies: 6, effects: [strike(2)] },
-  'crushing-swing': { name: 'Crushing Swing', copies: 2, effects: [strike(3)] },
+  'hammer-blow': { name: 'Hammer Blow', copies: 4, effects: [strike(2)] },
+  'crushing-swing': { name: 'Crushing Swing', copies: 4, effects: [strike(3)] },
   'steady-breath': { name: 'Steady Breath', copies: 2, effects: [mend(2)] },
   'rally-cry': { name: 'Rally Cry', copies: 4, effects: [strike(1), surge] },
   'war-rations': { name: 'War Rations', copies: 2, effects: [mend(1), draw(1)] },
@@ -78,11 +78,11 @@ const sella = hero('sella', {
 });
 
 const mortis = hero('mortis', {
-  'bone-spike': { name: 'Bone Spike', copies: 5, effects: [strike(2)] },
+  'bone-spike': { name: 'Bone Spike', copies: 2, effects: [strike(2)] },
   'grave-chill': { name: 'Grave Chill', copies: 3, effects: [strike(2), draw(1)] },
   'deaths-grip': { name: "Death's Grip", copies: 2, effects: [strike(3)] },
-  'bone-wall': { name: 'Bone Wall', copies: 3, effects: [guard(2)] },
-  'rotting-ward': { name: 'Rotting Ward', copies: 2, effects: [guard(1), mend(1)] },
+  'bone-wall': { name: 'Bone Wall', copies: 5, effects: [guard(2)] },
+  'rotting-ward': { name: 'Rotting Ward', copies: 2, effects: [guard(2), mend(1)] },
   'dark-mending': { name: 'Dark Mending', copies: 3, effects: [mend(2)] },
   'restless-dead': { name: 'Restless Dead', copies: 3, effects: [strike(1), surge] },
   whispers: { name: 'Whispers', copies: 2, effects: [draw(2), surge] },
@@ -90,8 +90,8 @@ const mortis = hero('mortis', {
     name: 'Life Leech',
     copies: 3,
     power: true,
-    effects: [{ type: 'LEECH', amount: 2 }],
-    text: 'Deal 2 damage to one opponent. Then heal as much HP as they lost (guards absorb damage first).',
+    effects: [{ type: 'LEECH', amount: 1 }, strike(1)],
+    text: 'Deal 1 damage to one opponent and heal as much HP as they lost. Then deal 1 more damage to them.',
   },
   'raise-the-fallen': {
     name: 'Raise the Fallen',
@@ -102,7 +102,7 @@ const mortis = hero('mortis', {
   },
   'grave-pact': {
     name: 'Grave Pact',
-    copies: 2,
+    copies: 3,
     power: true,
     effects: [
       { type: 'STRIKE_EACH_OPPONENT', amount: 1 },
@@ -117,7 +117,7 @@ const ryn = hero('ryn', {
   lunge: { name: 'Lunge', copies: 6, effects: [strike(2)] },
   'double-edge': { name: 'Double Edge', copies: 2, effects: [strike(3)] },
   parry: { name: 'Parry', copies: 3, effects: [guard(2)] },
-  'cloak-of-winds': { name: 'Cloak of Winds', copies: 2, effects: [guard(2)] },
+  'cloak-of-winds': { name: 'Cloak of Winds', copies: 2, effects: [guard(2), surge] },
   'second-wind': { name: 'Second Wind', copies: 4, effects: [mend(1), draw(1)] },
   'scout-ahead': { name: 'Scout Ahead', copies: 2, effects: [draw(1), surge] },
   bandage: { name: 'Bandage', copies: 3, effects: [mend(2)] },

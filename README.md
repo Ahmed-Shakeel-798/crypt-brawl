@@ -9,7 +9,7 @@
 <sub>Free hosting: if nobody has played for a while, the first visit takes about a minute to wake the server.</sub>
 
 <p align="center">
-  <img src="docs/screenshots/match-desktop.webp" alt="A four-player match: Ash (Brakka) is about to play Crushing Swing at Vera, whose Smoke Veil guard is up; Nell's Life Leech is the last card played" width="900">
+  <img src="docs/screenshots/match-desktop.webp" alt="A four-player match: Ash (Brakka) is about to play Crushing Swing at Vera, whose Smoke Veil guard is up; Ash's Hold the Line is the last card played" width="900">
 </p>
 
 ## What it is

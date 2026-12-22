@@ -132,12 +132,12 @@ describe('§14 Example play', () => {
   });
 
   it.each([
-    { name: 'unguarded Sella', target: sella({ hp: 7, hand: pile(1) }), targetHp: 5, mortisHp: 7 },
+    { name: 'unguarded Sella', target: sella({ hp: 7, hand: pile(1) }), targetHp: 5, mortisHp: 6 },
     {
       name: 'Brakka behind Iron Wall (1)',
       target: brakka({ hp: 5, hand: pile(1), guards: [['brakka.iron-wall', 1]] }),
       targetHp: 4,
-      mortisHp: 6,
+      mortisHp: 5,
     },
     {
       name: 'Ryn behind Cloak of Winds (2)',

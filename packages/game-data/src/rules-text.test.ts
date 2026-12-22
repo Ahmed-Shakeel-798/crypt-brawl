@@ -16,7 +16,7 @@ describe('rulesText', () => {
     ['brakka.steady-breath', 'Heal 2.'],
     ['sella.ember-study', 'Draw 2 cards. Then play another card.'],
     ['sella.flicker', 'Play two more cards.'],
-    ['mortis.rotting-ward', 'This card becomes a guard with 1 durability. Then heal 1.'],
+    ['mortis.rotting-ward', 'This card becomes a guard with 2 durability. Then heal 1.'],
   ])('%s → %s', (id, expected) => {
     expect(text(id)).toBe(expected);
   });

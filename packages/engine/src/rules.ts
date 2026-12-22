@@ -2,7 +2,7 @@
  * Bump when a rules change can make an old match replay differently (turn flow, damage,
  * effects). Stored with every match so replays know which rules they were played under.
  */
-export const ENGINE_VERSION = 1;
+export const ENGINE_VERSION = 2;
 
 /**
  * Numeric constants from docs/GAME_RULES.md. The engine reads every rule number
@@ -21,6 +21,8 @@ export const RULES = {
   openingHandSize: 3,
   /** R-5.1 */
   drawsPerTurn: 1,
+  /** R-5.1: in a 2-player match the first player skips the draw on the very first turn. */
+  firstTurnDrawsTwoPlayer: 0,
   /** R-5.1 */
   playsPerTurn: 1,
   /** R-6.1 */

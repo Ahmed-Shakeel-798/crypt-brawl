@@ -163,18 +163,18 @@ heal, 1 for an extra play, a fixed amount for each hero power, and so on. It's u
 
 ## 7. How we know it works
 
-| Check                                                     | Result                                  |
-| --------------------------------------------------------- | --------------------------------------- |
-| Takes a knockout when it has one                          | ✓ test                                  |
-| Doesn't play Shield Slam with no guards                   | ✓ test                                  |
-| Plays Shield Slam when its guards make it the biggest hit | ✓ test                                  |
-| Raises a guard before Shield Slam (plans the order)       | ✓ test                                  |
-| Melts the biggest guard                                   | ✓ test                                  |
-| Hits the leader when it has a choice                      | ✓ test                                  |
-| Kindling only throws away its weakest cards               | ✓ test                                  |
-| Same move whatever the hidden cards are                   | ✓ test                                  |
-| Only legal moves in full 2, 3 and 4 player matches        | ✓ test (rules checked after every move) |
-| Beats the random bot                                      | **84.7%** of 600 matches                |
+| Check                                                     | Result                                             |
+| --------------------------------------------------------- | -------------------------------------------------- |
+| Takes a knockout when it has one                          | ✓ test                                             |
+| Doesn't play Shield Slam with no guards                   | ✓ test                                             |
+| Plays Shield Slam when its guards make it the biggest hit | ✓ test                                             |
+| Raises a guard before Shield Slam (plans the order)       | ✓ test                                             |
+| Melts the biggest guard                                   | ✓ test                                             |
+| Hits the leader when it has a choice                      | ✓ test                                             |
+| Kindling only throws away its weakest cards               | ✓ test                                             |
+| Same move whatever the hidden cards are                   | ✓ test                                             |
+| Only legal moves in full 2, 3 and 4 player matches        | ✓ test (rules checked after every move)            |
+| Beats the random bot                                      | **85.3%** of 600 matches (84.7% with the v2 cards) |
 
 Run the head-to-head yourself: `pnpm --filter @crypt-brawl/simulator bots` (add a number
 for more matches per pairing). 600 matches take about 2 seconds.

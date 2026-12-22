@@ -173,7 +173,14 @@ export function startTurn(ctx: Ctx, playerId: PlayerId): void {
     state.activePlayerId = player.id;
     state.playsRemaining = RULES.playsPerTurn;
     ctx.events.push({ type: 'TURN_STARTED', playerId: player.id, turnNumber: state.turnNumber });
-    drawCards(ctx, player, RULES.drawsPerTurn, 'turn');
+    // R-5.1: going first is an edge in 2-player matches, so that player skips the first draw.
+    const firstTurnOfDuel = state.turnNumber === 1 && state.players.length === 2;
+    drawCards(
+      ctx,
+      player,
+      firstTurnOfDuel ? RULES.firstTurnDrawsTwoPlayer : RULES.drawsPerTurn,
+      'turn',
+    );
     if (player.hand.length > 0) return;
     ctx.events.push({ type: 'TURN_SKIPPED', playerId: player.id });
   }

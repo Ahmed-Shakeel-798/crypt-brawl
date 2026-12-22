@@ -50,6 +50,8 @@ resolved **top to bottom (in the order listed)**.
 ## 5. Turn structure
 
 - **R-5.1 Start of turn:** the active player draws **1** card. Their plays remaining is set to **1**.
+  Exception: in a **2-player** match, the first player does **not** draw on the very first turn
+  of the match (going first is otherwise a big advantage with only two players).
 - **R-5.2 Play step:** while plays remaining > 0, the active player **must** play one card
   from their hand. Playing a card reduces plays remaining by 1, then the card's symbols
   resolve in order. Each ⚡ Surge adds 1 to plays remaining.
@@ -221,12 +223,13 @@ remaining 1 damage carries through → Brakka 6 → **5** HP.
 
 ### Scenario 4 — Life Leech against guards
 
-Mortis is at 5 HP and plays **Life Leech** (⚔ 2, then Mend equal to HP damage dealt).
+Mortis is at 5 HP and plays **Life Leech**: deal 1 damage and heal as much HP as the target
+lost, then deal 1 more damage. Guards absorb each point first.
 
 | Target       | Target's guards    | Damage to guards |  HP damage   | Mortis heals | Mortis HP |
 | ------------ | ------------------ | :--------------: | :----------: | :----------: | :-------: |
-| Sella, 7 HP  | none               |        0         | 2 → Sella 5  |      2       |     7     |
-| Brakka, 5 HP | Iron Wall (1)      |  1 (destroyed)   | 1 → Brakka 4 |      1       |     6     |
+| Sella, 7 HP  | none               |        0         | 2 → Sella 5  |      1       |     6     |
+| Brakka, 5 HP | Iron Wall (1)      |  1 (destroyed)   | 1 → Brakka 4 |      0       |     5     |
 | Ryn, 9 HP    | Cloak of Winds (2) |  2 (destroyed)   |      0       |      0       |     5     |
 
 Guards always soak Life Leech first (no card in the current set bypasses guards), so the best

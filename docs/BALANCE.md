@@ -1,131 +1,126 @@
 # Balance Report
 
-How balanced are the four heroes? Measured by simulating 60,000 matches (20,000 each with
-2, 3 and 4 players) with two different bots, December 2026, card set `cards-v2`.
+How balanced are the four heroes? Measured by simulating matches with computer players.
+Current card set: **v3** (rules `engine-2+cards-v3`), December 2026.
 
-**Short version:** with players who play sensibly, the heroes are **not** balanced. Mortis
-dominates 2-player games, Sella is strongest with 3–4 players, and Ryn is clearly the
-weakest everywhere. The earlier random-bot numbers hid most of this.
+**Short version:** v3 makes 2-player games fair. Every hero wins 47–54%, and no matchup is worse
+than 42–58. With 3–4 players the heroes are much closer than before, but Brakka and Sella still
+run a few points ahead of Mortis and Ryn.
 
-## How it was measured
+## How it's measured
 
-- **Random bot:** plays a random card with random choices. Fast, but plays badly.
 - **Heuristic bot:** plans its turn and scores positions with a hand-written evaluation
   function (see [`HEURISTIC_BOT.md`](HEURISTIC_BOT.md)). Beats the random bot ~85% of the
-  time.
-- Every seat at a table is played by the same bot. Heroes are drawn at random for each
+  time. **Balance decisions use this bot.**
+- **Random bot:** plays a random card with random choices. Kept for comparison: it plays
+  badly, so it overrates simple cards and underrates cards that need timing.
+- Every seat at a table is played by the same bot, heroes are drawn at random for each
   match, and every match has a fixed seed, so the numbers can be reproduced exactly:
 
 ```bash
-pnpm --filter @crypt-brawl/simulator report 20000                  # random bot
-pnpm --filter @crypt-brawl/simulator report 20000 --bot heuristic  # heuristic bot (~20 min)
+pnpm --filter @crypt-brawl/simulator report 20000 --bot heuristic   # ~15–20 minutes
+pnpm --filter @crypt-brawl/simulator report 20000                   # random bot, ~1 minute
 ```
 
-With 20,000 matches per table, a win rate is accurate to about ±1 percentage point.
+20,000 matches per table size, so each win rate is accurate to about ±1 percentage point.
 
-## Results
+## v3 results (heuristic bot)
 
-Win rate per hero. A perfectly balanced hero wins 50% of 2-player games, 33.3% of
-3-player games and 25% of 4-player games.
+Win rate per hero. Fair is 50% with 2 players, 33.3% with 3 and 25% with 4.
 
-| Hero   | 2 players: random | 2 players: **heuristic** | 3 players: random | 3 players: **heuristic** | 4 players: random | 4 players: **heuristic** |
-| ------ | ----------------- | ------------------------ | ----------------- | ------------------------ | ----------------- | ------------------------ |
-| Brakka | 49.4%             | **38.2%**                | 35.3%             | **43.8%**                | 26.1%             | **32.0%**                |
-| Sella  | 40.5%             | **60.6%**                | 30.6%             | **53.8%**                | 23.4%             | **44.9%**                |
-| Mortis | 49.4%             | **83.5%**                | 30.7%             | **23.5%**                | 23.2%             | **14.2%**                |
-| Ryn    | 60.7%             | **18.2%**                | 36.7%             | **12.3%**                | 27.4%             | **8.9%**                 |
+| Hero   | 2 players (v2 → **v3**) | 3 players (v2 → **v3**) | 4 players (v2 → **v3**) |
+| ------ | ----------------------- | ----------------------- | ----------------------- |
+| Brakka | 38.2% → **49.3%**       | 43.8% → **40.7%**       | 32.0% → **31.8%**       |
+| Sella  | 60.6% → **47.5%**       | 53.8% → **39.1%**       | 44.9% → **30.1%**       |
+| Mortis | 83.5% → **49.3%**       | 23.5% → **25.2%**       | 14.2% → **17.4%**       |
+| Ryn    | 18.2% → **53.9%**       | 12.3% → **28.4%**       | 8.9% → **20.6%**        |
 
-The random bot made Ryn look like the strongest hero and Sella the weakest. With sensible
-play it's the other way round, exactly the distortion expected: Ryn's simple cards work
-fine when played at random, and Sella's cards need judgement.
+### 2-player head to head
 
-### 2-player head to head (heuristic bot)
-
-Each cell is the row hero's win rate against the column hero.
+Each cell is the row hero's win rate against the column hero (v2 ranged from 8% to 92%).
 
 |        | Brakka | Sella | Mortis | Ryn   |
 | ------ | ------ | ----- | ------ | ----- |
-| Brakka | —      | 26.3% | 16.8%  | 70.9% |
-| Sella  | 73.7%  | —     | 25.2%  | 81.9% |
-| Mortis | 83.2%  | 74.8% | —      | 92.4% |
-| Ryn    | 29.1%  | 18.1% | 7.6%   | —     |
-
-There's a clear pecking order: Mortis > Sella > Brakka > Ryn. Mortis beats Ryn 92% of the
-time.
+| Brakka | —      | 46.0% | 54.0%  | 48.3% |
+| Sella  | 54.0%  | —     | 46.1%  | 42.3% |
+| Mortis | 46.0%  | 53.9% | —      | 47.8% |
+| Ryn    | 51.7%  | 57.7% | 52.2%  | —     |
 
 ### Who goes first
 
-| Players | First player wins (random) | First player wins (heuristic) | Fair |
-| ------- | -------------------------- | ----------------------------- | ---- |
-| 2       | 56.1%                      | **59.7%**                     | 50%  |
-| 3       | 34.5%                      | 33.9%                         | 33%  |
-| 4       | 25.9%                      | 25.3%                         | 25%  |
+| Players | v2    | v3        | Fair |
+| ------- | ----- | --------- | ---- |
+| 2       | 59.7% | **56.2%** | 50%  |
+| 3       | 33.9% | 33.3%     | 33%  |
+| 4       | 25.3% | 25.6%     | 25%  |
 
-Going first is a real advantage in 2-player games only.
+## What changed in v3
+
+| Hero   | Change                                                                                         | Why                                                        |
+| ------ | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Ryn    | **Cloak of Winds:** 🛡 2 → 🛡 2, ⚡ (play another card)                                          | Ryn was weakest everywhere; fits Ryn's tempo theme         |
+| Mortis | **Life Leech:** deal 2, heal what they lost → deal 1 and heal what they lost, then deal 1 more | Halves the healing: it was a 4-point swing in 1-on-1 games |
+| Mortis | **Rotting Ward:** 🛡 1, ✚ 1 → 🛡 2, ✚ 1                                                          | More survival when several players attack                  |
+| Mortis | Bone Spike 5 → 2, Bone Wall 3 → 5, Grave Pact 2 → 3                                            | Less single-target damage, more armour and area damage     |
+| Brakka | Crushing Swing 2 → 4, Hammer Blow 6 → 4                                                        | Harder hits for 1-on-1 games, without adding more guards   |
+| Rule   | **R-5.1:** in a 2-player match the first player skips their first draw                         | Going first won ~60% of 2-player games                     |
+
+Sella needed no card change: she came back into line once the others were fixed.
+
+## How the changes were found
+
+About 30 combinations were tested with the heuristic bot (1,500–3,000 matches per table size
+each), changing one thing at a time, then combining. What that taught:
+
+- **"Play another card" (⚡) is the strongest effect in the game.** Giving Ryn three more ⚡ took
+  Ryn from 18% to 84%. One extra ⚡ (Cloak of Winds) was enough. Brakka variants with stronger
+  Rally Cry or Buckler Bash went to 72–78%.
+- **Guards beat area damage.** Replacing a Sella Firestorm with a guard made her _stronger_.
+  Guards also scale with the number of attackers, which is why Brakka (the guard hero) does
+  relatively better with 3–4 players.
+- **Life Leech drove Mortis's 1-on-1 dominance.** With 2 copies Mortis still won 67–77% of
+  2-player games; halving its healing fixed that while keeping the card.
+- **Mortis is a trade-off.** Every change that helped Mortis with 4 players (more healing or
+  guards) also made them dominant 1-on-1 again. v3 favours fair 2-player games.
+- **The second player starting with an extra card** fixed the first-player edge but threw hero
+  balance off (Mortis back to 63%). Skipping the first player's draw didn't.
 
 ## Is it the game, or the bot?
 
-The bot's weights are judgement calls, so a result could come from the bot's style rather
-than the cards. To check, 2- and 4-player games were rerun with four quite different play
-styles (3,000 and 1,500 matches each):
+The bot's weights are judgement calls, so the v3 set was also tested with two very different
+play styles (3,000 / 2,000 / 1,500 matches):
 
-| Style       | What changes                            | 2p: Brakka | Sella | Mortis | Ryn   | 4p: Brakka | Sella | Mortis | Ryn   |
-| ----------- | --------------------------------------- | ---------- | ----- | ------ | ----- | ---------- | ----- | ------ | ----- |
-| Balanced    | the default weights                     | 37.3%      | 59.9% | 84.5%  | 18.2% | 31.6%      | 44.5% | 15.5%  | 8.4%  |
-| Aggressive  | values damage more, its own safety less | 40.8%      | 50.0% | 77.5%  | 31.5% | 38.6%      | 44.4% | 6.7%   | 10.3% |
-| Defensive   | values HP and guards much more          | 38.5%      | 64.9% | 84.0%  | 12.6% | 37.2%      | 31.9% | 16.3%  | 14.5% |
-| Card-hungry | values cards in hand much more          | 36.5%      | 60.6% | 80.0%  | 22.7% | 35.7%      | 42.7% | 10.3%  | 11.3% |
+| Style      | What changes                            | 2p: Brakka | Sella | Mortis | Ryn   | 4p: Brakka | Sella | Mortis | Ryn   |
+| ---------- | --------------------------------------- | ---------- | ----- | ------ | ----- | ---------- | ----- | ------ | ----- |
+| Aggressive | values damage more, its own safety less | 55.2%      | 46.2% | 47.8%  | 50.8% | 37.3%      | 31.8% | 14.6%  | 16.3% |
+| Defensive  | values HP and guards much more          | 43.6%      | 49.6% | 57.4%  | 49.5% | 33.3%      | 25.3% | 12.9%  | 28.5% |
 
-The ranking holds in every style: Mortis on top with 2 players and near the bottom with 4,
-Ryn last or close to it everywhere. So these are properties of the cards, not of one bot's
-habits.
+2-player games stay within 43–57% for every hero in both styles. The 3–4 player pattern
+(Mortis low) holds too, so that's a property of the cards, not of one bot's habits.
 
-## Why
+## v3 with the random bot
 
-What's in each 30-card deck (damage counts Flurry's three hits and Life Leech's damage;
-healing counts Life Leech's heal):
+| Hero   | 2 players | 3 players | 4 players |
+| ------ | --------- | --------- | --------- |
+| Brakka | 60.0%     | 35.2%     | 24.9%     |
+| Sella  | 31.1%     | 23.5%     | 17.5%     |
+| Mortis | 25.1%     | 23.3%     | 19.2%     |
+| Ryn    | 83.5%     | 51.3%     | 38.5%     |
 
-| Hero   | Damage (one target) | Damage (all opponents) | Guard | Healing | Draw | Extra plays | Avg card value |
-| ------ | ------------------- | ---------------------- | ----- | ------- | ---- | ----------- | -------------- |
-| Brakka | 27                  | 0                      | 14    | 8       | 4    | 6           | 2.03           |
-| Sella  | 25                  | 3                      | 12    | 6       | 7    | 7           | 2.05           |
-| Mortis | **31**              | 2                      | 8     | **14**  | 7    | 5           | **2.22**       |
-| Ryn    | 27                  | 0                      | 10    | 10      | 7    | 8           | **1.94**       |
-
-("Avg card value" is the bot's rough card score from `cardValue()`.)
-
-- **Mortis, 2 players:** the most damage _and_ the most healing in the game. Life Leech does
-  both at once: a 4-point swing for one card. With one opponent, that swing decides
-  games.
-- **Mortis, 4 players:** two reasons. (1) All that healing keeps Mortis the healthiest
-  player, so the others focus them. With leader focus switched off, Mortis rises from
-  14.2% to 20.7%. (2) Mortis's damage is almost all single-target, which matters less
-  against three opponents.
-- **Sella:** Firestorm hits every opponent, so it gets stronger with more players. Melt
-  Armor and Kindling are strong in skilled hands, which random play hid.
-- **Ryn:** the lowest average card value. Many small hits and extra plays look busy but add
-  up to less, and Flurry's 1-damage hits are easily soaked by guards.
-- **Brakka:** guards protect against hits from every opponent, which helps more with 3–4
-  players.
+Random play rates Ryn very highly, because Ryn's simple hits and extra plays work even when
+played carelessly. That's the same distortion that hid v2's problems, so these numbers aren't
+used for balance. It does suggest Ryn is the most forgiving hero for new players, which is
+worth watching in real games.
 
 ## Caveats
 
-- The bot is decent, not expert. It only plans its own turn, doesn't anticipate
-  opponents, and has no table politics beyond focusing the leader. Strong human players
-  could shift these numbers.
-- All seats use the same bot, so the results measure the cards, not a skill gap.
-- The 4-player explanation for Mortis is partly tested (leader focus), partly reasoning
-  (single-target damage).
+- The bot is decent, not expert: it plans only its own turn and doesn't anticipate opponents.
+- With 3–4 players, Brakka and Sella still run 4–7 points high and Mortis 5–8 points low.
+- Simulations can't replace people. The next step is playtesting v3 with real players.
 
-## Next steps
+## v2, for reference
 
-These are options for discussion, not changes made:
-
-- **Ryn:** needs a clear buff. For example, Lunge 2 → 3 damage on some copies, Flurry hits for
-  more, or more guard.
-- **Mortis:** too strong 1-on-1, weak in big games. Weakening Life Leech's heal would fix
-  2-player games but hurt 4-player games further, so it probably needs a trade: less drain,
-  in exchange for something that helps against several opponents.
-- **First player in 2-player games:** a small compensation, such as the second player
-  starting with an extra card.
-- After any change, rerun this report (and ideally a stronger bot) before trusting it.
+The report that started this (heuristic bot, 20,000 matches per table size): Mortis won
+83.5% of 2-player games and Ryn 18.2%; the 2-player head-to-head ranged from 7.6% (Ryn vs
+Mortis) to 92.4% (Mortis vs Ryn); going first won 59.7% of 2-player games. The random bot had
+shown the opposite picture (Ryn strongest at 60.7%, Sella weakest at 40.5%).
