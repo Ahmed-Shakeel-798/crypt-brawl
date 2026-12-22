@@ -168,6 +168,28 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
 
+  packages/llm-arena:
+    dependencies:
+      '@crypt-brawl/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@crypt-brawl/game-data':
+        specifier: workspace:*
+        version: link:../game-data
+      '@crypt-brawl/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@crypt-brawl/simulator':
+        specifier: workspace:*
+        version: link:../simulator
+    devDependencies:
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
+
   packages/shared:
     dependencies:
       '@crypt-brawl/engine':

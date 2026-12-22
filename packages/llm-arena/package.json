@@ -1,0 +1,26 @@
+{
+  "name": "@crypt-brawl/llm-arena",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs local Ollama models against each other in Crypt Brawl and records the matches (see docs/LLM_ARENA.md).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "arena": "tsx src/run.ts",
+    "report": "tsx src/report.ts"
+  },
+  "dependencies": {
+    "@crypt-brawl/engine": "workspace:*",
+    "@crypt-brawl/game-data": "workspace:*",
+    "@crypt-brawl/shared": "workspace:*",
+    "@crypt-brawl/simulator": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}
