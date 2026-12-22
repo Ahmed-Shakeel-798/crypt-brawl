@@ -15,6 +15,7 @@ COPY packages/engine/package.json packages/engine/
 COPY packages/game-data/package.json packages/game-data/
 COPY packages/shared/package.json packages/shared/
 COPY packages/simulator/package.json packages/simulator/
+COPY packages/llm-arena/package.json packages/llm-arena/
 COPY e2e/package.json e2e/
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 RUN pnpm install --frozen-lockfile

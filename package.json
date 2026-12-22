@@ -15,7 +15,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
-    "e2e": "pnpm build && pnpm --filter @crypt-brawl/e2e test"
+    "e2e": "pnpm build && pnpm --filter @crypt-brawl/e2e test",
+    "arena": "pnpm --filter @crypt-brawl/llm-arena arena",
+    "arena:report": "pnpm --filter @crypt-brawl/llm-arena report"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
