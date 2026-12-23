@@ -1,0 +1,40 @@
+{
+ "match": 9,
+ "code": "34K6M",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "brakka",
+   "port": 7436,
+   "pid": 7539,
+   "id": "419c8a2a-3dbc-4846-bd29-34cb4c75cc7b"
+  },
+  {
+   "seat": 1,
+   "hero": "sella",
+   "port": 7437,
+   "pid": 7540,
+   "id": "3ad4d2b9-f4ae-41ff-978f-f51ddd429dce"
+  },
+  {
+   "seat": 2,
+   "hero": "mortis",
+   "port": 7438,
+   "pid": 7541,
+   "id": "21231fec-8709-4ecc-b12c-c3772fb63324"
+  },
+  {
+   "seat": 3,
+   "hero": "ryn",
+   "port": 7439,
+   "pid": 7547,
+   "id": "b3e66f1f-64b6-4534-a0f5-bc5baefc8c5b"
+  }
+ ],
+ "startedAt": "2026-12-23T21:43:41.636Z",
+ "lastTurn": 55,
+ "lastChange": 1798062555477
+}

@@ -1,0 +1,40 @@
+{
+ "match": 12,
+ "code": "4SYTE",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "ryn",
+   "port": 7448,
+   "pid": 9536,
+   "id": "40353baa-9277-43b0-a2cc-b8e16ebc87c7"
+  },
+  {
+   "seat": 1,
+   "hero": "brakka",
+   "port": 7449,
+   "pid": 9537,
+   "id": "57241bca-28c5-48a2-a8c9-353d0a940fa6"
+  },
+  {
+   "seat": 2,
+   "hero": "sella",
+   "port": 7450,
+   "pid": 9538,
+   "id": "ffa76eb7-f7a3-4dfb-b6b9-096d72cdb949"
+  },
+  {
+   "seat": 3,
+   "hero": "mortis",
+   "port": 7451,
+   "pid": 9544,
+   "id": "aa547f12-f923-4a9a-8f0d-b514a971a191"
+  }
+ ],
+ "startedAt": "2026-12-23T21:50:52.916Z",
+ "lastTurn": 36,
+ "lastChange": 1798062847106
+}

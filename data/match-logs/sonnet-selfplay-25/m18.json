@@ -1,0 +1,40 @@
+{
+ "match": 18,
+ "code": "ZPMG4",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "sella",
+   "port": 7472,
+   "pid": 13499,
+   "id": "a5d9974b-32d5-426b-a8cb-61395d75583a"
+  },
+  {
+   "seat": 1,
+   "hero": "mortis",
+   "port": 7473,
+   "pid": 13500,
+   "id": "56a4722a-10a3-4c54-b04b-a69b5f34f857"
+  },
+  {
+   "seat": 2,
+   "hero": "ryn",
+   "port": 7474,
+   "pid": 13501,
+   "id": "710021af-8422-4eac-8055-15e7685cf16b"
+  },
+  {
+   "seat": 3,
+   "hero": "brakka",
+   "port": 7475,
+   "pid": 13502,
+   "id": "60c40cc4-5c99-487a-8172-2f460ee99d64"
+  }
+ ],
+ "startedAt": "2026-12-23T22:03:30.986Z",
+ "lastTurn": 56,
+ "lastChange": 1798063683868
+}

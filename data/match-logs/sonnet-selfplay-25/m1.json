@@ -1,0 +1,40 @@
+{
+ "match": 1,
+ "code": "3H74N",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "brakka",
+   "port": 7404,
+   "pid": 814,
+   "id": "5240a0c6-3e47-4b78-bb6e-93149a0f3168"
+  },
+  {
+   "seat": 1,
+   "hero": "sella",
+   "port": 7405,
+   "pid": 815,
+   "id": "f5240018-0b02-4807-8b89-0cc96b9170cc"
+  },
+  {
+   "seat": 2,
+   "hero": "mortis",
+   "port": 7406,
+   "pid": 816,
+   "id": "28fabd04-d81a-43d2-bb4e-621f85c657a7"
+  },
+  {
+   "seat": 3,
+   "hero": "ryn",
+   "port": 7407,
+   "pid": 818,
+   "id": "d4646ef2-ab25-44bb-9238-a1047d3178d1"
+  }
+ ],
+ "startedAt": "2026-12-23T21:22:09.496Z",
+ "lastTurn": 57,
+ "lastChange": 1798061217119
+}

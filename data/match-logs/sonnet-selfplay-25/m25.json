@@ -1,0 +1,40 @@
+{
+ "match": 25,
+ "code": "YSBTC",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "brakka",
+   "port": 7500,
+   "pid": 20195,
+   "id": "f208866a-d063-4b5d-9eff-ee6fa45a696c"
+  },
+  {
+   "seat": 1,
+   "hero": "sella",
+   "port": 7501,
+   "pid": 20196,
+   "id": "0744b8d6-c439-4279-a8ad-d156790741da"
+  },
+  {
+   "seat": 2,
+   "hero": "mortis",
+   "port": 7502,
+   "pid": 20197,
+   "id": "7555a8db-bbc5-4a91-aed0-2221ef5e6f6a"
+  },
+  {
+   "seat": 3,
+   "hero": "ryn",
+   "port": 7503,
+   "pid": 20203,
+   "id": "c88f7502-0bb1-40aa-8470-66d17b655f58"
+  }
+ ],
+ "startedAt": "2026-12-23T22:22:20.247Z",
+ "lastTurn": 39,
+ "lastChange": 1798064714998
+}

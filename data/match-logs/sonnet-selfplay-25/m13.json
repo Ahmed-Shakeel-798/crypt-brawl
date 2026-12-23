@@ -1,0 +1,40 @@
+{
+ "match": 13,
+ "code": "H6UMU",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "brakka",
+   "port": 7452,
+   "pid": 10456,
+   "id": "bbe752fc-1bbe-49a4-8d3b-23669f44daab"
+  },
+  {
+   "seat": 1,
+   "hero": "sella",
+   "port": 7453,
+   "pid": 10457,
+   "id": "30e43122-365c-43ed-a474-aaddad826fdb"
+  },
+  {
+   "seat": 2,
+   "hero": "mortis",
+   "port": 7454,
+   "pid": 10458,
+   "id": "327f49be-d248-48bd-8946-69cf5e69d249"
+  },
+  {
+   "seat": 3,
+   "hero": "ryn",
+   "port": 7455,
+   "pid": 10459,
+   "id": "bb3f357c-036e-48a7-bf6a-453ad0755f42"
+  }
+ ],
+ "startedAt": "2026-12-23T21:54:13.224Z",
+ "lastTurn": 46,
+ "lastChange": 1798063128848
+}

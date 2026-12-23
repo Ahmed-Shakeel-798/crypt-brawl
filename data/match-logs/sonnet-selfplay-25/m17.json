@@ -1,0 +1,40 @@
+{
+ "match": 17,
+ "code": "BWBJQ",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "brakka",
+   "port": 7468,
+   "pid": 13238,
+   "id": "1c02f4b8-0e7a-45c6-aa42-d91783c4ae63"
+  },
+  {
+   "seat": 1,
+   "hero": "sella",
+   "port": 7469,
+   "pid": 13239,
+   "id": "e50af86f-d1a9-4f83-a945-28be9cb11149"
+  },
+  {
+   "seat": 2,
+   "hero": "mortis",
+   "port": 7470,
+   "pid": 13240,
+   "id": "d0aeeff2-a58c-4151-afcd-abb7dac4f01b"
+  },
+  {
+   "seat": 3,
+   "hero": "ryn",
+   "port": 7471,
+   "pid": 13246,
+   "id": "d0907f25-5e99-4667-aa62-de04919f45fe"
+  }
+ ],
+ "startedAt": "2026-12-23T22:02:54.110Z",
+ "lastTurn": 49,
+ "lastChange": 1798063604154
+}

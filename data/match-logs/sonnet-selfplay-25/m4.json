@@ -1,0 +1,40 @@
+{
+ "match": 4,
+ "code": "S5NGH",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "ryn",
+   "port": 7416,
+   "pid": 2554,
+   "id": "147b8bfa-8653-4986-9079-607269b05fb2"
+  },
+  {
+   "seat": 1,
+   "hero": "brakka",
+   "port": 7417,
+   "pid": 2555,
+   "id": "7221c0e1-cd62-42fc-8a36-7c85dc47a728"
+  },
+  {
+   "seat": 2,
+   "hero": "sella",
+   "port": 7418,
+   "pid": 2556,
+   "id": "c4966aa8-4197-4a88-98c7-e801148b9d93"
+  },
+  {
+   "seat": 3,
+   "hero": "mortis",
+   "port": 7419,
+   "pid": 2562,
+   "id": "c7e6efa9-e8d8-496a-a51a-1e74f1da29ee"
+  }
+ ],
+ "startedAt": "2026-12-23T21:27:20.515Z",
+ "lastTurn": 77,
+ "lastChange": 1798061562614
+}

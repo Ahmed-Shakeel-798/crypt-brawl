@@ -1,0 +1,40 @@
+{
+ "match": 15,
+ "code": "2FFTC",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "mortis",
+   "port": 7460,
+   "pid": 11776,
+   "id": "24f44772-44a6-4323-bea3-b4cd266aba74"
+  },
+  {
+   "seat": 1,
+   "hero": "ryn",
+   "port": 7461,
+   "pid": 11777,
+   "id": "d119c18b-0836-4a57-b022-cc30999fc157"
+  },
+  {
+   "seat": 2,
+   "hero": "brakka",
+   "port": 7462,
+   "pid": 11778,
+   "id": "f3c0af09-f82c-4d22-b50a-13a99d8d2b97"
+  },
+  {
+   "seat": 3,
+   "hero": "sella",
+   "port": 7463,
+   "pid": 11785,
+   "id": "5ff805dd-ef1b-41d1-98e9-ae1b8902ed26"
+  }
+ ],
+ "startedAt": "2026-12-23T21:58:30.912Z",
+ "lastTurn": 33,
+ "lastChange": 1798063277369
+}

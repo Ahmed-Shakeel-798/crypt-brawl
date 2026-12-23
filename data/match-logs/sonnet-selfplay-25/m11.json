@@ -1,0 +1,40 @@
+{
+ "match": 11,
+ "code": "D3GPG",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "mortis",
+   "port": 7444,
+   "pid": 8716,
+   "id": "acf4da77-13be-4a5d-9426-3817817f46a8"
+  },
+  {
+   "seat": 1,
+   "hero": "ryn",
+   "port": 7445,
+   "pid": 8717,
+   "id": "44dbb890-6129-4179-ba15-aeb8e55c1dd5"
+  },
+  {
+   "seat": 2,
+   "hero": "brakka",
+   "port": 7446,
+   "pid": 8718,
+   "id": "3089da8f-0b97-4c7d-b0e9-b2d58aeb2609"
+  },
+  {
+   "seat": 3,
+   "hero": "sella",
+   "port": 7447,
+   "pid": 8724,
+   "id": "d0a146ff-f61b-4221-b6e3-ef7ef46d64e2"
+  }
+ ],
+ "startedAt": "2026-12-23T21:47:38.466Z",
+ "lastTurn": 57,
+ "lastChange": 1798062814910
+}

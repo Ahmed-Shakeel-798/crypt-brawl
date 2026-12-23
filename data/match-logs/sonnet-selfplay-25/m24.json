@@ -1,0 +1,40 @@
+{
+ "match": 24,
+ "code": "3PVUX",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "ryn",
+   "port": 7496,
+   "pid": 18735,
+   "id": "388e9b74-7bb2-4b0f-b57d-26c41c2f8316"
+  },
+  {
+   "seat": 1,
+   "hero": "brakka",
+   "port": 7497,
+   "pid": 18736,
+   "id": "0475b78d-306a-4635-a234-9cf09eaa7ce8"
+  },
+  {
+   "seat": 2,
+   "hero": "sella",
+   "port": 7498,
+   "pid": 18737,
+   "id": "31ec9fcf-7b5f-4a2b-925a-4ffee62e9462"
+  },
+  {
+   "seat": 3,
+   "hero": "mortis",
+   "port": 7499,
+   "pid": 18743,
+   "id": "9c64d255-9011-4fd0-b69c-89c1c4f1eb53"
+  }
+ ],
+ "startedAt": "2026-12-23T22:17:50.431Z",
+ "lastTurn": 27,
+ "lastChange": 1798064416144
+}

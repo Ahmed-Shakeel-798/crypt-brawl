@@ -1,0 +1,44 @@
+{
+ "match": 18,
+ "code": "GVG7K",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "model": "opus",
+   "hero": "mortis",
+   "port": 7200,
+   "pid": 1967,
+   "id": "28d51a4f-aea7-4908-8689-e8993d934d75"
+  },
+  {
+   "model": "sonnetA",
+   "hero": "ryn",
+   "port": 7201,
+   "pid": 1968,
+   "id": "3a4f930a-01f9-40e4-8e9e-5368d8f9d591"
+  },
+  {
+   "model": "sonnetB",
+   "hero": "brakka",
+   "port": 7202,
+   "pid": 1969,
+   "id": "4800a06b-4754-45f0-b65f-1346bf402b29"
+  },
+  {
+   "model": "haiku",
+   "hero": "sella",
+   "port": 7203,
+   "pid": 1970,
+   "id": "173971f5-2ad9-4cc9-9d18-576138af85f9"
+  }
+ ],
+ "seatOrder": [
+  "opus",
+  "sonnetA",
+  "haiku",
+  "sonnetB"
+ ],
+ "startedAt": "2026-12-23T11:32:48.079Z"
+}

@@ -1,0 +1,40 @@
+{
+ "match": 6,
+ "code": "TTKM3",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "sella",
+   "port": 7424,
+   "pid": 4571,
+   "id": "e277396c-fb8a-4a05-9ed0-f24572ad615f"
+  },
+  {
+   "seat": 1,
+   "hero": "mortis",
+   "port": 7425,
+   "pid": 4572,
+   "id": "5c9d2be9-66cc-4461-8cb5-b58eb47d3638"
+  },
+  {
+   "seat": 2,
+   "hero": "ryn",
+   "port": 7426,
+   "pid": 4573,
+   "id": "09fd9e59-e2d4-42ec-9a9c-c9108ef8d537"
+  },
+  {
+   "seat": 3,
+   "hero": "brakka",
+   "port": 7427,
+   "pid": 4574,
+   "id": "80f0553c-1886-474e-9176-067af684233d"
+  }
+ ],
+ "startedAt": "2026-12-23T21:33:23.572Z",
+ "lastTurn": 50,
+ "lastChange": 1798061887797
+}

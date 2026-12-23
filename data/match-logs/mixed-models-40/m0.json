@@ -1,0 +1,44 @@
+{
+ "match": 0,
+ "code": "VPDP6",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "model": "opus",
+   "hero": "brakka",
+   "port": 7200,
+   "pid": 2446,
+   "id": "715103a0-d29b-4dbc-a344-208eacfd4c2d"
+  },
+  {
+   "model": "sonnetA",
+   "hero": "sella",
+   "port": 7201,
+   "pid": 2447,
+   "id": "f8b1e9db-23e9-4bc7-993d-b1f11a0b548e"
+  },
+  {
+   "model": "sonnetB",
+   "hero": "mortis",
+   "port": 7202,
+   "pid": 2448,
+   "id": "9e304bd9-8809-47da-a2d5-f4a9d5d9e19e"
+  },
+  {
+   "model": "haiku",
+   "hero": "ryn",
+   "port": 7203,
+   "pid": 2449,
+   "id": "233fd70d-2ea7-4a14-830e-e98d8addbfdc"
+  }
+ ],
+ "seatOrder": [
+  "haiku",
+  "sonnetB",
+  "sonnetA",
+  "opus"
+ ],
+ "startedAt": "2026-12-23T06:43:11.348Z"
+}

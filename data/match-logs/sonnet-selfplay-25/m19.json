@@ -1,0 +1,40 @@
+{
+ "match": 19,
+ "code": "HZ9QC",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "mortis",
+   "port": 7476,
+   "pid": 15141,
+   "id": "86de35ea-2157-49d2-803e-e888560fe608"
+  },
+  {
+   "seat": 1,
+   "hero": "ryn",
+   "port": 7477,
+   "pid": 15142,
+   "id": "dfdba279-dee1-42ee-a67c-0dcf1f6828f5"
+  },
+  {
+   "seat": 2,
+   "hero": "brakka",
+   "port": 7478,
+   "pid": 15143,
+   "id": "0e1282d0-40d8-4dfd-a1c9-c5528a2f18c9"
+  },
+  {
+   "seat": 3,
+   "hero": "sella",
+   "port": 7479,
+   "pid": 15149,
+   "id": "83450de5-911a-4d3f-a964-d46410e4d9bf"
+  }
+ ],
+ "startedAt": "2026-12-23T22:08:09.931Z",
+ "lastTurn": 37,
+ "lastChange": 1798063904453
+}

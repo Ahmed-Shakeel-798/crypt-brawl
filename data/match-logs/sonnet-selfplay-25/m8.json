@@ -1,0 +1,40 @@
+{
+ "match": 8,
+ "code": "TNTCX",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "ryn",
+   "port": 7432,
+   "pid": 6198,
+   "id": "146af6de-2689-4804-a354-eba47d486a3d"
+  },
+  {
+   "seat": 1,
+   "hero": "brakka",
+   "port": 7433,
+   "pid": 6199,
+   "id": "5296bc8a-423a-4e6d-9b2a-175cac2c7a1e"
+  },
+  {
+   "seat": 2,
+   "hero": "sella",
+   "port": 7434,
+   "pid": 6200,
+   "id": "0df7a8c4-c082-4470-a642-0abd85766786"
+  },
+  {
+   "seat": 3,
+   "hero": "mortis",
+   "port": 7435,
+   "pid": 6202,
+   "id": "3a726362-4725-450f-9ddc-7aaa399553f0"
+  }
+ ],
+ "startedAt": "2026-12-23T21:38:47.617Z",
+ "lastTurn": 51,
+ "lastChange": 1798062215566
+}

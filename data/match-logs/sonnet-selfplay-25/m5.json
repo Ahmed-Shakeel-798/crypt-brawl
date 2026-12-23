@@ -1,0 +1,40 @@
+{
+ "match": 5,
+ "code": "QH5RB",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "brakka",
+   "port": 7420,
+   "pid": 4362,
+   "id": "2dc1d41b-f6dc-471e-8d45-25fdfe0803a2"
+  },
+  {
+   "seat": 1,
+   "hero": "sella",
+   "port": 7421,
+   "pid": 4363,
+   "id": "4845bb69-3501-4498-a6d8-5521f161fe18"
+  },
+  {
+   "seat": 2,
+   "hero": "mortis",
+   "port": 7422,
+   "pid": 4364,
+   "id": "7a92ea66-0a48-4d69-be18-b959f3d360c5"
+  },
+  {
+   "seat": 3,
+   "hero": "ryn",
+   "port": 7423,
+   "pid": 4366,
+   "id": "71ef7ab7-1724-43e4-a8e0-79ead7f4fc91"
+  }
+ ],
+ "startedAt": "2026-12-23T21:32:48.687Z",
+ "lastTurn": 28,
+ "lastChange": 1798061729432
+}
