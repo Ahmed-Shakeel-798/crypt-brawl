@@ -1,0 +1,40 @@
+{
+ "match": 22,
+ "code": "ZEKTX",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "sella",
+   "port": 7488,
+   "pid": 16870,
+   "id": "26ea91bf-19a0-45ca-9c97-6c9bcdf3bdeb"
+  },
+  {
+   "seat": 1,
+   "hero": "mortis",
+   "port": 7489,
+   "pid": 16871,
+   "id": "b671fdd2-828d-4c42-b262-2489e81685bc"
+  },
+  {
+   "seat": 2,
+   "hero": "ryn",
+   "port": 7490,
+   "pid": 16872,
+   "id": "4c621e71-1fff-4547-9401-0d298382ff1c"
+  },
+  {
+   "seat": 3,
+   "hero": "brakka",
+   "port": 7491,
+   "pid": 16873,
+   "id": "25d78214-2c03-4225-95e7-741fefee7813"
+  }
+ ],
+ "startedAt": "2026-12-23T22:12:56.596Z",
+ "lastTurn": 50,
+ "lastChange": 1798064220474
+}

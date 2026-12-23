@@ -1,0 +1,40 @@
+{
+ "match": 3,
+ "code": "FSVTB",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "mortis",
+   "port": 7412,
+   "pid": 2287,
+   "id": "df66b7aa-21f3-4269-ab39-a3762fefb232"
+  },
+  {
+   "seat": 1,
+   "hero": "ryn",
+   "port": 7413,
+   "pid": 2288,
+   "id": "8b499fdf-7a2a-41dd-96e2-bbf1961d1c0d"
+  },
+  {
+   "seat": 2,
+   "hero": "brakka",
+   "port": 7414,
+   "pid": 2289,
+   "id": "3c95825c-f130-41e7-b548-71ac5952bd47"
+  },
+  {
+   "seat": 3,
+   "hero": "sella",
+   "port": 7415,
+   "pid": 2295,
+   "id": "37148fbc-eff4-4bbc-8ca2-53b8992651d1"
+  }
+ ],
+ "startedAt": "2026-12-23T21:26:45.687Z",
+ "lastTurn": 41,
+ "lastChange": 1798061396301
+}

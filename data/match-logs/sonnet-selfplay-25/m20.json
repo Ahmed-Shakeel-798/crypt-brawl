@@ -1,0 +1,40 @@
+{
+ "match": 20,
+ "code": "CC82C",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "ryn",
+   "port": 7480,
+   "pid": 15402,
+   "id": "f875ea6d-0687-4eee-8dc5-6a931aa75089"
+  },
+  {
+   "seat": 1,
+   "hero": "brakka",
+   "port": 7481,
+   "pid": 15403,
+   "id": "e9dab8de-22e6-45eb-85aa-e891b1b84cff"
+  },
+  {
+   "seat": 2,
+   "hero": "sella",
+   "port": 7482,
+   "pid": 15404,
+   "id": "438442cd-87be-4564-94eb-4ab5458c5d43"
+  },
+  {
+   "seat": 3,
+   "hero": "mortis",
+   "port": 7483,
+   "pid": 15406,
+   "id": "28e0d276-3f3a-4e65-9e73-6b7920d873c5"
+  }
+ ],
+ "startedAt": "2026-12-23T22:08:49.455Z",
+ "lastTurn": 40,
+ "lastChange": 1798063945370
+}

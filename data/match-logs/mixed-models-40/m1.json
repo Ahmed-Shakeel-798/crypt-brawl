@@ -1,0 +1,44 @@
+{
+ "match": 1,
+ "code": "HGHED",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "model": "opus",
+   "hero": "sella",
+   "port": 7200,
+   "pid": 450,
+   "id": "b65f658f-82aa-4495-bd24-856a6f47cf58"
+  },
+  {
+   "model": "sonnetA",
+   "hero": "mortis",
+   "port": 7201,
+   "pid": 451,
+   "id": "6ad6b3c1-fdab-4d79-a3f7-76fa268f9e06"
+  },
+  {
+   "model": "sonnetB",
+   "hero": "ryn",
+   "port": 7202,
+   "pid": 452,
+   "id": "925e6805-3719-4d74-87bf-d3e06795b71f"
+  },
+  {
+   "model": "haiku",
+   "hero": "brakka",
+   "port": 7203,
+   "pid": 463,
+   "id": "6b061d4e-d51d-4146-8848-cb6d48f1fcd7"
+  }
+ ],
+ "seatOrder": [
+  "sonnetA",
+  "sonnetB",
+  "haiku",
+  "opus"
+ ],
+ "startedAt": "2026-12-23T07:00:00.236Z"
+}

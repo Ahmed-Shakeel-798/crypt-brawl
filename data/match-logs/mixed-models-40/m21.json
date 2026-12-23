@@ -1,0 +1,44 @@
+{
+ "match": 21,
+ "code": "358SX",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "model": "opus",
+   "hero": "sella",
+   "port": 7200,
+   "pid": 436,
+   "id": "0f2ce674-9d47-459e-8694-eb8a11dd657f"
+  },
+  {
+   "model": "sonnetA",
+   "hero": "mortis",
+   "port": 7201,
+   "pid": 437,
+   "id": "d0dbad80-bf54-4042-9f39-1f6127020bf4"
+  },
+  {
+   "model": "sonnetB",
+   "hero": "ryn",
+   "port": 7202,
+   "pid": 438,
+   "id": "6ae01d18-7d13-4c55-9720-77a94c05c6e1"
+  },
+  {
+   "model": "haiku",
+   "hero": "brakka",
+   "port": 7203,
+   "pid": 450,
+   "id": "66fd4161-4147-44c7-afc9-ba6dee4c99de"
+  }
+ ],
+ "seatOrder": [
+  "sonnetA",
+  "haiku",
+  "opus",
+  "sonnetB"
+ ],
+ "startedAt": "2026-12-23T12:21:00.135Z"
+}

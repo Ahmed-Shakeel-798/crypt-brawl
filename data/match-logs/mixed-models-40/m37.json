@@ -1,0 +1,44 @@
+{
+ "match": 37,
+ "code": "SJU3N",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "model": "opus",
+   "hero": "sella",
+   "port": 7200,
+   "pid": 435,
+   "id": "3dc92871-9f63-4923-b07b-2af43754d91c"
+  },
+  {
+   "model": "sonnetA",
+   "hero": "mortis",
+   "port": 7201,
+   "pid": 436,
+   "id": "c204b6a3-8a44-453f-91b0-cd56643960b8"
+  },
+  {
+   "model": "sonnetB",
+   "hero": "ryn",
+   "port": 7202,
+   "pid": 437,
+   "id": "3cc72615-5201-47da-be26-914005c0ff89"
+  },
+  {
+   "model": "haiku",
+   "hero": "brakka",
+   "port": 7203,
+   "pid": 453,
+   "id": "9712f54f-7d6a-487b-95e4-2ede03965d9c"
+  }
+ ],
+ "seatOrder": [
+  "opus",
+  "sonnetB",
+  "haiku",
+  "sonnetA"
+ ],
+ "startedAt": "2026-12-23T16:36:44.831Z"
+}

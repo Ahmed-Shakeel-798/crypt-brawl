@@ -1,0 +1,40 @@
+{
+ "match": 2,
+ "code": "YD62B",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "sella",
+   "port": 7408,
+   "pid": 740,
+   "id": "cb3b5504-fe93-4e75-b0a0-61e162a454da"
+  },
+  {
+   "seat": 1,
+   "hero": "mortis",
+   "port": 7409,
+   "pid": 741,
+   "id": "264bb969-0c25-4fb0-a54e-48eac33416d9"
+  },
+  {
+   "seat": 2,
+   "hero": "ryn",
+   "port": 7410,
+   "pid": 742,
+   "id": "462f4218-e719-4f42-90fd-0a7303baafac"
+  },
+  {
+   "seat": 3,
+   "hero": "brakka",
+   "port": 7411,
+   "pid": 743,
+   "id": "1c7cb2e6-d2c2-44a0-b7e9-2dbdc41af67f"
+  }
+ ],
+ "startedAt": "2026-12-23T21:21:55.725Z",
+ "lastTurn": 43,
+ "lastChange": 1798061145180
+}

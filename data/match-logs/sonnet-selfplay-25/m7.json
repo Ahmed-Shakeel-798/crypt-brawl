@@ -1,0 +1,40 @@
+{
+ "match": 7,
+ "code": "47AHN",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "mortis",
+   "port": 7428,
+   "pid": 5583,
+   "id": "981f439c-04aa-413b-b03c-2f558ab1926c"
+  },
+  {
+   "seat": 1,
+   "hero": "ryn",
+   "port": 7429,
+   "pid": 5584,
+   "id": "108b62b5-bf67-40db-b5e0-d0822c68f50b"
+  },
+  {
+   "seat": 2,
+   "hero": "brakka",
+   "port": 7430,
+   "pid": 5585,
+   "id": "0807b62a-1190-4d3f-a620-899cdb1eb3dd"
+  },
+  {
+   "seat": 3,
+   "hero": "sella",
+   "port": 7431,
+   "pid": 5591,
+   "id": "cfa22949-2412-417c-9d36-22c18d624352"
+  }
+ ],
+ "startedAt": "2026-12-23T21:36:50.762Z",
+ "lastTurn": 40,
+ "lastChange": 1798062030896
+}

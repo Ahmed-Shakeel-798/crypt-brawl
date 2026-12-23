@@ -1,0 +1,44 @@
+{
+ "match": 4,
+ "code": "XNRJR",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "model": "opus",
+   "hero": "brakka",
+   "port": 7200,
+   "pid": 434,
+   "id": "db7f2f4e-ff74-4b0d-aa9c-610666b03180"
+  },
+  {
+   "model": "sonnetA",
+   "hero": "sella",
+   "port": 7201,
+   "pid": 435,
+   "id": "1f02f7a5-40b5-4706-b665-a883efe62758"
+  },
+  {
+   "model": "sonnetB",
+   "hero": "mortis",
+   "port": 7202,
+   "pid": 436,
+   "id": "05d32aa5-2fc7-45d9-86bc-f4e9f713fde0"
+  },
+  {
+   "model": "haiku",
+   "hero": "ryn",
+   "port": 7203,
+   "pid": 445,
+   "id": "a9c4078a-7604-4642-8ea0-5a84d797cba7"
+  }
+ ],
+ "seatOrder": [
+  "sonnetA",
+  "sonnetB",
+  "haiku",
+  "opus"
+ ],
+ "startedAt": "2026-12-23T07:48:51.705Z"
+}

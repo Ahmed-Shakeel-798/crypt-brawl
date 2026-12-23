@@ -1,0 +1,40 @@
+{
+ "match": 10,
+ "code": "2BY24",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "sella",
+   "port": 7440,
+   "pid": 7644,
+   "id": "f952fff1-6280-41f9-8b4a-6dc2ebec2fb8"
+  },
+  {
+   "seat": 1,
+   "hero": "mortis",
+   "port": 7441,
+   "pid": 7645,
+   "id": "702b3971-6a12-4f4c-b0ca-b94ec37a319d"
+  },
+  {
+   "seat": 2,
+   "hero": "ryn",
+   "port": 7442,
+   "pid": 7646,
+   "id": "a7d722f3-9bb7-4451-bcaf-7ee6cca4e019"
+  },
+  {
+   "seat": 3,
+   "hero": "brakka",
+   "port": 7443,
+   "pid": 7648,
+   "id": "e40745a7-7041-4441-b6d0-89cc896633c5"
+  }
+ ],
+ "startedAt": "2026-12-23T21:43:59.255Z",
+ "lastTurn": 24,
+ "lastChange": 1798062396631
+}

@@ -1,0 +1,40 @@
+{
+ "match": 16,
+ "code": "P7QE3",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "ryn",
+   "port": 7464,
+   "pid": 12246,
+   "id": "9173d0c2-600a-4b8a-b252-c61879ce6245"
+  },
+  {
+   "seat": 1,
+   "hero": "brakka",
+   "port": 7465,
+   "pid": 12247,
+   "id": "3b257120-3a25-4fb0-9b3d-21bb56f572d2"
+  },
+  {
+   "seat": 2,
+   "hero": "sella",
+   "port": 7466,
+   "pid": 12248,
+   "id": "c93ea991-74af-41a7-8594-616982284d0e"
+  },
+  {
+   "seat": 3,
+   "hero": "mortis",
+   "port": 7467,
+   "pid": 12254,
+   "id": "28ff798f-5378-4636-be9d-08fbb344722f"
+  }
+ ],
+ "startedAt": "2026-12-23T21:59:49.475Z",
+ "lastTurn": 35,
+ "lastChange": 1798063367979
+}

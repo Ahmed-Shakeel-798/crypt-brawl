@@ -1,0 +1,40 @@
+{
+ "match": 14,
+ "code": "8YBF6",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "sella",
+   "port": 7456,
+   "pid": 10912,
+   "id": "a007b7f5-0073-41f5-91f0-4cc7765f40d1"
+  },
+  {
+   "seat": 1,
+   "hero": "mortis",
+   "port": 7457,
+   "pid": 10913,
+   "id": "6a49e04b-2e0e-43ea-8599-356b95475750"
+  },
+  {
+   "seat": 2,
+   "hero": "ryn",
+   "port": 7458,
+   "pid": 10914,
+   "id": "46cef055-c336-4c4a-9a24-804e02300a32"
+  },
+  {
+   "seat": 3,
+   "hero": "brakka",
+   "port": 7459,
+   "pid": 10916,
+   "id": "5449f80b-398f-4b29-a7f7-a8295fb0ca81"
+  }
+ ],
+ "startedAt": "2026-12-23T21:55:51.259Z",
+ "lastTurn": 30,
+ "lastChange": 1798063091380
+}

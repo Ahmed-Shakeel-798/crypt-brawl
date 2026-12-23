@@ -1,0 +1,44 @@
+{
+ "match": 11,
+ "code": "B8FYY",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "model": "opus",
+   "hero": "ryn",
+   "port": 7200,
+   "pid": 433,
+   "id": "06516b44-2a7f-4b0f-beda-4988670a6799"
+  },
+  {
+   "model": "sonnetA",
+   "hero": "brakka",
+   "port": 7201,
+   "pid": 434,
+   "id": "9e92d34b-4571-4523-8d31-77d07a8cc7f0"
+  },
+  {
+   "model": "sonnetB",
+   "hero": "sella",
+   "port": 7202,
+   "pid": 435,
+   "id": "f3ce09ad-134e-485d-876b-a42d5fa97039"
+  },
+  {
+   "model": "haiku",
+   "hero": "mortis",
+   "port": 7203,
+   "pid": 441,
+   "id": "7b6a2754-5d1d-42f4-b3f9-1093458cebf4"
+  }
+ ],
+ "seatOrder": [
+  "sonnetB",
+  "sonnetA",
+  "haiku",
+  "opus"
+ ],
+ "startedAt": "2026-12-23T09:40:51.733Z"
+}

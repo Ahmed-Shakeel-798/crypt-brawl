@@ -1,0 +1,40 @@
+{
+ "match": 21,
+ "code": "XHM3D",
+ "start": {
+  "ok": true
+ },
+ "info": [
+  {
+   "seat": 0,
+   "hero": "brakka",
+   "port": 7484,
+   "pid": 16647,
+   "id": "5d13a449-bb1a-4b27-aa6e-38108b223379"
+  },
+  {
+   "seat": 1,
+   "hero": "sella",
+   "port": 7485,
+   "pid": 16648,
+   "id": "3e8973cf-5eb8-4426-962d-92c419e13e80"
+  },
+  {
+   "seat": 2,
+   "hero": "mortis",
+   "port": 7486,
+   "pid": 16650,
+   "id": "8a7fed61-5ace-42ed-806a-b9e8828d05da"
+  },
+  {
+   "seat": 3,
+   "hero": "ryn",
+   "port": 7487,
+   "pid": 16663,
+   "id": "0cff9e60-798c-4883-95cb-bb34b1db6f5f"
+  }
+ ],
+ "startedAt": "2026-12-23T22:12:31.497Z",
+ "lastTurn": 20,
+ "lastChange": 1798064071100
+}
